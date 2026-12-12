@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Desktop Settings — Interactive Visual Guide v__GUIDE_VERSION__</title>
+<style>
+:root{
+  --bg:#f7f7f5;--panel:#ffffff;--ink:#1d1d1b;--muted:#5d5d58;--line:#e2e1dc;--soft:#efeee9;
+  --accent:#2557a7;--accent-ink:#ffffff;--accent-soft:#e6eefb;--ok:#1f7a45;--ok-soft:#e3f3e8;
+  --warn:#8a5a00;--warn-soft:#fbf0d9;--bad:#a12a2a;--bad-soft:#f8e3e3;--focus:#f0a400;
+  --radius:10px;--shadow:0 1px 2px rgba(0,0,0,.06),0 4px 16px rgba(0,0,0,.06);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+[data-theme=dark]{
+  --bg:#161615;--panel:#1f1f1d;--ink:#ecebe6;--muted:#a9a8a1;--line:#34332f;--soft:#292826;
+  --accent:#7aa7ff;--accent-ink:#0d1a33;--accent-soft:#1d2a44;--ok:#6fd39a;--ok-soft:#18301f;
+  --warn:#f0c46a;--warn-soft:#3a2e14;--bad:#ff8f8f;--bad-soft:#3d1c1c;--shadow:none;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.5}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:4px}
+button{font:inherit;color:inherit;cursor:pointer}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+header.top{position:sticky;top:0;z-index:20;background:var(--panel);border-bottom:1px solid var(--line)}
+.bar{display:flex;gap:12px;align-items:center;padding:10px 18px;flex-wrap:wrap}
+.brand{font-weight:650;font-size:16px;margin-right:auto}
+.brand small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.banner{font-size:12.5px;color:var(--muted);padding:6px 18px;border-top:1px solid var(--line);background:var(--soft);display:flex;gap:14px;flex-wrap:wrap}
+.banner b{color:var(--ink);font-weight:600}
+.pill-warn{color:var(--warn);font-weight:600}
+input[type=search]{font:inherit;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:min(320px,100%)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{border:0;background:transparent;padding:6px 10px;font-size:13px}
+.seg button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink)}
+.seg button+button{border-left:1px solid var(--line)}
+.ctl{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--muted)}
+select{font:inherit;font-size:13px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.iconbtn{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:6px 10px;font-size:13px}
+
+.layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:0;min-height:calc(100vh - 110px)}
+nav.side{border-right:1px solid var(--line);padding:14px 10px;background:var(--panel);position:sticky;top:var(--hdr,110px);align-self:start;max-height:calc(100vh - var(--hdr,110px));overflow:auto}
+nav.side h2{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:4px 10px 8px}
+nav.side ul{list-style:none;margin:0;padding:0}
+nav.side a{display:flex;justify-content:space-between;gap:8px;padding:7px 10px;border-radius:8px;text-decoration:none;color:var(--ink);font-size:14px}
+nav.side a:hover{background:var(--soft)}
+nav.side a[aria-current=page]{background:var(--accent-soft);color:var(--accent);font-weight:600}
+nav.side .count{color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
+nav.side .older{display:block;font-size:11.5px;color:var(--muted);font-weight:400}
+
+main{padding:20px 24px 40px;min-width:0}
+.screen-head h1{margin:0 0 4px;font-size:22px}
+.screen-head p{margin:0;color:var(--muted);font-size:13.5px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+
+.stage-wrap{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:12px;margin-bottom:18px}
+.stage{position:relative;display:block;width:100%;user-select:none}
+.stage img{display:block;width:100%;height:auto;border-radius:6px}
+.hs{position:absolute;border:2px solid transparent;border-radius:6px;background:transparent;padding:0}
+.outlines .hs{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent)}
+.hs:hover,.hs:focus-visible,.hs.sel{border-color:var(--focus);background:color-mix(in srgb,var(--focus) 18%,transparent)}
+.hs .num{position:absolute;top:-10px;left:-10px;min-width:20px;height:20px;border-radius:10px;background:var(--accent);color:var(--accent-ink);font-size:11px;font-weight:700;display:grid;place-items:center;padding:0 5px}
+.hs .tip{display:none;position:absolute;left:0;top:calc(100% + 8px);z-index:5;width:max-content;max-width:300px;background:var(--ink);color:var(--bg);padding:8px 10px;border-radius:8px;font-size:12.5px;text-align:left;line-height:1.4;box-shadow:var(--shadow)}
+.hs:hover .tip,.hs:focus-visible .tip{display:block}
+.hs.warnflag{border-style:dashed}
+.drawing{position:absolute;border:2px dashed var(--focus);background:color-mix(in srgb,var(--focus) 15%,transparent);pointer-events:none}
+.editing .stage{cursor:crosshair}
+
+.placeholder{border:2px dashed var(--line);border-radius:8px;padding:28px 18px;text-align:center;color:var(--muted)}
+.placeholder code{display:inline-block;background:var(--soft);color:var(--ink);padding:3px 8px;border-radius:6px;font-size:13px;margin:6px 0}
+.placeholder.drag{border-color:var(--accent);background:var(--accent-soft)}
+
+.list{display:grid;gap:10px;counter-reset:n}
+.card{display:grid;grid-template-columns:34px 1fr;gap:10px;text-align:left;width:100%;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;box-shadow:var(--shadow)}
+.card:hover{border-color:var(--accent)}
+.card.sel{border-color:var(--focus);box-shadow:0 0 0 2px var(--focus)}
+.card .n{width:26px;height:26px;border-radius:13px;background:var(--accent-soft);color:var(--accent);font-weight:700;font-size:12px;display:grid;place-items:center}
+.card h3{margin:0;font-size:15px}
+.card p{margin:3px 0 0;color:var(--muted);font-size:13.5px}
+.card .path{font-size:12px;color:var(--muted)}
+.badges{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
+.b{font-size:11.5px;padding:1px 7px;border-radius:999px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.b.mode{background:var(--accent-soft);color:var(--accent);border-color:transparent}
+.b.ok{background:var(--ok-soft);color:var(--ok);border-color:transparent}
+.b.warn{background:var(--warn-soft);color:var(--warn);border-color:transparent}
+.b.bad{background:var(--bad-soft);color:var(--bad);border-color:transparent}
+.empty{color:var(--muted);padding:20px;text-align:center}
+.group-title{margin:18px 0 8px;font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+
+aside.panel{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--panel);border-left:1px solid var(--line);box-shadow:-8px 0 30px rgba(0,0,0,.12);z-index:40;transform:translateX(100%);transition:transform .18s ease;overflow:auto;padding:18px 20px 30px}
+aside.panel.open{transform:none}
+@media (prefers-reduced-motion:reduce){aside.panel{transition:none}}
+aside.panel h2{margin:0 30px 4px 0;font-size:19px}
+aside.panel .close{position:absolute;top:12px;right:12px}
+dl.meta{display:grid;grid-template-columns:110px 1fr;gap:6px 12px;margin:14px 0;font-size:13.5px}
+dl.meta dt{color:var(--muted)}
+dl.meta dd{margin:0}
+blockquote{margin:12px 0;padding:8px 12px;border-left:3px solid var(--accent);background:var(--soft);font-size:13px;border-radius:0 6px 6px 0}
+.docbtn{display:inline-block;margin-top:6px;background:var(--accent);color:var(--accent-ink);text-decoration:none;padding:8px 14px;border-radius:8px;font-weight:600}
+.status-row{display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:5px 0;border-bottom:1px solid var(--line)}
+
+footer{border-top:1px solid var(--line);padding:16px 24px;color:var(--muted);font-size:12.5px;background:var(--panel)}
+footer details{margin-top:8px}
+footer ol{columns:2;column-gap:28px;padding-left:18px}
+footer li{break-inside:avoid;margin-bottom:3px}
+
+@media (max-width:860px){
+  .layout{grid-template-columns:1fr}
+  nav.side{position:static;max-height:none;border-right:0;border-bottom:1px solid var(--line)}
+  nav.side ul{display:flex;flex-wrap:wrap;gap:4px}
+  nav.side .older{display:none}
+  .stage .hs{display:none}
+  footer ol{columns:1}
+}
+</style>
+</head>
+<body>
+<a class="sr" href="#main">Skip to content</a>
+<header class="top">
+  <div class="bar">
+    <div class="brand">Claude Desktop Settings — Visual Guide
+      <small>Unofficial guide · links go to the official, always-current help pages</small></div>
+    <label class="sr" for="q">Search settings</label>
+    <input id="q" type="search" placeholder="Search settings, paths, descriptions…" autocomplete="off">
+    <div class="seg" role="group" aria-label="Mode" id="modeSeg"></div>
+    <span class="ctl"><label for="os">OS</label><select id="os"></select></span>
+    <span class="ctl"><label for="plan">Plan</label><select id="plan"></select></span>
+    <button class="iconbtn" id="outlineBtn" aria-pressed="true">Hotspot outlines</button>
+    <button class="iconbtn" id="themeBtn" aria-label="Toggle light or dark theme">Light / Dark</button>
+  </div>
+  <div class="banner" id="banner"></div>
+</header>
+
+<div class="layout">
+  <nav class="side" aria-label="Settings sections"><h2>Settings</h2><ul id="nav"></ul></nav>
+  <main id="main" tabindex="-1"></main>
+</div>
+
+<aside class="panel" id="panel" aria-hidden="true" aria-labelledby="pTitle" role="dialog"></aside>
+
+<footer id="foot"></footer>
+
+<input type="file" id="file" accept="image/*" hidden>
+
+<script>
+const D = /*__DATA__*/null;
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const MODES = ["all","chat","code","cowork"], MODE_LABEL = {all:"All",chat:"Chat",code:"Code",cowork:"Cowork"};
+const OSES = ["Any","macOS","Windows","Linux"];
+const PLANS = ["Any","Free","Pro","Max","Ultra","Team","Enterprise"];
+const LS = "cdsg-hotspots-v1";
+const st = {screen: D.screens[0].id, mode: "all", os: "Any", plan: "Any", q: "", sel: null,
+            outlines: true, edit: false, userImg: {}, broken: {},
+            local: JSON.parse(localStorage.getItem(LS) || "{}")};
+const byId = Object.fromEntries(D.records.map(r => [r.id, r]));
+const hotspot = r => st.local[r.id] || r.hotspot;
+
+function matches(r) {
+  if (st.mode !== "all" && !(r.mode === st.mode || r.mode === "all")) return false;
+  if (st.os !== "Any" && !r.availability.os.includes(st.os)) return false;
+  if (st.plan !== "Any" && !r.availability.plans.includes(st.plan)) return false;
+  if (st.q) {
+    const h = [r.label, r.path, r.description, r.availability.note, ...(r.alt_paths||[]).map(a => a.path)].join(" ").toLowerCase();
+    if (!st.q.toLowerCase().split(/\s+/).every(w => h.includes(w))) return false;
+  }
+  return true;
+}
+const recsOf = sid => D.records.filter(r => r.screen === sid);
+
+function claimBadge(r) {
+  const v = r.verified;
+  if (v.app_seen) return `<span class="b ok">Seen in app</span>`;
+  if (v.link_status === 200 && v.evidence_found) return `<span class="b ok" title="Evidence quote found on the live doc page">Confirmed in docs</span>`;
+  if (v.link_status === 200) return `<span class="b warn">Docs changed: re-check</span>`;
+  return `<span class="b bad">Link unverified</span>`;
+}
+function badges(r, short) {
+  const a = r.availability, out = [];
+  out.push(`<span class="b mode">${MODE_LABEL[r.mode] === "All" ? "Chat · Code · Cowork" : MODE_LABEL[r.mode]}</span>`);
+  if (a.plans.length < 6) out.push(`<span class="b">${esc(a.plans.join(", "))}</span>`);
+  if (a.os.length < 3) out.push(`<span class="b">${esc(a.os.join(", "))}</span>`);
+  if (a.admin_lockable) out.push(`<span class="b" title="An organization Owner or IT policy can turn this off or lock it">Admin-controllable</span>`);
+  if (!short) out.push(claimBadge(r));
+  return `<div class="badges">${out.join("")}</div>`;
+}
+
+function renderBanner() {
+  const conf = D.app_version_confirmed ? "" : ` <span class="pill-warn">(not yet confirmed in About Claude)</span>`;
+  const shots = D.screens.filter(s => s.image_present).length;
+  $("#banner").innerHTML =
+    `<span>Screenshots: <b>v${esc(D.app_version)}</b>${conf} · ${shots}/${D.screens.length} screens captured</span>` +
+    `<span>Docs links: <b>live</b> · last verified <b>${esc(D.generated)}</b></span>` +
+    `<span>${D.records.filter(r => r.verified.evidence_found).length}/${D.records.length} settings confirmed in official docs</span>`;
+}
+function renderControls() {
+  $("#modeSeg").innerHTML = MODES.map(m => `<button data-m="${m}" aria-pressed="${st.mode === m}">${MODE_LABEL[m]}</button>`).join("");
+  $("#os").innerHTML = OSES.map(o => `<option ${st.os === o ? "selected" : ""}>${o}</option>`).join("");
+  $("#plan").innerHTML = PLANS.map(o => `<option ${st.plan === o ? "selected" : ""}>${o}</option>`).join("");
+}
+function renderNav() {
+  $("#nav").innerHTML = D.screens.map(s => {
+    const n = recsOf(s.id).filter(matches).length;
+    return `<li><a href="#${s.id}" ${st.screen === s.id && !st.q ? 'aria-current="page"' : ""}>
+      <span>${esc(s.title)}<span class="older">Older: ${esc(s.older)}</span></span><span class="count">${n}</span></a></li>`;
+  }).join("");
+}
+
+function card(r, i) {
+  return `<button class="card ${st.sel === r.id ? "sel" : ""}" data-id="${r.id}" aria-label="${esc(r.label)}: open details">
+    <span class="n">${i + 1}</span>
+    <span><h3>${esc(r.label)}</h3><span class="path">${esc(r.path)}</span>
+    <p>${esc(r.description)}</p>${badges(r)}</span></button>`;
+}
+
+function renderMain() {
+  const m = $("#main");
+  if (st.q) {
+    const hits = D.records.filter(matches);
+    let h = `<div class="screen-head"><h1>Search: “${esc(st.q)}”</h1><p>${hits.length} result(s) across all sections</p></div><div class="list" style="margin-top:14px">`;
+    if (!hits.length) h += `<div class="empty">No settings match. Try another word or reset the filters.</div>`;
+    D.screens.forEach(s => {
+      const g = hits.filter(r => r.screen === s.id);
+      if (g.length) h += `<div class="group-title">${esc(s.title)}</div>` + g.map((r) => card(r, recsOf(s.id).indexOf(r))).join("");
+    });
+    m.innerHTML = h + "</div>";
+    return;
+  }
+  const s = D.screens.find(x => x.id === st.screen), all = recsOf(s.id), vis = all.filter(matches);
+  const src = st.userImg[s.id] || (s.image_present && !st.broken[s.id] ? s.image : null);
+  let h = `<div class="screen-head"><h1>${esc(s.title)}</h1>
+    <p>${s.id === "outside" ? "Controls that live outside the Settings window but are referenced from it." : `Settings › ${esc(s.title)}`} · Older layout: ${esc(s.older)}</p></div>`;
+  h += `<div class="tools">
+    <button class="iconbtn" id="loadImg">${src && st.userImg[s.id] ? "Replace" : "Load"} screenshot…</button>
+    ${src ? `<button class="iconbtn" id="editBtn" aria-pressed="${st.edit}">${st.edit ? "Done placing" : "Place hotspots"}</button>` : ""}
+    <button class="iconbtn" id="exportBtn">Export hotspots.json</button>
+    <button class="iconbtn" id="importBtn">Import hotspots.json</button></div>`;
+  h += `<div class="stage-wrap ${st.outlines ? "outlines" : ""} ${st.edit ? "editing" : ""}">`;
+  if (src) {
+    h += `<div class="stage" id="stage"><img id="shot" src="${esc(src)}" alt="Screenshot of Settings › ${esc(s.title)} in Claude Desktop" draggable="false">`;
+    all.forEach((r, i) => {
+      const p = hotspot(r); if (!p || p.screen !== s.id || !matches(r)) return;
+      h += `<button class="hs ${st.sel === r.id ? "sel" : ""}" data-id="${r.id}" style="left:${p.x}%;top:${p.y}%;width:${p.w}%;height:${p.h}%" aria-label="${i + 1}. ${esc(r.label)}">
+        <span class="num">${i + 1}</span><span class="tip" role="tooltip"><b>${esc(r.label)}</b><br>${esc(r.description)}</span></button>`;
+    });
+    h += `</div>`;
+    const placed = all.filter(r => { const p = hotspot(r); return p && p.screen === s.id; }).length;
+    const ov = overlaps(all.map(hotspot).filter(p => p && p.screen === s.id));
+    h += `<p style="font-size:12.5px;color:var(--muted);margin:8px 2px 0">${placed}/${all.length} hotspots placed${ov ? ` · <span class="pill-warn">${ov} overlapping pair(s)</span>` : ""}${st.edit ? " · Select a setting below, then drag a box on the screenshot." : ""}</p>`;
+  } else {
+    h += `<div class="placeholder" id="drop"><div><b>Screenshot not captured yet</b></div>
+      <code>[SCREENSHOT NEEDED: ${esc(s.image)}]</code>
+      <div style="font-size:13px">Open Claude Desktop › Settings › ${esc(s.title)}, take a screenshot, then drop it here or use “Load screenshot…”.<br>
+      It stays in this browser only. To publish it, save it as <code>${esc(s.image)}</code> in the repository.</div></div>`;
+  }
+  h += `</div><div class="list">${vis.length ? vis.map(r => card(r, all.indexOf(r))).join("") : `<div class="empty">No settings in this section match the current filters.</div>`}</div>`;
+  m.innerHTML = h;
+  const img = $("#shot");
+  if (img && !st.userImg[s.id]) img.onerror = () => { st.broken[s.id] = true; renderMain(); };
+  wireStage();
+}
+
+function overlaps(ps) {
+  let n = 0;
+  for (let i = 0; i < ps.length; i++) for (let j = i + 1; j < ps.length; j++) {
+    const a = ps[i], b = ps[j];
+    if (a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h) n++;
+  }
+  return n;
+}
+
+function openPanel(id, focus = true) {
+  const r = byId[id]; if (!r) return;
+  st.sel = id; st.screen = r.screen;
+  const a = r.availability, v = r.verified, p = hotspot(r);
+  const alt = (r.alt_paths || []).map(x => `<div>${esc(x.path)} <span style="color:var(--muted)">(${esc(x.note)})</span></div>`).join("") || "—";
+  $("#panel").innerHTML = `<button class="iconbtn close" id="pClose" aria-label="Close details">✕</button>
+    <h2 id="pTitle">${esc(r.label)}</h2><div style="color:var(--muted);font-size:13px">${esc(r.path)}</div>
+    ${badges(r)}
+    <p>${esc(r.description)}</p>
+    ${a.note ? `<p style="font-size:13.5px"><b>Note:</b> ${esc(a.note)}</p>` : ""}
+    <dl class="meta">
+      <dt>Control</dt><dd>${esc(r.control)}</dd>
+      <dt>Default</dt><dd>${esc(r.default)}</dd>
+      <dt>Other paths</dt><dd>${alt}</dd>
+      <dt>Plans</dt><dd>${esc(a.plans.join(", "))}</dd>
+      <dt>OS</dt><dd>${esc(a.os.join(", "))}</dd>
+      <dt>Admin</dt><dd>${a.admin_lockable ? "Organization Owner or IT policy can control it" : "Not described as admin-controlled"}</dd>
+      <dt>ID</dt><dd><a href="#${esc(r.id)}">#${esc(r.id)}</a></dd>
+    </dl>
+    <div style="font-size:12px;color:var(--muted)">Evidence from the official page:</div>
+    <blockquote>“${esc(r.evidence)}”</blockquote>
+    <a class="docbtn" href="${esc(r.doc_url)}" target="_blank" rel="noopener">Read official docs ↗</a>
+    <div style="font-size:12.5px;color:var(--muted);margin:6px 0 16px">${esc(r.doc_title || "")}</div>
+    <div class="status-row"><span>Doc link</span><span>${v.link_status === 200 ? "HTTP 200" : "unverified"} · ${esc(v.date)}</span></div>
+    <div class="status-row"><span>Quote on page</span><span>${v.evidence_found ? "found" : v.evidence_found === false ? "not found" : "not checked"}</span></div>
+    <div class="status-row"><span>Seen in app</span><span>${v.app_seen ? "yes" : "not yet"} (v${esc(v.app_version)}${v.app_version_confirmed ? "" : ", unconfirmed"})</span></div>
+    <div class="status-row"><span>Hotspot</span><span>${p ? `placed on ${esc(p.screen)}` : "not placed"}</span></div>`;
+  const P = $("#panel"); P.classList.add("open"); P.setAttribute("aria-hidden", "false");
+  $("#pClose").onclick = closePanel;
+  if (history.replaceState) history.replaceState(null, "", "#" + id);
+  renderNav(); renderMain();
+  if (focus) $("#pClose").focus();
+}
+function closePanel() {
+  const P = $("#panel"); P.classList.remove("open"); P.setAttribute("aria-hidden", "true");
+  const id = st.sel; st.sel = null; renderMain();
+  const el = id && document.querySelector(`[data-id="${CSS.escape(id)}"]`); if (el) el.focus();
+}
+
+/* ---- hotspot placement (local only) ---- */
+function wireStage() {
+  const stage = $("#stage"); if (!stage || !st.edit) return;
+  let start = null, box = null;
+  const pct = e => { const b = stage.getBoundingClientRect(); return {x: Math.max(0, Math.min(100, (e.clientX - b.left) / b.width * 100)), y: Math.max(0, Math.min(100, (e.clientY - b.top) / b.height * 100))}; };
+  stage.onpointerdown = e => {
+    if (!st.sel) { alert("Select a setting in the list first, then drag a box around it."); return; }
+    if (e.target.closest(".hs")) return;
+    start = pct(e); box = document.createElement("div"); box.className = "drawing"; stage.appendChild(box); stage.setPointerCapture(e.pointerId);
+  };
+  stage.onpointermove = e => { if (!start) return; const p = pct(e);
+    Object.assign(box.style, {left: Math.min(start.x, p.x) + "%", top: Math.min(start.y, p.y) + "%", width: Math.abs(p.x - start.x) + "%", height: Math.abs(p.y - start.y) + "%"}); };
+  stage.onpointerup = e => { if (!start) return; const p = pct(e);
+    const hs = {screen: st.screen, x: +Math.min(start.x, p.x).toFixed(1), y: +Math.min(start.y, p.y).toFixed(1), w: +Math.abs(p.x - start.x).toFixed(1), h: +Math.abs(p.y - start.y).toFixed(1)};
+    start = null; box.remove();
+    if (hs.w < 1 || hs.h < 1) return;
+    st.local[st.sel] = hs; localStorage.setItem(LS, JSON.stringify(st.local)); renderMain(); };
+}
+function loadFile(f) {
+  if (!f || !f.type.startsWith("image/")) return;
+  st.userImg[st.screen] = URL.createObjectURL(f); renderMain();
+}
+function exportHotspots() {
+  const all = {}; D.records.forEach(r => { const p = hotspot(r); if (p) all[r.id] = p; });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(all, null, 2)], {type: "application/json"}));
+  a.download = "hotspots.json"; a.click();
+}
+function importHotspots() {
+  const i = document.createElement("input"); i.type = "file"; i.accept = "application/json,.json";
+  i.onchange = () => i.files[0] && i.files[0].text().then(t => {
+    try { const j = JSON.parse(t); Object.assign(st.local, j); localStorage.setItem(LS, JSON.stringify(st.local)); renderMain(); }
+    catch { alert("That file is not valid hotspots JSON."); } });
+  i.click();
+}
+
+/* ---- events ---- */
+document.addEventListener("click", e => {
+  const t = e.target.closest("[data-id]"); if (t && !st.edit) { openPanel(t.dataset.id); return; }
+  if (t && st.edit && t.classList.contains("card")) { st.sel = t.dataset.id; renderMain(); const sg = $("#stage"); if (sg) sg.scrollIntoView({block: "center"}); return; }
+  const m = e.target.closest("[data-m]"); if (m) { st.mode = m.dataset.m; refresh(); return; }
+  if (e.target.id === "loadImg") $("#file").click();
+  if (e.target.id === "editBtn") { st.edit = !st.edit; renderMain(); }
+  if (e.target.id === "exportBtn") exportHotspots();
+  if (e.target.id === "importBtn") importHotspots();
+});
+document.addEventListener("dragover", e => { const d = e.target.closest && e.target.closest("#drop"); if (d) { e.preventDefault(); d.classList.add("drag"); } });
+document.addEventListener("dragleave", e => { const d = e.target.closest && e.target.closest("#drop"); if (d) d.classList.remove("drag"); });
+document.addEventListener("drop", e => { const d = e.target.closest && e.target.closest("#drop"); if (d) { e.preventDefault(); loadFile(e.dataTransfer.files[0]); } });
+$("#file").onchange = e => loadFile(e.target.files[0]);
+$("#q").oninput = e => { st.q = e.target.value.trim(); renderNav(); renderMain(); };
+$("#os").onchange = e => { st.os = e.target.value; refresh(); };
+$("#plan").onchange = e => { st.plan = e.target.value; refresh(); };
+$("#outlineBtn").onclick = e => { st.outlines = !st.outlines; e.target.setAttribute("aria-pressed", st.outlines); renderMain(); };
+$("#themeBtn").onclick = () => { const d = document.documentElement; const n = d.dataset.theme === "dark" ? "light" : "dark"; d.dataset.theme = n; localStorage.setItem("cdsg-theme", n); };
+document.addEventListener("keydown", e => { if (e.key === "Escape" && $("#panel").classList.contains("open")) closePanel(); });
+window.addEventListener("hashchange", route);
+
+function route() {
+  const h = decodeURIComponent(location.hash.slice(1));
+  if (byId[h]) { if (st.sel !== h) openPanel(h, false); return; }
+  if (D.screens.some(s => s.id === h)) { st.screen = h; st.q = ""; $("#q").value = ""; st.edit = false; if (st.sel) { st.sel = null; $("#panel").classList.remove("open"); } refresh(); window.scrollTo(0, 0); }
+}
+function refresh() { renderControls(); renderNav(); renderMain(); }
+function renderFoot() {
+  $("#foot").innerHTML = `<div><b>Guide v${esc(D.guide_version)}</b> · app version v${esc(D.app_version)}${D.app_version_confirmed ? "" : " (unconfirmed)"} · links last checked ${esc(D.generated)} ·
+    Unofficial guide; not affiliated with or endorsed by Anthropic. Descriptions are taken from the linked official pages. Check each setting in your own app.</div>
+    <details><summary>Sources (${D.sources.length} official pages)</summary><ol>${D.sources.map(s =>
+      `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title || s.url)}</a> ${s.status === 200 ? "" : "(unverified)"}</li>`).join("")}</ol></details>`;
+}
+
+new ResizeObserver(() => document.documentElement.style.setProperty("--hdr", $("header.top").offsetHeight + "px")).observe($("header.top"));
+(function init() {
+  const t = localStorage.getItem("cdsg-theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  document.documentElement.dataset.theme = t;
+  renderBanner(); renderFoot(); refresh(); route();
+})();
+</script>
+</body>
+</html>
