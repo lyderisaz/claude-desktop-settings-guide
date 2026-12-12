@@ -3,8 +3,9 @@
 An unofficial, interactive guide to every Settings screen in Claude Desktop (Chat, Code and Cowork). Each setting
 links to the **live official help page**. The build checks every claim against that page.
 
-**Open:** [`claude-desktop-settings-guide_v1.0.html`](claude-desktop-settings-guide_v1.0.html). It is a single
-self-contained file; `index.html` redirects to it, so GitHub Pages serves it as is.
+**Open:** https://lyderisaz.github.io/claude-desktop-settings-guide/ (GitHub Pages), or
+[`claude-desktop-settings-guide_v1.0.html`](claude-desktop-settings-guide_v1.0.html) directly. It is a single
+self-contained file; `index.html` redirects to it.
 
 | | |
 |---|---|
@@ -49,6 +50,13 @@ build without the link check.
    `["appearance.theme", "appearance.interface-font"]`.
 6. Bump `GUIDE_VERSION` to `1.1`, run the build, update `index.html` and commit.
 
+## Publishing
+
+GitHub Pages serves the `gh-pages` branch. The workflow `.github/workflows/update-gh-pages.yml` copies `main` to
+`gh-pages` on every push to `main`, and can also be run by hand from the Actions tab (**Update gh-pages › Run
+workflow**). It stops if `index.html` or the file it redirects to is missing. `gh-pages` is overwritten each time, so
+never edit it directly.
+
 ## Files
 
 | Path | What it is |
@@ -59,5 +67,6 @@ build without the link check.
 | `data/settings-data_v1.0.json` | All records with their verification results |
 | `data/link-check_v1.0.json` | One row per doc URL: status and page title |
 | `img/` | Screenshots (to be added) |
+| `.github/workflows/update-gh-pages.yml` | Publishes `main` to `gh-pages` for GitHub Pages |
 
 *Unofficial guide; not affiliated with or endorsed by Anthropic.*
