@@ -20,10 +20,10 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 import records as R  # noqa: E402
 
-GUIDE_VERSION = "1.0"
-TARGET_APP_VERSION = "19.9903.1"   # as requested; not yet confirmed in About Claude
-APP_VERSION_CONFIRMED = False
-UA = "settings-guide-link-check/1.0"
+GUIDE_VERSION = "1.1"
+TARGET_APP_VERSION = "19.9903.1"   # About Claude: Version 19.9903.1 (f254c3), Windows, 2026-12-12
+APP_VERSION_CONFIRMED = True
+UA = "settings-guide-link-check/1.1"
 
 
 def norm(s):

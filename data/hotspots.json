@@ -1,0 +1,233 @@
+{
+  "your-claude.instructions": {
+    "screen": "your-claude",
+    "x": 23.05,
+    "y": 7.74,
+    "w": 74.41,
+    "h": 30.96
+  },
+  "your-claude.search-chats": {
+    "screen": "your-claude",
+    "x": 23.05,
+    "y": 49.69,
+    "w": 74.41,
+    "h": 5.49
+  },
+  "your-claude.generate-memory": {
+    "screen": "your-claude",
+    "x": 23.05,
+    "y": 58.3,
+    "w": 74.41,
+    "h": 7.87
+  },
+  "your-claude.sensitive-topics": {
+    "screen": "your-claude",
+    "x": 23.05,
+    "y": 69.41,
+    "w": 74.41,
+    "h": 7.99
+  },
+  "your-claude.your-memory": {
+    "screen": "your-claude",
+    "x": 23.05,
+    "y": 89.14,
+    "w": 74.41,
+    "h": 5.37
+  },
+  "your-claude.import-memory": {
+    "screen": "your-claude",
+    "x": 23.05,
+    "y": 97.75,
+    "w": 74.41,
+    "h": 2.12
+  },
+  "appearance.theme": {
+    "screen": "appearance",
+    "x": 23.05,
+    "y": 11.99,
+    "w": 74.41,
+    "h": 3.75
+  },
+  "appearance.interface-font": {
+    "screen": "appearance",
+    "x": 23.05,
+    "y": 18.73,
+    "w": 74.41,
+    "h": 3.75
+  },
+  "appearance.response-font": {
+    "screen": "appearance",
+    "x": 23.05,
+    "y": 25.34,
+    "w": 74.41,
+    "h": 3.75
+  },
+  "capabilities.create-edit-files": {
+    "screen": "capabilities",
+    "x": 23.05,
+    "y": 32.71,
+    "w": 74.41,
+    "h": 11.24
+  },
+  "capabilities.network-egress": {
+    "screen": "capabilities",
+    "x": 25.2,
+    "y": 46.69,
+    "w": 72.27,
+    "h": 7.74
+  },
+  "capabilities.design-systems": {
+    "screen": "capabilities",
+    "x": 23.05,
+    "y": 90.89,
+    "w": 74.41,
+    "h": 7.99
+  },
+  "desktop.release-channel": {
+    "screen": "desktop-app",
+    "x": 23.05,
+    "y": 17.73,
+    "w": 74.41,
+    "h": 5.49
+  },
+  "desktop.quick-entry": {
+    "screen": "desktop-app",
+    "x": 23.05,
+    "y": 34.96,
+    "w": 74.41,
+    "h": 5.24
+  },
+  "desktop.keep-awake": {
+    "screen": "desktop-app",
+    "x": 23.05,
+    "y": 69.41,
+    "w": 74.41,
+    "h": 7.74
+  },
+  "code.branch-prefix": {
+    "screen": "code",
+    "x": 23.05,
+    "y": 58.43,
+    "w": 74.41,
+    "h": 5.49
+  },
+  "privacy.help-improve": {
+    "screen": "privacy",
+    "x": 23.05,
+    "y": 54.56,
+    "w": 74.41,
+    "h": 8.61
+  },
+  "privacy.export-data": {
+    "screen": "privacy",
+    "x": 23.05,
+    "y": 75.66,
+    "w": 74.41,
+    "h": 4.0
+  },
+  "privacy.shared-chats": {
+    "screen": "privacy",
+    "x": 23.05,
+    "y": 82.4,
+    "w": 74.41,
+    "h": 3.75
+  },
+  "account.org-id": {
+    "screen": "account",
+    "x": 23.05,
+    "y": 48.94,
+    "w": 74.41,
+    "h": 3.5
+  },
+  "account.where-logged-in": {
+    "screen": "account",
+    "x": 23.05,
+    "y": 77.65,
+    "w": 58.98,
+    "h": 22.22
+  },
+  "account.logout-all": {
+    "screen": "account",
+    "x": 83.01,
+    "y": 77.65,
+    "w": 14.45,
+    "h": 4.0
+  },
+  "usage.current-session": {
+    "screen": "usage",
+    "x": 23.05,
+    "y": 17.73,
+    "w": 74.41,
+    "h": 6.49
+  },
+  "usage.weekly": {
+    "screen": "usage",
+    "x": 23.05,
+    "y": 27.47,
+    "w": 74.41,
+    "h": 6.24
+  },
+  "usage.limit-resets": {
+    "screen": "usage",
+    "x": 23.05,
+    "y": 61.17,
+    "w": 74.41,
+    "h": 18.73
+  },
+  "usage.credits": {
+    "screen": "usage",
+    "x": 23.05,
+    "y": 86.64,
+    "w": 74.41,
+    "h": 9.74
+  },
+  "billing.upgrade": {
+    "screen": "billing",
+    "x": 88.67,
+    "y": 11.49,
+    "w": 8.79,
+    "h": 4.0
+  },
+  "billing.payment-method": {
+    "screen": "billing",
+    "x": 23.05,
+    "y": 31.21,
+    "w": 74.41,
+    "h": 6.24
+  },
+  "wellbeing.break-reminders": {
+    "screen": "wellbeing",
+    "x": 23.05,
+    "y": 12.48,
+    "w": 74.41,
+    "h": 5.74
+  },
+  "wellbeing.quiet-hours": {
+    "screen": "wellbeing",
+    "x": 23.05,
+    "y": 22.22,
+    "w": 74.41,
+    "h": 11.74
+  },
+  "wellbeing.reflect": {
+    "screen": "wellbeing",
+    "x": 23.05,
+    "y": 40.95,
+    "w": 74.41,
+    "h": 9.49
+  },
+  "outside.language": {
+    "screen": "outside",
+    "x": 1.19,
+    "y": 13.98,
+    "w": 19.35,
+    "h": 3.25
+  },
+  "outside.connectors": {
+    "screen": "outside",
+    "x": 84.97,
+    "y": 7.74,
+    "w": 6.7,
+    "h": 3.25
+  }
+}

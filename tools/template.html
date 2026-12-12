@@ -189,9 +189,9 @@ function badges(r, short) {
 
 function renderBanner() {
   const conf = D.app_version_confirmed ? "" : ` <span class="pill-warn">(not yet confirmed in About Claude)</span>`;
-  const shots = D.screens.filter(s => s.image_present).length;
+  const shots = D.screens.filter(s => s.image_present).length, absent = D.screens.filter(s => s.absent).length;
   $("#banner").innerHTML =
-    `<span>Screenshots: <b>v${esc(D.app_version)}</b>${conf} · ${shots}/${D.screens.length} screens captured</span>` +
+    `<span>Screenshots: <b>v${esc(D.app_version)}</b>${conf} · ${shots}/${D.screens.length - absent} screens captured${absent ? ` · ${absent} not in this version` : ""}</span>` +
     `<span>Docs links: <b>live</b> · last verified <b>${esc(D.generated)}</b></span>` +
     `<span>${D.records.filter(r => r.verified.evidence_found).length}/${D.records.length} settings confirmed in official docs</span>`;
 }
@@ -248,7 +248,10 @@ function renderMain() {
     h += `</div>`;
     const placed = all.filter(r => { const p = hotspot(r); return p && p.screen === s.id; }).length;
     const ov = overlaps(all.map(hotspot).filter(p => p && p.screen === s.id));
-    h += `<p style="font-size:12.5px;color:var(--muted);margin:8px 2px 0">${placed}/${all.length} hotspots placed${ov ? ` · <span class="pill-warn">${ov} overlapping pair(s)</span>` : ""}${st.edit ? " · Select a setting below, then drag a box on the screenshot." : ""}</p>`;
+    h += `<p style="font-size:12.5px;color:var(--muted);margin:8px 2px 0">${placed}/${all.length} hotspots placed${ov ? ` · <span class="pill-warn">${ov} overlapping pair(s)</span>` : ""}${st.edit ? " · Select a setting below, then drag a box on the screenshot." : ""}${s.shot_note ? ` · ${esc(s.shot_note)}` : ""} · Personal data is covered with grey boxes.</p>`;
+  } else if (s.absent) {
+    h += `<div class="placeholder"><div><b>Not in this app version</b></div>
+      <div style="font-size:13px">${esc(s.absent)}</div></div>`;
   } else {
     h += `<div class="placeholder" id="drop"><div><b>Screenshot not captured yet</b></div>
       <code>[SCREENSHOT NEEDED: ${esc(s.image)}]</code>
