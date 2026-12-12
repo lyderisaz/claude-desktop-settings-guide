@@ -8,22 +8,23 @@ Outputs (names carry the guide version):
   data/settings-data_v<V>.json
   claude-desktop-settings-guide_v<V>.html
   data/link-check_v<V>.json   (one row per doc URL: status, title, quotes found or missing)
-Optional inputs:
-  data/hotspots.json   {record_id: {screen, x, y, w, h}} in % of the screenshot (export it from the page)
-  data/app-seen.json   [record_id, ...] settings confirmed in the running app
-  img/<screen>.png     one screenshot per Settings section
+Inputs besides tools/records.py:
+  data/app-layout_<look>.json   how one app look draws each Settings section (rows, controls, linked record ids).
+                                A record linked from a layout counts as seen in the app. LOOKS lists the looks the
+                                page offers; a look without a file is shown as "not captured yet".
 """
-import datetime, html, json, os, re, sys, urllib.request, urllib.error
+import datetime, glob, html, json, os, re, sys, urllib.request, urllib.error
 from concurrent.futures import ThreadPoolExecutor
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 import records as R  # noqa: E402
 
-GUIDE_VERSION = "1.1"
+GUIDE_VERSION = "1.2"
 TARGET_APP_VERSION = "19.9903.1"   # About Claude: Version 19.9903.1 (f254c3), Windows, 2026-12-12
 APP_VERSION_CONFIRMED = True
-UA = "settings-guide-link-check/1.1"
+UA = "settings-guide-link-check/1.2"
+LOOKS = [("new", "New look (Beta)"), ("old", "Old look")]   # order shown in the page
 
 
 def norm(s):
@@ -84,17 +85,31 @@ def main():
         with ThreadPoolExecutor(8) as ex:
             checks = {c["url"]: c for c in ex.map(check_url, bases)}
 
-    hotspots = {}
-    hp = os.path.join(ROOT, "data", "hotspots.json")
-    if os.path.exists(hp):
-        hotspots = json.load(open(hp, encoding="utf-8"))
-
-    app_seen = set()
-    ap = os.path.join(ROOT, "data", "app-seen.json")   # list of record ids confirmed in the running app
-    if os.path.exists(ap):
-        app_seen = set(json.load(open(ap, encoding="utf-8")))
-
     out, problems = [], []
+    rec_ids = {rec["id"] for rec in R.RECORDS}
+    screen_ids = {s["id"] for s in R.SCREENS}
+    layouts = {}
+    for f in sorted(glob.glob(os.path.join(ROOT, "data", "app-layout_*.json"))):
+        lay = json.load(open(f, encoding="utf-8"))
+        layouts[lay["look"]] = lay
+    where = {}   # record id -> {look: [screen, ...]}
+    for look, lay in layouts.items():
+        if look not in dict(LOOKS):
+            problems.append(f"layout look '{look}' is not in LOOKS")
+        for sid, rows in lay["screens"].items():
+            if sid not in screen_ids:
+                problems.append(f"layout {look}: unknown screen '{sid}'")
+            for row in rows:
+                for item in [row] + row.get("menu", []):
+                    rid = item.get("rid")
+                    if rid and rid not in rec_ids:
+                        problems.append(f"layout {look}/{sid}: unknown record id '{rid}'")
+                    elif rid:
+                        where.setdefault(rid, {}).setdefault(look, []).append(sid)
+    new = layouts.get("new")
+    if new and new["app_version"] != TARGET_APP_VERSION:
+        problems.append(f"new-look layout is from {new['app_version']}, TARGET_APP_VERSION is {TARGET_APP_VERSION}")
+    app_seen = set(where)
     for rec in R.RECORDS:
         rec = json.loads(json.dumps(rec))
         c = checks.get(rec["doc_url"].split("#")[0]) if rec["doc_url"] else None
@@ -105,6 +120,7 @@ def main():
             "date": today, "link_status": c["status"] if c else None,
             "evidence_found": found if c and c["status"] == 200 else None,
             "app_seen": rec["id"] in app_seen,
+            "in_looks": where.get(rec["id"], {}),
         }
         if rec["id"] in app_seen and c and c["status"] == 200 and found:
             rec["claim"] = "confirmed in docs and in app"
@@ -117,18 +133,17 @@ def main():
             rec["claim"] = "unverified (link not checked)" if offline else "unverified (link failed)"
             if not offline:
                 problems.append(f"{rec['id']}: link status {c and c['status']} {c and c['error']}")
-        rec["hotspot"] = hotspots.get(rec["id"])
         out.append(rec)
 
-    screens = []
-    for s in R.SCREENS:
-        img = f"img/{s['id']}.png"
-        screens.append({**s, "image": img, "image_present": os.path.exists(os.path.join(ROOT, img))})
+    screens = [{**s, "in_looks": [lk for lk, lay in layouts.items() if s["id"] in lay["screens"]]} for s in R.SCREENS]
+    looks = [{"id": lk, "label": label, "present": lk in layouts,
+              **({k: layouts[lk][k] for k in ("app_version", "platform", "plan", "captured")} if lk in layouts else {})}
+             for lk, label in LOOKS]
 
     data = {
         "guide_version": GUIDE_VERSION, "generated": today,
         "app_version": TARGET_APP_VERSION, "app_version_confirmed": APP_VERSION_CONFIRMED,
-        "screens": screens, "records": out,
+        "looks": looks, "layouts": layouts, "screens": screens, "records": out,
         "sources": [{"url": c["url"], "title": c["title"], "status": c["status"]} for c in checks.values()],
     }
     v = GUIDE_VERSION
@@ -145,8 +160,8 @@ def main():
         f.write(page)
 
     ok = sum(1 for r in out if r["claim"].startswith("confirmed"))
-    print(f"records: {len(out)}  confirmed in docs: {ok}  doc URLs: {len(bases)}  "
-          f"live: {sum(1 for c in checks.values() if c['status'] == 200)}")
+    print(f"records: {len(out)}  confirmed in docs: {ok}  seen in app: {len(app_seen)}  doc URLs: {len(bases)}  "
+          f"live: {sum(1 for c in checks.values() if c['status'] == 200)}  looks: {', '.join(layouts) or 'none'}")
     for p in problems:
         print("PROBLEM", p)
     return 1 if problems and not offline else 0

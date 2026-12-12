@@ -2,8 +2,7 @@
 
 Every record is built from official documentation only. `evidence` is a verbatim
 fragment of the page at `doc_url`; tools/build.py checks that it still appears there.
-Nothing here has been checked against the running app yet: `app_seen` stays False
-until someone confirms the control in Claude Desktop and adds a screenshot hotspot.
+Whether a control is in the running app comes from data/app-layout_<look>.json, not from here.
 """
 
 S = "https://support.claude.com/en/articles/"
@@ -16,34 +15,26 @@ ORG = ["Team", "Enterprise"]
 DESKTOP_OS = ["macOS", "Windows", "Linux"]
 MW = ["macOS", "Windows"]
 
-# Screens = Settings sections in the updated layout, in sidebar order.
+# Screens = Settings sections in the new look's sidebar order, then sections the docs name but the new look lacks,
+# then controls outside the Settings window. data/app-layout_<look>.json draws each screen.
 SCREENS = [
-    {"id": "your-claude", "title": "Your Claude", "older": "Account / Memory / Capabilities",
-     "shot_note": "Top of the section. Below it: Import memory (button) and Export memory."},
-    {"id": "appearance", "title": "Appearance", "older": "General",
-     "shot_note": "Top of the section. Below it: Scroll to the bottom on send, Single-key shortcuts, and Code (theme, font, font size)."},
-    {"id": "capabilities", "title": "Capabilities", "older": "Capabilities / System",
-     "shot_note": "Top of the section. Below it: Voice, Claude in other apps, Site permissions, Computer use, Where Claude works, Advanced, Claude Science, Remote compute, Projects."},
-    {"id": "desktop-app", "title": "Desktop app", "older": "This computer › System / Extensions / Developer",
-     "shot_note": "Top of the section. Below it: Storage, Storage folder, Trusted folders, Browser use. No Extensions entry in this layout."},
-    {"id": "code", "title": "Code", "older": "Claude Code",
-     "shot_note": "Top of the section. Below it: Claude Code sign-ins, Dynamic workflows, Prompt suggestions, Pull requests, Tools Claude can use, Local development, Archive inactive sessions, Worktree location, Remote Control, Sleep, Cloud environments."},
+    {"id": "account", "title": "Account", "older": "Account"},
+    {"id": "billing", "title": "Billing", "older": "Billing"},
+    {"id": "usage", "title": "Usage", "older": "Usage"},
+    {"id": "appearance", "title": "Appearance", "older": "General"},
+    {"id": "your-claude", "title": "Your Claude", "older": "Account / Memory / Capabilities"},
+    {"id": "capabilities", "title": "Capabilities", "older": "Capabilities / System"},
+    {"id": "notifications", "title": "Notifications", "older": "not described in the docs"},
+    {"id": "privacy", "title": "Privacy", "older": "Privacy"},
+    {"id": "wellbeing", "title": "Wellbeing", "older": "Time and focus / Reflect"},
+    {"id": "plugins", "title": "Plugins", "older": "Customize › Connectors"},
+    {"id": "code", "title": "Code", "older": "Claude Code"},
+    {"id": "desktop-app", "title": "Desktop app", "older": "This computer › System / Extensions / Developer"},
     {"id": "cowork", "title": "Cowork", "older": "Cowork",
-     "absent": "There is no Cowork section in Settings in v19.9903.1 (Windows, Pro plan, new look). Preferred browser is under Capabilities › Where Claude works."},
-    {"id": "privacy", "title": "Privacy", "older": "Privacy",
-     "shot_note": "Top of the section. Below it: Your feedback, Memory preferences, Shared Code sessions, Delete sessions stored by Anthropic."},
-    {"id": "account", "title": "Account", "older": "Account",
-     "shot_note": "Top of the section. Below it: the rest of the sign-in list, Trusted devices, Passkey, Require trusted devices, Local devices, Delete account, Chrome on your computer."},
-    {"id": "usage", "title": "Usage", "older": "Usage",
-     "shot_note": "Top of the section. Below it: Buy usage credits, Monthly spend limit."},
-    {"id": "billing", "title": "Billing", "older": "Billing",
-     "shot_note": "Top of the section. Below it: Invoices and Cancellation."},
-    {"id": "wellbeing", "title": "Wellbeing", "older": "Time and focus / Reflect",
-     "shot_note": "Whole section."},
+     "absent": "The new look has no Cowork section (checked in 19.9903.1, Windows, Pro). Preferred browser moved to Capabilities › Where Claude works."},
     {"id": "analytics", "title": "Analytics", "older": "Analytics",
-     "absent": "There is no Analytics section in Settings in v19.9903.1 on this Pro account. The docs say only Team and Enterprise members with Analytics access see it."},
-    {"id": "outside", "title": "Outside Settings", "older": "Profile menu / Customize",
-     "shot_note": "Two captures side by side. Left: the profile menu (opened from Chat). Right: Settings › Plugins, where the Connectors filter now lives."},
+     "absent": "Not on the checked Pro account. The docs say only Team and Enterprise members with Analytics access see it."},
+    {"id": "outside", "title": "Outside Settings", "older": "Profile menu / Customize"},
 ]
 
 
