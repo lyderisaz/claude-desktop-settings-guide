@@ -70,6 +70,8 @@ never edit it directly.
 | `tools/records.py` | Source records: label, path, older-layout paths, availability, description, doc URL, evidence quote |
 | `tools/build.py` | Link and evidence checker; writes the data file and the HTML |
 | `tools/template.html` | Page template (inline CSS and JS, no external dependencies) |
+| `tools/social_card.py` | Makes `img/social-preview.png` from the built page (headless Edge capture, then Pillow); run after a build |
+| `img/social-preview.png` | Social preview image, 1280×640, used by the pages' Open Graph tags and for the repo's social preview |
 | `data/app-layout_new-look.json` | The new look's Settings sections, row by row (collected data; the page is built from it) |
 | `data/settings-data_v1.3.json` | All records with their verification results and where each appears in each look |
 | `data/link-check_v1.3.json` | One row per doc URL: status and page title |

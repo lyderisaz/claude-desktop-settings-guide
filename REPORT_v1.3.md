@@ -90,6 +90,22 @@ filter by the docs must say that it is one.
   it without removing anything. The docs filter came back under that name, and the same principle was applied
   to OS and mode.
 
+## Social preview image
+
+Owner: an image for sharing the guide on social media was missing.
+
+- `img/social-preview.png` is 1280×640 and 141 KiB. It shows an "Unofficial" pill, the title and a one-line
+  description on the left, and a capture of the built page on the right (the left menu and the Account panel). The
+  capture is the schematic with placeholder values, so it holds no personal data.
+- `tools/social_card.py` makes it in two steps. Headless Microsoft Edge captures the built page at 2× scale, and
+  Pillow lays out the card. The capture stays in a temporary folder and is never saved to the repo. msedge.exe
+  returns before its headless child has written the file, so the script waits for the file to stop growing.
+- The guide page and `index.html` now carry `description`, Open Graph tags (`og:title`, `og:description`, `og:url`,
+  `og:image` with size and alt text) and `twitter:card = summary_large_image`. A shared link to the site shows the
+  card.
+- GitHub's own repository social preview cannot be set through the API. The owner uploads the same file under
+  Settings → General → Social preview.
+
 ## Coverage
 
 - Docs check (live run): **63 / 63** evidence quotes found, **38 / 38** doc URLs HTTP 200.
