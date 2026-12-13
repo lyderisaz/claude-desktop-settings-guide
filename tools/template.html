@@ -56,22 +56,62 @@ main{padding:20px 24px 40px;min-width:0}
 .tools{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
 
 .stage-wrap{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:12px;margin-bottom:18px}
-.stage{position:relative;display:block;width:100%;user-select:none}
-.stage img{display:block;width:100%;height:auto;border-radius:6px}
-.hs{position:absolute;border:2px solid transparent;border-radius:6px;background:transparent;padding:0}
-.outlines .hs{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent)}
-.hs:hover,.hs:focus-visible,.hs.sel{border-color:var(--focus);background:color-mix(in srgb,var(--focus) 18%,transparent)}
-.hs .num{position:absolute;top:-10px;left:-10px;min-width:20px;height:20px;border-radius:10px;background:var(--accent);color:var(--accent-ink);font-size:11px;font-weight:700;display:grid;place-items:center;padding:0 5px}
-.hs .tip{display:none;position:absolute;left:0;top:calc(100% + 8px);z-index:5;width:max-content;max-width:300px;background:var(--ink);color:var(--bg);padding:8px 10px;border-radius:8px;font-size:12.5px;text-align:left;line-height:1.4;box-shadow:var(--shadow)}
-.hs:hover .tip,.hs:focus-visible .tip{display:block}
-.hs.warnflag{border-style:dashed}
-.drawing{position:absolute;border:2px dashed var(--focus);background:color-mix(in srgb,var(--focus) 15%,transparent);pointer-events:none}
-.editing .stage{cursor:crosshair}
-
 .placeholder{border:2px dashed var(--line);border-radius:8px;padding:28px 18px;text-align:center;color:var(--muted)}
 .placeholder code{display:inline-block;background:var(--soft);color:var(--ink);padding:3px 8px;border-radius:6px;font-size:13px;margin:6px 0}
-.placeholder.drag{border-color:var(--accent);background:var(--accent-soft)}
-
+.legend{font-size:12.5px;color:var(--muted);margin:8px 2px 0}
+/* schematic of the Settings dialog */
+.mock{--m-bg:var(--panel);--m-side:var(--soft);border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--m-bg);font-size:13.5px}
+.mtop{display:flex;justify-content:space-between;align-items:center;padding:9px 14px;border-bottom:1px solid var(--line);font-weight:600}
+.mtop .tag{font-weight:500}
+.mbody{display:grid;grid-template-columns:190px minmax(0,1fr);min-height:320px}
+.mside{background:var(--m-side);border-right:1px solid var(--line);padding:10px 8px;display:flex;flex-direction:column;gap:2px}
+.mside .msearch{border:1px solid var(--line);border-radius:7px;padding:4px 8px;color:var(--muted);font-size:12.5px;margin-bottom:6px;background:var(--m-bg)}
+.mside button{border:0;background:transparent;text-align:left;padding:5px 9px;border-radius:7px;font-size:13px}
+.mside button:hover{background:var(--line)}
+.mside button[aria-current=page]{background:var(--line);font-weight:600}
+.mside hr{border:0;border-top:1px solid var(--line);margin:5px 6px;width:auto}
+.mside .mfoot{margin-top:auto;color:var(--muted);font-size:12px;padding:6px 9px 2px}
+.mmain{padding:10px 18px 18px;min-width:0}
+.mh{display:flex;align-items:center;gap:8px;margin:16px 0 2px;font-weight:650;font-size:14px}
+.mh:first-child{margin-top:4px}
+.mh .grow{flex:1}
+.mhd{margin:0 0 6px;color:var(--muted);font-size:12.5px}
+.mrow{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;text-align:left;padding:8px 6px;border:0;border-bottom:1px solid var(--line);background:transparent;border-radius:0}
+.mrow.ind{padding-left:28px}
+.mrow.linked{cursor:pointer}
+.mrow.linked:hover,.mrow.linked:focus-visible{background:var(--accent-soft)}
+.mrow.sel{background:color-mix(in srgb,var(--focus) 18%,transparent);box-shadow:inset 3px 0 0 var(--focus)}
+.mrow.dim{opacity:.45}
+.mrow .mt b{font-weight:550}
+.mrow .mt small{display:block;color:var(--muted);font-size:12.3px;line-height:1.4}
+.mrow .mt i{display:block;color:var(--warn);font-size:12px;font-style:normal}
+.mnum{width:22px;height:22px;border-radius:11px;background:var(--accent);color:var(--accent-ink);font-size:11px;font-weight:700;display:grid;place-items:center}
+.mnum.away{background:var(--accent-soft);color:var(--accent)}
+.mx{font-size:10.5px;color:var(--muted);border:1px dashed var(--line);border-radius:999px;padding:0 6px;white-space:nowrap}
+.mtag{font-size:10.5px;color:var(--muted);background:var(--soft);border:1px solid var(--line);border-radius:5px;padding:0 5px;margin-left:6px;font-weight:500;vertical-align:1px}
+.mc{display:flex;gap:6px;align-items:center;justify-content:flex-end;flex-wrap:wrap}
+.sw{width:30px;height:17px;border-radius:9px;background:var(--line);position:relative;display:inline-block}
+.sw::after{content:"";position:absolute;top:2px;left:7px;width:13px;height:13px;border-radius:50%;background:var(--panel);box-shadow:0 0 0 1px var(--line)}
+.ms,.mi,.mbtn,.mval{font-size:12.5px;border:1px solid var(--line);border-radius:7px;padding:3px 9px;white-space:nowrap;background:var(--m-bg)}
+.ms::after{content:" ▾";color:var(--muted)}
+.mi{color:var(--muted);min-width:120px}
+.mval{border-color:transparent;color:var(--muted)}
+.mbtn.danger{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 40%,transparent)}
+.mseg{display:inline-flex;border:1px solid var(--line);border-radius:7px;overflow:hidden;font-size:12px}
+.mseg span{padding:3px 8px}.mseg span+span{border-left:1px solid var(--line)}
+.mseg span:first-child{background:var(--soft)}
+.mblock{grid-column:2 / 4;margin-top:4px}
+.ta{display:block;border:1px solid var(--line);border-radius:7px;background:var(--soft);color:var(--muted);padding:10px;min-height:70px;font-size:12.5px}
+.tbl{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;border:1px solid var(--line);border-radius:7px;font-size:11.5px;color:var(--muted);padding:5px 8px}
+.meter{display:inline-block;width:160px;height:7px;border-radius:4px;background:var(--line)}
+.days{display:flex;gap:5px}.days span{width:22px;height:22px;border-radius:11px;background:var(--soft);border:1px solid var(--line);display:grid;place-items:center;font-size:10.5px;color:var(--muted)}
+.avatar{width:30px;height:30px;border-radius:15px;background:var(--line)}
+.mlink{color:var(--accent);font-size:12.5px}
+.mempty{text-align:center;color:var(--muted);padding:6px 0}
+.mmenu{width:280px;border:1px solid var(--line);border-radius:12px;background:var(--panel);box-shadow:var(--shadow);padding:6px;margin-bottom:14px}
+.mmenu .mrow{grid-template-columns:24px 1fr auto;border:0;border-radius:7px;padding:5px 6px}
+.mmenu hr{border:0;border-top:1px solid var(--line);margin:4px 2px}
+.muted{color:var(--muted)}
 .list{display:grid;gap:10px;counter-reset:n}
 .card{display:grid;grid-template-columns:34px 1fr;gap:10px;text-align:left;width:100%;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;box-shadow:var(--shadow)}
 .card:hover{border-color:var(--accent)}
@@ -108,10 +148,14 @@ footer li{break-inside:avoid;margin-bottom:3px}
 
 @media (max-width:860px){
   .layout{grid-template-columns:1fr}
+  header.top{position:static}
   nav.side{position:static;max-height:none;border-right:0;border-bottom:1px solid var(--line)}
   nav.side ul{display:flex;flex-wrap:wrap;gap:4px}
   nav.side .older{display:none}
-  .stage .hs{display:none}
+  .mbody{grid-template-columns:1fr}
+  .mside{display:none}
+  .mrow{grid-template-columns:24px minmax(0,1fr)}
+  .mrow .mc{grid-column:2;justify-content:flex-start}
   footer ol{columns:1}
 }
 </style>
@@ -127,7 +171,7 @@ footer li{break-inside:avoid;margin-bottom:3px}
     <div class="seg" role="group" aria-label="Mode" id="modeSeg"></div>
     <span class="ctl"><label for="os">OS</label><select id="os"></select></span>
     <span class="ctl"><label for="plan">Plan</label><select id="plan"></select></span>
-    <button class="iconbtn" id="outlineBtn" aria-pressed="true">Hotspot outlines</button>
+    <div class="seg" role="group" aria-label="App look" id="lookSeg"></div>
     <button class="iconbtn" id="themeBtn" aria-label="Toggle light or dark theme">Light / Dark</button>
   </div>
   <div class="banner" id="banner"></div>
@@ -142,8 +186,6 @@ footer li{break-inside:avoid;margin-bottom:3px}
 
 <footer id="foot"></footer>
 
-<input type="file" id="file" accept="image/*" hidden>
-
 <script>
 const D = /*__DATA__*/null;
 const $ = s => document.querySelector(s);
@@ -151,12 +193,11 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt
 const MODES = ["all","chat","code","cowork"], MODE_LABEL = {all:"All",chat:"Chat",code:"Code",cowork:"Cowork"};
 const OSES = ["Any","macOS","Windows","Linux"];
 const PLANS = ["Any","Free","Pro","Max","Ultra","Team","Enterprise"];
-const LS = "cdsg-hotspots-v1";
 const st = {screen: D.screens[0].id, mode: "all", os: "Any", plan: "Any", q: "", sel: null,
-            outlines: true, edit: false, userImg: {}, broken: {},
-            local: JSON.parse(localStorage.getItem(LS) || "{}")};
+            look: (D.looks.find(l => l.present) || D.looks[0]).id, from: "chat"};
 const byId = Object.fromEntries(D.records.map(r => [r.id, r]));
-const hotspot = r => st.local[r.id] || r.hotspot;
+const scrById = Object.fromEntries(D.screens.map(s => [s.id, s]));
+const lookOf = id => D.looks.find(l => l.id === id);
 
 function matches(r) {
   if (st.mode !== "all" && !(r.mode === st.mode || r.mode === "all")) return false;
@@ -172,10 +213,16 @@ const recsOf = sid => D.records.filter(r => r.screen === sid);
 
 function claimBadge(r) {
   const v = r.verified;
-  if (v.app_seen) return `<span class="b ok">Seen in app</span>`;
   if (v.link_status === 200 && v.evidence_found) return `<span class="b ok" title="Evidence quote found on the live doc page">Confirmed in docs</span>`;
   if (v.link_status === 200) return `<span class="b warn">Docs changed: re-check</span>`;
   return `<span class="b bad">Link unverified</span>`;
+}
+function lookBadge(r) {
+  const L = lookOf(st.look), name = L.label.replace(/ \(.*\)/, "").toLowerCase();
+  if (!L.present) return "";
+  const at = r.verified.in_looks[st.look];
+  if (!at) return `<span class="b warn" title="Not found in Claude Desktop v${esc(L.app_version)} (${esc(L.platform)}, ${esc(L.plan)} plan)">Not found in the ${esc(name)}</span>`;
+  return `<span class="b ok">In the ${esc(name)}${at.includes(r.screen) ? "" : ` › ${esc(at.map(x => scrById[x].title).join(", "))}`}</span>`;
 }
 function badges(r, short) {
   const a = r.availability, out = [];
@@ -183,20 +230,21 @@ function badges(r, short) {
   if (a.plans.length < 6) out.push(`<span class="b">${esc(a.plans.join(", "))}</span>`);
   if (a.os.length < 3) out.push(`<span class="b">${esc(a.os.join(", "))}</span>`);
   if (a.admin_lockable) out.push(`<span class="b" title="An organization Owner or IT policy can turn this off or lock it">Admin-controllable</span>`);
-  if (!short) out.push(claimBadge(r));
+  if (!short) { out.push(claimBadge(r)); out.push(lookBadge(r)); }
   return `<div class="badges">${out.join("")}</div>`;
 }
 
 function renderBanner() {
-  const conf = D.app_version_confirmed ? "" : ` <span class="pill-warn">(not yet confirmed in About Claude)</span>`;
-  const shots = D.screens.filter(s => s.image_present).length;
-  $("#banner").innerHTML =
-    `<span>Screenshots: <b>v${esc(D.app_version)}</b>${conf} · ${shots}/${D.screens.length} screens captured</span>` +
+  const L = lookOf(st.look);
+  const from = L.present ? `<span>Drawn from Claude Desktop <b>v${esc(L.app_version)}</b> · <b>${esc(L.label)}</b> · ${esc(L.platform)} · ${esc(L.plan)} plan · ${esc(L.captured)}</span>`
+                         : `<span><b>${esc(L.label)}</b>: not captured yet</span>`;
+  $("#banner").innerHTML = from +
     `<span>Docs links: <b>live</b> · last verified <b>${esc(D.generated)}</b></span>` +
-    `<span>${D.records.filter(r => r.verified.evidence_found).length}/${D.records.length} settings confirmed in official docs</span>`;
+    `<span>${D.records.filter(r => r.verified.evidence_found).length}/${D.records.length} settings confirmed in official docs · ${D.records.filter(r => r.verified.in_looks[st.look]).length} found in this look</span>`;
 }
 function renderControls() {
   $("#modeSeg").innerHTML = MODES.map(m => `<button data-m="${m}" aria-pressed="${st.mode === m}">${MODE_LABEL[m]}</button>`).join("");
+  $("#lookSeg").innerHTML = D.looks.map(l => `<button data-look="${l.id}" aria-pressed="${st.look === l.id}" title="${l.present ? `Captured in v${esc(l.app_version)}` : "Not captured yet"}">${esc(l.label)}${l.present ? "" : " ·  soon"}</button>`).join("");
   $("#os").innerHTML = OSES.map(o => `<option ${st.os === o ? "selected" : ""}>${o}</option>`).join("");
   $("#plan").innerHTML = PLANS.map(o => `<option ${st.plan === o ? "selected" : ""}>${o}</option>`).join("");
 }
@@ -229,52 +277,90 @@ function renderMain() {
     return;
   }
   const s = D.screens.find(x => x.id === st.screen), all = recsOf(s.id), vis = all.filter(matches);
-  const src = st.userImg[s.id] || (s.image_present && !st.broken[s.id] ? s.image : null);
   let h = `<div class="screen-head"><h1>${esc(s.title)}</h1>
     <p>${s.id === "outside" ? "Controls that live outside the Settings window but are referenced from it." : `Settings › ${esc(s.title)}`} · Older layout: ${esc(s.older)}</p></div>`;
-  h += `<div class="tools">
-    <button class="iconbtn" id="loadImg">${src && st.userImg[s.id] ? "Replace" : "Load"} screenshot…</button>
-    ${src ? `<button class="iconbtn" id="editBtn" aria-pressed="${st.edit}">${st.edit ? "Done placing" : "Place hotspots"}</button>` : ""}
-    <button class="iconbtn" id="exportBtn">Export hotspots.json</button>
-    <button class="iconbtn" id="importBtn">Import hotspots.json</button></div>`;
-  h += `<div class="stage-wrap ${st.outlines ? "outlines" : ""} ${st.edit ? "editing" : ""}">`;
-  if (src) {
-    h += `<div class="stage" id="stage"><img id="shot" src="${esc(src)}" alt="Screenshot of Settings › ${esc(s.title)} in Claude Desktop" draggable="false">`;
-    all.forEach((r, i) => {
-      const p = hotspot(r); if (!p || p.screen !== s.id || !matches(r)) return;
-      h += `<button class="hs ${st.sel === r.id ? "sel" : ""}" data-id="${r.id}" style="left:${p.x}%;top:${p.y}%;width:${p.w}%;height:${p.h}%" aria-label="${i + 1}. ${esc(r.label)}">
-        <span class="num">${i + 1}</span><span class="tip" role="tooltip"><b>${esc(r.label)}</b><br>${esc(r.description)}</span></button>`;
-    });
-    h += `</div>`;
-    const placed = all.filter(r => { const p = hotspot(r); return p && p.screen === s.id; }).length;
-    const ov = overlaps(all.map(hotspot).filter(p => p && p.screen === s.id));
-    h += `<p style="font-size:12.5px;color:var(--muted);margin:8px 2px 0">${placed}/${all.length} hotspots placed${ov ? ` · <span class="pill-warn">${ov} overlapping pair(s)</span>` : ""}${st.edit ? " · Select a setting below, then drag a box on the screenshot." : ""}</p>`;
-  } else {
-    h += `<div class="placeholder" id="drop"><div><b>Screenshot not captured yet</b></div>
-      <code>[SCREENSHOT NEEDED: ${esc(s.image)}]</code>
-      <div style="font-size:13px">Open Claude Desktop › Settings › ${esc(s.title)}, take a screenshot, then drop it here or use “Load screenshot…”.<br>
-      It stays in this browser only. To publish it, save it as <code>${esc(s.image)}</code> in the repository.</div></div>`;
-  }
-  h += `</div><div class="list">${vis.length ? vis.map(r => card(r, all.indexOf(r))).join("") : `<div class="empty">No settings in this section match the current filters.</div>`}</div>`;
+  h += `<div class="tools"><span class="ctl">Settings opened from</span><div class="seg" role="group" aria-label="Settings opened from">${["chat","code"].map(f => `<button data-from="${f}" aria-pressed="${st.from === f}">${f === "chat" ? "Chat" : "Code"}</button>`).join("")}</div></div>`;
+  h += `<div class="stage-wrap">${schematic(s)}</div>`;
+  h += `<div class="list">${vis.length ? vis.map(r => card(r, all.indexOf(r))).join("") : `<div class="empty">${all.length ? "No settings in this section match the current filters." : "No documented settings in this section: every row above exists in the app but has no official article."}</div>`}</div>`;
   m.innerHTML = h;
-  const img = $("#shot");
-  if (img && !st.userImg[s.id]) img.onerror = () => { st.broken[s.id] = true; renderMain(); };
-  wireStage();
 }
 
-function overlaps(ps) {
-  let n = 0;
-  for (let i = 0; i < ps.length; i++) for (let j = i + 1; j < ps.length; j++) {
-    const a = ps[i], b = ps[j];
-    if (a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h) n++;
+/* ---- schematic drawn from data/app-layout_<look>.json ---- */
+function ctl(r) {
+  const v = r.value, c = r.control;
+  switch (c) {
+    case "toggle": return `<span class="sw" title="Switch (position not shown)"></span>`;
+    case "select": return `<span class="ms">${esc(v)}</span>`;
+    case "text": return `<span class="mi">${esc(v)}</span>`;
+    case "button": return `<span class="mbtn">${esc(v)}</span>`;
+    case "danger": return `<span class="mbtn danger">${esc(v)}</span>`;
+    case "segmented": case "filter": return `${c === "filter" ? `<span class="mi">⌕ ${esc(r.label)}</span>` : ""}<span class="mseg">${v.map(x => `<span>${esc(x)}</span>`).join("")}</span>`;
+    case "value": return `<span class="mval">${esc(v)}</span>`;
+    case "chevron": return `<span class="muted">›</span>`;
+    case "more": return `<span class="muted">⋯</span>`;
+    case "meter": return `<span class="meter" title="Usage bar (values not shown)"></span>`;
+    case "days": return `<span class="days">${"SMTWTFS".split("").map(d => `<span>${d}</span>`).join("")}</span>`;
+    case "avatar": return `<span class="avatar"></span>`;
+    default: return "";
   }
-  return n;
+}
+function rowHtml(r, s) {
+  if (r.only && r.only !== st.from) return "";
+  const rec = r.rid && byId[r.rid];
+  const tag = (r.tag ? `<span class="mtag">${esc(r.tag)}</span>` : "") + (r.only ? `<span class="mtag">Opened from ${r.only === "code" ? "Code" : "Chat"} only</span>` : "");
+  if (r.h) {
+    let x = `<div class="mh"><span>${esc(r.h)}</span>${tag}<span class="grow"></span>`;
+    if (r.control && !rec) x += ctl(r);
+    x += `</div>${r.desc ? `<p class="mhd">${esc(r.desc)}</p>` : ""}`;
+    if (rec) x += rowHtml({...r, h: null, label: rec.label, desc: null, tag: null}, s);
+    return x;
+  }
+  const block = ["textarea", "table"].includes(r.control);
+  const label = r.control === "link" ? `<span class="mlink">${esc(r.label)}</span>` : r.control === "empty" ? `<div class="mempty"><b>${esc(r.label)}</b><small>${esc(r.desc)}</small></div>` : `<b>${esc(r.label)}</b>${tag}${r.desc ? `<small>${esc(r.desc)}</small>` : ""}`;
+  const extra = block ? `<span class="mblock">${r.control === "textarea" ? `<span class="ta">${esc(r.value)}</span>` : `<span class="tbl">${r.value.map(c => `<span>${esc(c)}</span>`).join("")}</span>`}</span>` : "";
+  const cls = `mrow${r.indent ? " ind" : ""}`;
+  if (rec) {
+    const home = rec.screen === s.id, i = recsOf(rec.screen).indexOf(rec) + 1;
+    const num = home ? `<span class="mnum">${i}</span>` : `<span class="mnum away" title="Documented under ${esc(scrById[rec.screen].title)}">↗</span>`;
+    return `<button class="${cls} linked ${st.sel === rec.id ? "sel" : ""} ${matches(rec) ? "" : "dim"}" data-id="${rec.id}" aria-label="${esc(rec.label)}: open details">
+      ${num}<span class="mt">${label}${r.note ? `<i>${esc(r.note)}</i>` : ""}</span><span class="mc">${block ? "" : ctl(r)}</span>${extra}</button>`;
+  }
+  const go = r.goto ? ` data-goto="${esc(r.goto)}" style="cursor:pointer"` : "";
+  return `<div class="${cls}"${go}><span></span><span class="mt">${label}</span><span class="mc">${block ? "" : ctl(r)}<span class="mx" title="In the app, but no official article describes it">not in docs</span></span>${extra}</div>`;
+}
+function schematic(s) {
+  const L = lookOf(st.look), lay = D.layouts[st.look];
+  if (!lay) return `<div class="placeholder"><div><b>${esc(L.label)}: not captured yet</b></div>
+    <div style="font-size:13px">The app's profile menu offers <b>Back to the old look</b>. To add this look, capture its Settings sections and save
+    the rows as <code>data/app-layout_${esc(st.look)}-look.json</code> (same format as the new look). The build then draws it here.</div></div>`;
+  const rows = lay.screens[s.id];
+  if (!rows) return `<div class="placeholder"><div><b>Not in the ${esc(L.label.replace(/ \(.*\)/, "").toLowerCase())}</b></div><div style="font-size:13px">${esc(s.absent || "This look has no such section.")}</div></div>`;
+  const legend = `<p class="legend">Schematic, not a screenshot: drawn from Claude Desktop v${esc(L.app_version)} (${esc(L.label)}, ${esc(L.platform)}, ${esc(L.plan)} plan). Numbered rows are documented settings; click one for details and the official link. ↗ marks a setting the docs place in another section. Rows marked <span class="mx">not in docs</span> exist in the app but have no official article. Switch positions and personal values are not shown.</p>`;
+  if (s.id === "outside") {
+    const menu = rows.find(r => r.menu);
+    const items = menu.menu.map(it => {
+      if (it.sep) return "<hr>";
+      if (it.only && it.only !== st.from) return "";
+      const rec = it.rid && byId[it.rid];
+      const inner = `<span class="mt"><b class="${it.muted ? "muted" : ""}">${esc(it.label)}</b>${it.tag ? `<span class="mtag">${esc(it.tag)}</span>` : ""}${it.only ? `<span class="mtag">Code only</span>` : ""}</span><span class="mc"><span class="muted">${esc(it.value || "")}</span></span>`;
+      return rec ? `<button class="mrow linked ${st.sel === rec.id ? "sel" : ""}" data-id="${rec.id}"><span class="mnum">${recsOf(rec.screen).indexOf(rec) + 1}</span>${inner}</button>`
+                 : `<div class="mrow"><span></span>${inner}</div>`;
+    }).join("");
+    return `<div class="ctl" style="margin-bottom:6px">Profile menu (bottom left of the window)</div><div class="mmenu">${items}</div>
+      <div class="mock"><div class="mmain">${rows.filter(r => !r.menu).map(r => rowHtml(r, s)).join("")}</div></div>${legend}`;
+  }
+  const side = lay.sidebar.map(g => g.map(id => `<button data-goto="${id}" ${id === s.id ? 'aria-current="page"' : ""}>${esc(scrById[id] ? scrById[id].title : id)}</button>`).join("")).join("<hr>");
+  return `<div class="mock" role="group" aria-label="Schematic of Settings › ${esc(s.title)}">
+    <div class="mtop"><span>Settings</span><span class="muted">✕</span></div>
+    <div class="mbody"><div class="mside" aria-hidden="true"><span class="msearch">⌕ Search</span>${side}<span class="mfoot">${esc(lay.sidebar_footer || "")}</span></div>
+    <div class="mmain">${rows.map(r => rowHtml(r, s)).join("")}</div></div></div>${legend}`;
 }
 
 function openPanel(id, focus = true) {
   const r = byId[id]; if (!r) return;
   st.sel = id; st.screen = r.screen;
-  const a = r.availability, v = r.verified, p = hotspot(r);
+  const a = r.availability, v = r.verified;
+  const seen = D.looks.filter(l => l.present).map(l => `${esc(l.label)}: ${v.in_looks[l.id] ? v.in_looks[l.id].map(x => esc(scrById[x].title)).join(", ") : "not found"}`).join("<br>") || "not checked";
   const alt = (r.alt_paths || []).map(x => `<div>${esc(x.path)} <span style="color:var(--muted)">(${esc(x.note)})</span></div>`).join("") || "—";
   $("#panel").innerHTML = `<button class="iconbtn close" id="pClose" aria-label="Close details">✕</button>
     <h2 id="pTitle">${esc(r.label)}</h2><div style="color:var(--muted);font-size:13px">${esc(r.path)}</div>
@@ -296,8 +382,7 @@ function openPanel(id, focus = true) {
     <div style="font-size:12.5px;color:var(--muted);margin:6px 0 16px">${esc(r.doc_title || "")}</div>
     <div class="status-row"><span>Doc link</span><span>${v.link_status === 200 ? "HTTP 200" : "unverified"} · ${esc(v.date)}</span></div>
     <div class="status-row"><span>Quote on page</span><span>${v.evidence_found ? "found" : v.evidence_found === false ? "not found" : "not checked"}</span></div>
-    <div class="status-row"><span>Seen in app</span><span>${v.app_seen ? "yes" : "not yet"} (v${esc(v.app_version)}${v.app_version_confirmed ? "" : ", unconfirmed"})</span></div>
-    <div class="status-row"><span>Hotspot</span><span>${p ? `placed on ${esc(p.screen)}` : "not placed"}</span></div>`;
+    <div class="status-row"><span>In the app (v${esc(v.app_version)})</span><span style="text-align:right">${seen}</span></div>`;
   const P = $("#panel"); P.classList.add("open"); P.setAttribute("aria-hidden", "false");
   $("#pClose").onclick = closePanel;
   if (history.replaceState) history.replaceState(null, "", "#" + id);
@@ -310,60 +395,17 @@ function closePanel() {
   const el = id && document.querySelector(`[data-id="${CSS.escape(id)}"]`); if (el) el.focus();
 }
 
-/* ---- hotspot placement (local only) ---- */
-function wireStage() {
-  const stage = $("#stage"); if (!stage || !st.edit) return;
-  let start = null, box = null;
-  const pct = e => { const b = stage.getBoundingClientRect(); return {x: Math.max(0, Math.min(100, (e.clientX - b.left) / b.width * 100)), y: Math.max(0, Math.min(100, (e.clientY - b.top) / b.height * 100))}; };
-  stage.onpointerdown = e => {
-    if (!st.sel) { alert("Select a setting in the list first, then drag a box around it."); return; }
-    if (e.target.closest(".hs")) return;
-    start = pct(e); box = document.createElement("div"); box.className = "drawing"; stage.appendChild(box); stage.setPointerCapture(e.pointerId);
-  };
-  stage.onpointermove = e => { if (!start) return; const p = pct(e);
-    Object.assign(box.style, {left: Math.min(start.x, p.x) + "%", top: Math.min(start.y, p.y) + "%", width: Math.abs(p.x - start.x) + "%", height: Math.abs(p.y - start.y) + "%"}); };
-  stage.onpointerup = e => { if (!start) return; const p = pct(e);
-    const hs = {screen: st.screen, x: +Math.min(start.x, p.x).toFixed(1), y: +Math.min(start.y, p.y).toFixed(1), w: +Math.abs(p.x - start.x).toFixed(1), h: +Math.abs(p.y - start.y).toFixed(1)};
-    start = null; box.remove();
-    if (hs.w < 1 || hs.h < 1) return;
-    st.local[st.sel] = hs; localStorage.setItem(LS, JSON.stringify(st.local)); renderMain(); };
-}
-function loadFile(f) {
-  if (!f || !f.type.startsWith("image/")) return;
-  st.userImg[st.screen] = URL.createObjectURL(f); renderMain();
-}
-function exportHotspots() {
-  const all = {}; D.records.forEach(r => { const p = hotspot(r); if (p) all[r.id] = p; });
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(new Blob([JSON.stringify(all, null, 2)], {type: "application/json"}));
-  a.download = "hotspots.json"; a.click();
-}
-function importHotspots() {
-  const i = document.createElement("input"); i.type = "file"; i.accept = "application/json,.json";
-  i.onchange = () => i.files[0] && i.files[0].text().then(t => {
-    try { const j = JSON.parse(t); Object.assign(st.local, j); localStorage.setItem(LS, JSON.stringify(st.local)); renderMain(); }
-    catch { alert("That file is not valid hotspots JSON."); } });
-  i.click();
-}
-
 /* ---- events ---- */
 document.addEventListener("click", e => {
-  const t = e.target.closest("[data-id]"); if (t && !st.edit) { openPanel(t.dataset.id); return; }
-  if (t && st.edit && t.classList.contains("card")) { st.sel = t.dataset.id; renderMain(); const sg = $("#stage"); if (sg) sg.scrollIntoView({block: "center"}); return; }
+  const t = e.target.closest("[data-id]"); if (t) { openPanel(t.dataset.id); return; }
+  const g = e.target.closest("[data-goto]"); if (g) { location.hash = g.dataset.goto; return; }
   const m = e.target.closest("[data-m]"); if (m) { st.mode = m.dataset.m; refresh(); return; }
-  if (e.target.id === "loadImg") $("#file").click();
-  if (e.target.id === "editBtn") { st.edit = !st.edit; renderMain(); }
-  if (e.target.id === "exportBtn") exportHotspots();
-  if (e.target.id === "importBtn") importHotspots();
+  const l = e.target.closest("[data-look]"); if (l) { st.look = l.dataset.look; renderBanner(); refresh(); return; }
+  const f = e.target.closest("[data-from]"); if (f) { st.from = f.dataset.from; renderMain(); return; }
 });
-document.addEventListener("dragover", e => { const d = e.target.closest && e.target.closest("#drop"); if (d) { e.preventDefault(); d.classList.add("drag"); } });
-document.addEventListener("dragleave", e => { const d = e.target.closest && e.target.closest("#drop"); if (d) d.classList.remove("drag"); });
-document.addEventListener("drop", e => { const d = e.target.closest && e.target.closest("#drop"); if (d) { e.preventDefault(); loadFile(e.dataTransfer.files[0]); } });
-$("#file").onchange = e => loadFile(e.target.files[0]);
 $("#q").oninput = e => { st.q = e.target.value.trim(); renderNav(); renderMain(); };
 $("#os").onchange = e => { st.os = e.target.value; refresh(); };
 $("#plan").onchange = e => { st.plan = e.target.value; refresh(); };
-$("#outlineBtn").onclick = e => { st.outlines = !st.outlines; e.target.setAttribute("aria-pressed", st.outlines); renderMain(); };
 $("#themeBtn").onclick = () => { const d = document.documentElement; const n = d.dataset.theme === "dark" ? "light" : "dark"; d.dataset.theme = n; localStorage.setItem("cdsg-theme", n); };
 document.addEventListener("keydown", e => { if (e.key === "Escape" && $("#panel").classList.contains("open")) closePanel(); });
 window.addEventListener("hashchange", route);
@@ -371,11 +413,11 @@ window.addEventListener("hashchange", route);
 function route() {
   const h = decodeURIComponent(location.hash.slice(1));
   if (byId[h]) { if (st.sel !== h) openPanel(h, false); return; }
-  if (D.screens.some(s => s.id === h)) { st.screen = h; st.q = ""; $("#q").value = ""; st.edit = false; if (st.sel) { st.sel = null; $("#panel").classList.remove("open"); } refresh(); window.scrollTo(0, 0); }
+  if (D.screens.some(s => s.id === h)) { st.screen = h; st.q = ""; $("#q").value = ""; if (st.sel) { st.sel = null; $("#panel").classList.remove("open"); } refresh(); window.scrollTo(0, 0); }
 }
 function refresh() { renderControls(); renderNav(); renderMain(); }
 function renderFoot() {
-  $("#foot").innerHTML = `<div><b>Guide v${esc(D.guide_version)}</b> · app version v${esc(D.app_version)}${D.app_version_confirmed ? "" : " (unconfirmed)"} · links last checked ${esc(D.generated)} ·
+  $("#foot").innerHTML = `<div><b>Guide v${esc(D.guide_version)}</b> · drawn from app v${esc(D.app_version)}${D.app_version_confirmed ? "" : " (unconfirmed)"} · links last checked ${esc(D.generated)} ·
     Unofficial guide; not affiliated with or endorsed by Anthropic. Descriptions are taken from the linked official pages. Check each setting in your own app.</div>
     <details><summary>Sources (${D.sources.length} official pages)</summary><ol>${D.sources.map(s =>
       `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title || s.url)}</a> ${s.status === 200 ? "" : "(unverified)"}</li>`).join("")}</ol></details>`;

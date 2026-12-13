@@ -2,8 +2,7 @@
 
 Every record is built from official documentation only. `evidence` is a verbatim
 fragment of the page at `doc_url`; tools/build.py checks that it still appears there.
-Nothing here has been checked against the running app yet: `app_seen` stays False
-until someone confirms the control in Claude Desktop and adds a screenshot hotspot.
+Whether a control is in the running app comes from data/app-layout_<look>.json, not from here.
 """
 
 S = "https://support.claude.com/en/articles/"
@@ -16,20 +15,25 @@ ORG = ["Team", "Enterprise"]
 DESKTOP_OS = ["macOS", "Windows", "Linux"]
 MW = ["macOS", "Windows"]
 
-# Screens = Settings sections in the updated layout, in sidebar order.
+# Screens = Settings sections in the new look's sidebar order, then sections the docs name but the new look lacks,
+# then controls outside the Settings window. data/app-layout_<look>.json draws each screen.
 SCREENS = [
-    {"id": "your-claude", "title": "Your Claude", "older": "Account / Memory / Capabilities"},
-    {"id": "appearance", "title": "Appearance", "older": "General"},
-    {"id": "capabilities", "title": "Capabilities", "older": "Capabilities / System"},
-    {"id": "desktop-app", "title": "Desktop app", "older": "This computer › System / Extensions / Developer"},
-    {"id": "code", "title": "Code", "older": "Claude Code"},
-    {"id": "cowork", "title": "Cowork", "older": "Cowork"},
-    {"id": "privacy", "title": "Privacy", "older": "Privacy"},
     {"id": "account", "title": "Account", "older": "Account"},
-    {"id": "usage", "title": "Usage", "older": "Usage"},
     {"id": "billing", "title": "Billing", "older": "Billing"},
+    {"id": "usage", "title": "Usage", "older": "Usage"},
+    {"id": "appearance", "title": "Appearance", "older": "General"},
+    {"id": "your-claude", "title": "Your Claude", "older": "Account / Memory / Capabilities"},
+    {"id": "capabilities", "title": "Capabilities", "older": "Capabilities / System"},
+    {"id": "notifications", "title": "Notifications", "older": "not described in the docs"},
+    {"id": "privacy", "title": "Privacy", "older": "Privacy"},
     {"id": "wellbeing", "title": "Wellbeing", "older": "Time and focus / Reflect"},
-    {"id": "analytics", "title": "Analytics", "older": "Analytics"},
+    {"id": "plugins", "title": "Plugins", "older": "Customize › Connectors"},
+    {"id": "code", "title": "Code", "older": "Claude Code"},
+    {"id": "desktop-app", "title": "Desktop app", "older": "This computer › System / Extensions / Developer"},
+    {"id": "cowork", "title": "Cowork", "older": "Cowork",
+     "absent": "The new look has no Cowork section (checked in 19.9903.1, Windows, Pro). Preferred browser moved to Capabilities › Where Claude works."},
+    {"id": "analytics", "title": "Analytics", "older": "Analytics",
+     "absent": "Not on the checked Pro account. The docs say only Team and Enterprise members with Analytics access see it."},
     {"id": "outside", "title": "Outside Settings", "older": "Profile menu / Customize"},
 ]
 
