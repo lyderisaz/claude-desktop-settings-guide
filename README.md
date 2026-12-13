@@ -4,19 +4,19 @@ An unofficial, interactive guide to every Settings screen in Claude Desktop (Cha
 links to the **live official help page**. The build checks every claim against that page.
 
 **Open:** https://lyderisaz.github.io/claude-desktop-settings-guide/ (GitHub Pages), or
-[`claude-desktop-settings-guide_v1.2.html`](claude-desktop-settings-guide_v1.2.html) directly. It is a single
+[`claude-desktop-settings-guide_v1.3.html`](claude-desktop-settings-guide_v1.3.html) directly. It is a single
 self-contained file; `index.html` redirects to it.
 
 | | |
 |---|---|
-| Guide version | v1.2 |
+| Guide version | v1.3 |
 | App version | 19.9903.1 (f254c3), confirmed in *About Claude* on Windows, new look, Pro plan |
 | Settings documented | 63 across 15 sections (12 in the app's sidebar, 2 the docs name but the new look lacks, 1 outside Settings) |
 | Confirmed in official docs | 63 / 63 (quote found on a live page, HTTP 200) |
 | Seen in the running app | 49 / 63 |
 | Screens | Drawn as HTML from the app's own labels: **New look (Beta)** in full; **Old look** has a reserved place, not captured yet |
 
-Full findings: [`REPORT_v1.2.md`](REPORT_v1.2.md) (earlier: [`REPORT_v1.1.md`](REPORT_v1.1.md), [`REPORT_v1.0.md`](REPORT_v1.0.md)). Original brief: [`prompt/`](prompt/).
+Full findings: [`REPORT_v1.3.md`](REPORT_v1.3.md) (earlier: [`REPORT_v1.2.md`](REPORT_v1.2.md), [`REPORT_v1.1.md`](REPORT_v1.1.md), [`REPORT_v1.0.md`](REPORT_v1.0.md)). Original brief: [`prompt/`](prompt/).
 
 ## How it stays accurate
 
@@ -71,9 +71,9 @@ never edit it directly.
 | `tools/build.py` | Link and evidence checker; writes the data file and the HTML |
 | `tools/template.html` | Page template (inline CSS and JS, no external dependencies) |
 | `data/app-layout_new-look.json` | The new look's Settings sections, row by row (collected data; the page is built from it) |
-| `data/settings-data_v1.2.json` | All records with their verification results and where each appears in each look |
-| `data/link-check_v1.2.json` | One row per doc URL: status and page title |
-| `claude-desktop-settings-guide_v1.0.html`, `_v1.1.html` | Earlier builds, kept as history (v1.1's screenshots were removed in v1.2) |
+| `data/settings-data_v1.3.json` | All records with their verification results and where each appears in each look |
+| `data/link-check_v1.3.json` | One row per doc URL: status and page title |
+| `claude-desktop-settings-guide_v1.0.html` … `_v1.2.html` | Earlier builds, kept as history (v1.1's screenshots were removed in v1.2) |
 | `records/` | Session chat logs and change logs |
 | `.github/workflows/update-gh-pages.yml` | Publishes `main` to `gh-pages` for GitHub Pages |
 
