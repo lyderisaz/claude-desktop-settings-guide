@@ -8,14 +8,14 @@
 :root{
   --bg:#f7f7f5;--panel:#ffffff;--ink:#1d1d1b;--muted:#5d5d58;--line:#e2e1dc;--soft:#efeee9;
   --accent:#2557a7;--accent-ink:#ffffff;--accent-soft:#e6eefb;--ok:#1f7a45;--ok-soft:#e3f3e8;
-  --warn:#8a5a00;--warn-soft:#fbf0d9;--bad:#a12a2a;--bad-soft:#f8e3e3;--focus:#f0a400;
+  --guide:#6a4c9c;--guide-soft:#f1ecf8;--warn:#8a5a00;--warn-soft:#fbf0d9;--bad:#a12a2a;--bad-soft:#f8e3e3;--focus:#f0a400;
   --radius:10px;--shadow:0 1px 2px rgba(0,0,0,.06),0 4px 16px rgba(0,0,0,.06);
   font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
 }
 [data-theme=dark]{
   --bg:#161615;--panel:#1f1f1d;--ink:#ecebe6;--muted:#a9a8a1;--line:#34332f;--soft:#292826;
   --accent:#7aa7ff;--accent-ink:#0d1a33;--accent-soft:#1d2a44;--ok:#6fd39a;--ok-soft:#18301f;
-  --warn:#f0c46a;--warn-soft:#3a2e14;--bad:#ff8f8f;--bad-soft:#3d1c1c;--shadow:none;
+  --guide:#c4a7ff;--guide-soft:#2a2238;--warn:#f0c46a;--warn-soft:#3a2e14;--bad:#ff8f8f;--bad-soft:#3d1c1c;--shadow:none;
 }
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.5}
@@ -37,6 +37,9 @@ input[type=search]{font:inherit;padding:7px 10px;border:1px solid var(--line);bo
 .seg button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink)}
 .seg button+button{border-left:1px solid var(--line)}
 .ctl{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--muted)}
+#os,#plan{max-width:8.5em}
+.capg{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.docf{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--muted);border:1px dashed var(--line);border-radius:10px;padding:4px 8px}
 select{font:inherit;font-size:13px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
 .iconbtn{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:6px 10px;font-size:13px}
 
@@ -47,18 +50,30 @@ nav.side ul{list-style:none;margin:0;padding:0}
 nav.side a{display:flex;justify-content:space-between;gap:8px;padding:7px 10px;border-radius:8px;text-decoration:none;color:var(--ink);font-size:14px}
 nav.side a:hover{background:var(--soft)}
 nav.side a[aria-current=page]{background:var(--accent-soft);color:var(--accent);font-weight:600}
-nav.side .count{color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
+nav.side a{justify-content:flex-start}
+nav.side .secn{flex:0 0 22px;height:22px;border-radius:6px;background:var(--soft);color:var(--muted);font-size:11.5px;font-weight:650;display:grid;place-items:center;font-variant-numeric:tabular-nums;margin-top:1px}
+nav.side a[aria-current=page] .secn{background:var(--accent);color:var(--accent-ink)}
+nav.side .nt{min-width:0}
+nav.side li.sep{height:1px;background:var(--line);margin:5px 10px}
+nav.side li.gt{font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin:12px 10px 4px}
 nav.side .older{display:block;font-size:11.5px;color:var(--muted);font-weight:400}
 
 main{padding:20px 24px 40px;min-width:0}
-.screen-head h1{margin:0 0 4px;font-size:22px}
+.screen-head h1{margin:0 0 4px;font-size:22px;display:flex;align-items:center;gap:10px}
+.hsn{min-width:30px;height:30px;border-radius:8px;background:var(--accent);color:var(--accent-ink);font-size:15px;display:grid;place-items:center}
 .screen-head p{margin:0;color:var(--muted);font-size:13.5px}
 .tools{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
 
 .stage-wrap{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:12px;margin-bottom:18px}
 .placeholder{border:2px dashed var(--line);border-radius:8px;padding:28px 18px;text-align:center;color:var(--muted)}
 .placeholder code{display:inline-block;background:var(--soft);color:var(--ink);padding:3px 8px;border-radius:6px;font-size:13px;margin:6px 0}
-.legend{font-size:12.5px;color:var(--muted);margin:8px 2px 0}
+.legend{font-size:12.5px;margin:10px 2px 0}
+/* Guide notes: text the guide adds, never the app's own. Italic, violet, with a side bar. */
+.gn,.legend,.tcap,.mrow .mt i,.mh.g,.mhd.g,.ctl.g{font-style:italic;color:var(--guide)}
+.gn,.legend,.mhd.g{display:block;border-left:2px solid var(--guide);padding-left:8px}
+.gn{font-size:12px;margin-top:4px;line-height:1.45}
+p.gn{margin:0 0 6px}
+.mtag.g,.mx{font-style:italic;color:var(--guide);border:1px dashed var(--guide);background:transparent}
 /* schematic of the Settings dialog */
 .mock{--m-bg:var(--panel);--m-side:var(--soft);border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--m-bg);font-size:13.5px}
 .mtop{display:flex;justify-content:space-between;align-items:center;padding:9px 14px;border-bottom:1px solid var(--line);font-weight:600}
@@ -78,16 +93,24 @@ main{padding:20px 24px 40px;min-width:0}
 .mhd{margin:0 0 6px;color:var(--muted);font-size:12.5px}
 .mrow{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;text-align:left;padding:8px 6px;border:0;border-bottom:1px solid var(--line);background:transparent;border-radius:0}
 .mrow.ind{padding-left:28px}
+.mdoc{display:block;margin-top:6px;padding:6px 9px;border-left:3px solid var(--accent);background:var(--soft);border-radius:0 6px 6px 0;font-size:12.3px;line-height:1.45}
+.mdoc .dl{display:block;color:var(--muted);font-size:11.5px}
+.mdoc p{margin:2px 0 0;color:var(--ink)}
+.mdoc .badges{margin-top:4px}
+.mdoc a{font-weight:600;font-size:12px}
+.mrow.missing{border:1px dashed var(--line);border-radius:8px;margin-top:6px;background:transparent}
+.mrow.missing .mnum{background:var(--warn-soft);color:var(--warn)}
+.mrow.gapt{margin-top:18px;border-top:1px solid var(--line)}
 .mrow.linked{cursor:pointer}
 .mrow.linked:hover,.mrow.linked:focus-visible{background:var(--accent-soft)}
 .mrow.sel{background:color-mix(in srgb,var(--focus) 18%,transparent);box-shadow:inset 3px 0 0 var(--focus)}
 .mrow.dim{opacity:.45}
 .mrow .mt b{font-weight:550}
 .mrow .mt small{display:block;color:var(--muted);font-size:12.3px;line-height:1.4}
-.mrow .mt i{display:block;color:var(--warn);font-size:12px;font-style:normal}
+.mrow .mt i{display:block;font-size:12px;border-left:2px solid var(--guide);padding-left:8px;margin-top:4px}
 .mnum{width:22px;height:22px;border-radius:11px;background:var(--accent);color:var(--accent-ink);font-size:11px;font-weight:700;display:grid;place-items:center}
 .mnum.away{background:var(--accent-soft);color:var(--accent)}
-.mx{font-size:10.5px;color:var(--muted);border:1px dashed var(--line);border-radius:999px;padding:0 6px;white-space:nowrap}
+.mx{font-size:10.5px;border-radius:999px;padding:0 6px;white-space:nowrap}
 .mtag{font-size:10.5px;color:var(--muted);background:var(--soft);border:1px solid var(--line);border-radius:5px;padding:0 5px;margin-left:6px;font-weight:500;vertical-align:1px}
 .mc{display:flex;gap:6px;align-items:center;justify-content:flex-end;flex-wrap:wrap}
 .sw{width:30px;height:17px;border-radius:9px;background:var(--line);position:relative;display:inline-block}
@@ -102,13 +125,34 @@ main{padding:20px 24px 40px;min-width:0}
 .mseg span:first-child{background:var(--soft)}
 .mblock{grid-column:2 / 4;margin-top:4px}
 .ta{display:block;border:1px solid var(--line);border-radius:7px;background:var(--soft);color:var(--muted);padding:10px;min-height:70px;font-size:12.5px}
-.tbl{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;border:1px solid var(--line);border-radius:7px;font-size:11.5px;color:var(--muted);padding:5px 8px}
+.tbl{display:block;border:1px solid var(--line);border-radius:7px;font-size:12px;overflow:hidden}
+.tr{display:grid;grid-template-columns:var(--cols);gap:8px;padding:6px 10px;border-top:1px solid var(--line);align-items:center}
+.tr:first-child{border-top:0;color:var(--muted);font-size:11.5px}
+.tcap{display:block;font-size:11px;margin-top:3px}
+.ttag{font-size:10.5px;background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:0 6px;margin-left:5px}
+.mrow .mt .ml{display:inline;color:var(--accent);font-size:12.3px;text-decoration:underline;margin-left:4px}
+.mrow .mt .d2{display:block;color:var(--muted);font-size:12.3px;margin-top:4px}
+.mrow.off .mc{opacity:.5}
+.minfo{display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:9px 12px;font-size:12.5px;margin:8px 0}
+.mbtn.dark{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+.mbadge{font-size:11px;background:var(--accent-soft);color:var(--accent);border-radius:6px;padding:0 5px;margin-left:5px}
+.mmeter{display:flex;flex-direction:column;align-items:flex-start;gap:3px}
+.mmeter span.mv{font-size:12px;color:var(--muted)}
+.mmeter small{font-size:11px;color:var(--muted)}
+.micon{width:26px;height:26px;border-radius:6px;background:var(--soft);border:1px solid var(--line);display:inline-grid;place-items:center;font-size:12px;color:var(--muted);margin-right:8px;vertical-align:middle}
+.themes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.themes .ms{display:block}
+.prev{font:11.5px/1.6 ui-monospace,Consolas,monospace;border:1px solid var(--line);border-radius:7px;padding:6px 8px;margin-top:6px;white-space:pre;overflow:hidden}
+.prev.light{background:#fff;color:#1d1d1b}.prev.dark{background:#1e1e1e;color:#e8e8e8;border-color:#1e1e1e}
+.prev .del{background:rgba(220,60,60,.18);display:block}.prev .add{background:rgba(40,170,80,.18);display:block}
+.prev.dark .del{background:#4a2326}.prev.dark .add{background:#1f3d27}
+.prev .k{color:#3b6fd8}.prev.dark .k{color:#79a6ff}.prev .s{color:#b5651d}.prev.dark .s{color:#e3c27a}
 .meter{display:inline-block;width:160px;height:7px;border-radius:4px;background:var(--line)}
 .days{display:flex;gap:5px}.days span{width:22px;height:22px;border-radius:11px;background:var(--soft);border:1px solid var(--line);display:grid;place-items:center;font-size:10.5px;color:var(--muted)}
 .avatar{width:30px;height:30px;border-radius:15px;background:var(--line)}
 .mlink{color:var(--accent);font-size:12.5px}
 .mempty{text-align:center;color:var(--muted);padding:6px 0}
-.mmenu{width:280px;border:1px solid var(--line);border-radius:12px;background:var(--panel);box-shadow:var(--shadow);padding:6px;margin-bottom:14px}
+.mmenu{width:min(420px,100%);border:1px solid var(--line);border-radius:12px;background:var(--panel);box-shadow:var(--shadow);padding:6px;margin-bottom:14px}
 .mmenu .mrow{grid-template-columns:24px 1fr auto;border:0;border-radius:7px;padding:5px 6px}
 .mmenu hr{border:0;border-top:1px solid var(--line);margin:4px 2px}
 .muted{color:var(--muted)}
@@ -152,6 +196,7 @@ footer li{break-inside:avoid;margin-bottom:3px}
   nav.side{position:static;max-height:none;border-right:0;border-bottom:1px solid var(--line)}
   nav.side ul{display:flex;flex-wrap:wrap;gap:4px}
   nav.side .older{display:none}
+  nav.side li.sep,nav.side li.gt{display:none}
   .mbody{grid-template-columns:1fr}
   .mside{display:none}
   .mrow{grid-template-columns:24px minmax(0,1fr)}
@@ -168,10 +213,17 @@ footer li{break-inside:avoid;margin-bottom:3px}
       <small>Unofficial guide · links go to the official, always-current help pages</small></div>
     <label class="sr" for="q">Search settings</label>
     <input id="q" type="search" placeholder="Search settings, paths, descriptions…" autocomplete="off">
-    <div class="seg" role="group" aria-label="Mode" id="modeSeg"></div>
-    <span class="ctl"><label for="os">OS</label><select id="os"></select></span>
-    <span class="ctl"><label for="plan">Plan</label><select id="plan"></select></span>
-    <div class="seg" role="group" aria-label="App look" id="lookSeg"></div>
+    <div class="capg">
+      <span class="ctl"><label for="os">OS</label><select id="os"></select></span>
+      <span class="ctl"><label for="plan">Plan</label><select id="plan"></select></span>
+      <div class="seg" role="group" aria-label="App look" id="lookSeg"></div>
+    </div>
+    <div class="docf" role="group" aria-labelledby="docfL" title="Greys out the settings the official docs do not list for what you pick. The drawing itself does not change.">
+      <span id="docfL">Docs list it for</span>
+      <div class="seg" role="group" aria-label="Docs list it for: mode" id="modeSeg"></div>
+      <label class="sr" for="dos">Docs list it for: OS</label><select id="dos"></select>
+      <label class="sr" for="dplan">Docs list it for: plan</label><select id="dplan"></select>
+    </div>
     <button class="iconbtn" id="themeBtn" aria-label="Toggle light or dark theme">Light / Dark</button>
   </div>
   <div class="banner" id="banner"></div>
@@ -191,9 +243,13 @@ const D = /*__DATA__*/null;
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const MODES = ["all","chat","code","cowork"], MODE_LABEL = {all:"All",chat:"Chat",code:"Code",cowork:"Cowork"};
-const OSES = ["Any","macOS","Windows","Linux"];
-const PLANS = ["Any","Free","Pro","Max","Ultra","Team","Enterprise"];
-const st = {screen: D.screens[0].id, mode: "all", os: "Any", plan: "Any", q: "", sel: null,
+const OSES = ["macOS","Windows","Linux"];
+const PLANS = ["Free","Pro","Max","Ultra","Team","Enterprise"];
+/* OS and Plan = what the app was captured on; they pick what is drawn. "Docs list it for" (mode, dos, dplan)
+   greys out the settings the official docs do not list for the choice. */
+const CAPTURED_PLANS = [...new Set(Object.values(D.layouts).map(l => l.plan))];
+const CAPTURED_OS = [...new Set(Object.values(D.layouts).map(l => l.platform))];
+const st = {screen: D.screens[0].id, mode: "all", os: CAPTURED_OS[0] || "Windows", plan: CAPTURED_PLANS[0] || "Pro", dos: "Any", dplan: "Any", q: "", sel: null,
             look: (D.looks.find(l => l.present) || D.looks[0]).id, from: "chat"};
 const byId = Object.fromEntries(D.records.map(r => [r.id, r]));
 const scrById = Object.fromEntries(D.screens.map(s => [s.id, s]));
@@ -201,8 +257,8 @@ const lookOf = id => D.looks.find(l => l.id === id);
 
 function matches(r) {
   if (st.mode !== "all" && !(r.mode === st.mode || r.mode === "all")) return false;
-  if (st.os !== "Any" && !r.availability.os.includes(st.os)) return false;
-  if (st.plan !== "Any" && !r.availability.plans.includes(st.plan)) return false;
+  if (st.dos !== "Any" && !r.availability.os.includes(st.dos)) return false;
+  if (st.dplan !== "Any" && !r.availability.plans.includes(st.dplan)) return false;
   if (st.q) {
     const h = [r.label, r.path, r.description, r.availability.note, ...(r.alt_paths||[]).map(a => a.path)].join(" ").toLowerCase();
     if (!st.q.toLowerCase().split(/\s+/).every(w => h.includes(w))) return false;
@@ -243,17 +299,39 @@ function renderBanner() {
     `<span>${D.records.filter(r => r.verified.evidence_found).length}/${D.records.length} settings confirmed in official docs · ${D.records.filter(r => r.verified.in_looks[st.look]).length} found in this look</span>`;
 }
 function renderControls() {
-  $("#modeSeg").innerHTML = MODES.map(m => `<button data-m="${m}" aria-pressed="${st.mode === m}">${MODE_LABEL[m]}</button>`).join("");
+  $("#modeSeg").innerHTML = MODES.map(m => `<button data-m="${m}" aria-pressed="${st.mode === m}">${m === "all" ? "Any mode" : MODE_LABEL[m]}</button>`).join("");
+  $("#dos").innerHTML = ["Any", ...OSES].map(o => `<option value="${o}" ${st.dos === o ? "selected" : ""}>${o === "Any" ? "Any OS" : o}</option>`).join("");
+  $("#dplan").innerHTML = ["Any", ...PLANS].map(o => `<option value="${o}" ${st.dplan === o ? "selected" : ""}>${o === "Any" ? "Any plan" : o}</option>`).join("");
   $("#lookSeg").innerHTML = D.looks.map(l => `<button data-look="${l.id}" aria-pressed="${st.look === l.id}" title="${l.present ? `Captured in v${esc(l.app_version)}` : "Not captured yet"}">${esc(l.label)}${l.present ? "" : " ·  soon"}</button>`).join("");
-  $("#os").innerHTML = OSES.map(o => `<option ${st.os === o ? "selected" : ""}>${o}</option>`).join("");
-  $("#plan").innerHTML = PLANS.map(o => `<option ${st.plan === o ? "selected" : ""}>${o}</option>`).join("");
+  $("#os").innerHTML = OSES.map(o => { const ok = CAPTURED_OS.includes(o);
+    return `<option value="${o}" ${st.os === o ? "selected" : ""} ${ok ? "" : "disabled"}>${o}${ok ? "" : " — not captured"}</option>`; }).join("");
+  $("#os").title = `The app was captured on: ${CAPTURED_OS.join(", ") || "none"}. Other systems are not captured yet.`;
+  /* Only plans the app was captured on can be chosen; the others stay visible but greyed out. */
+  const captured = new Set(CAPTURED_PLANS);
+  $("#plan").innerHTML = PLANS.map(o => { const ok = captured.has(o);
+    return `<option value="${o}" ${st.plan === o ? "selected" : ""} ${ok ? "" : "disabled"}>${o}${ok ? "" : " — not captured"}</option>`; }).join("");
+  $("#plan").title = `The app was captured on: ${[...captured].join(", ") || "none"}. Other plans are not captured yet.`;
+}
+/* Section numbers follow the new look's sidebar (1–12), then Outside Settings (13). Cowork and Analytics are in the
+   docs but not in the app, so they get no number. */
+function navGroups() {
+  const lay = D.layouts.new || Object.values(D.layouts)[0];
+  const inApp = lay ? lay.sidebar : [D.screens.filter(s => !s.absent && s.id !== "outside").map(s => s.id)];
+  return {app: inApp, outside: D.screens.filter(s => s.id === "outside").map(s => s.id), docsOnly: D.screens.filter(s => s.absent).map(s => s.id)};
+}
+function secNo(sid) {
+  const g = navGroups(), order = [...g.app.flat(), ...g.outside];
+  const i = order.indexOf(sid); return i < 0 ? null : i + 1;
 }
 function renderNav() {
-  $("#nav").innerHTML = D.screens.map(s => {
-    const n = recsOf(s.id).filter(matches).length;
-    return `<li><a href="#${s.id}" ${st.screen === s.id && !st.q ? 'aria-current="page"' : ""}>
-      <span>${esc(s.title)}<span class="older">Older: ${esc(s.older)}</span></span><span class="count">${n}</span></a></li>`;
-  }).join("");
+  const g = navGroups();
+  const item = id => { const s = scrById[id]; if (!s) return ""; const n = secNo(id);
+    const older = /^not described/.test(s.older) ? "" : `<span class="older">Older: ${esc(s.older)}</span>`;
+    return `<li><a href="#${id}" ${st.screen === id && !st.q ? 'aria-current="page"' : ""}>
+      <span class="secn">${n ?? "–"}</span><span class="nt">${esc(s.title)}${older}</span></a></li>`; };
+  $("#nav").innerHTML = g.app.map(grp => grp.map(item).join("")).join('<li class="sep" aria-hidden="true"></li>') +
+    `<li class="gt">Outside the Settings window</li>` + g.outside.map(item).join("") +
+    `<li class="gt">In the docs, not in the new look</li>` + g.docsOnly.map(item).join("");
 }
 
 function card(r, i) {
@@ -271,62 +349,106 @@ function renderMain() {
     if (!hits.length) h += `<div class="empty">No settings match. Try another word or reset the filters.</div>`;
     D.screens.forEach(s => {
       const g = hits.filter(r => r.screen === s.id);
-      if (g.length) h += `<div class="group-title">${esc(s.title)}</div>` + g.map((r) => card(r, recsOf(s.id).indexOf(r))).join("");
+      if (g.length) h += `<div class="group-title">${esc(s.title)}</div>` + g.map((r) => card(r, numOf(r) - 1)).join("");
     });
     m.innerHTML = h + "</div>";
     return;
   }
-  const s = D.screens.find(x => x.id === st.screen), all = recsOf(s.id), vis = all.filter(matches);
-  let h = `<div class="screen-head"><h1>${esc(s.title)}</h1>
+  const s = D.screens.find(x => x.id === st.screen);
+  const sn = secNo(s.id);
+  let h = `<div class="screen-head"><h1>${sn ? `<span class="hsn">${sn}</span>` : ""}${esc(s.title)}</h1>
     <p>${s.id === "outside" ? "Controls that live outside the Settings window but are referenced from it." : `Settings › ${esc(s.title)}`} · Older layout: ${esc(s.older)}</p></div>`;
   h += `<div class="tools"><span class="ctl">Settings opened from</span><div class="seg" role="group" aria-label="Settings opened from">${["chat","code"].map(f => `<button data-from="${f}" aria-pressed="${st.from === f}">${f === "chat" ? "Chat" : "Code"}</button>`).join("")}</div></div>`;
   h += `<div class="stage-wrap">${schematic(s)}</div>`;
-  h += `<div class="list">${vis.length ? vis.map(r => card(r, all.indexOf(r))).join("") : `<div class="empty">${all.length ? "No settings in this section match the current filters." : "No documented settings in this section: every row above exists in the app but has no official article."}</div>`}</div>`;
   m.innerHTML = h;
 }
 
 /* ---- schematic drawn from data/app-layout_<look>.json ---- */
+/* Numbers follow the order a setting appears in its own section's panel; documented settings the look lacks come last. */
+const NUMS = {};
+function nums(sid) {
+  const key = st.look + "/" + sid; if (NUMS[key]) return NUMS[key];
+  const m = new Map(), lay = D.layouts[st.look], rows = (lay && lay.screens[sid]) || [];
+  rows.forEach(r => [r, ...(r.menu || [])].forEach(x => { const rec = x.rid && byId[x.rid]; if (rec && rec.screen === sid && !m.has(rec.id)) m.set(rec.id, m.size + 1); }));
+  recsOf(sid).forEach(r => { if (!m.has(r.id)) m.set(r.id, m.size + 1); });
+  return NUMS[key] = m;
+}
+const numOf = r => nums(r.screen).get(r.id);
+const missingOf = sid => recsOf(sid).filter(r => { const at = r.verified.in_looks[st.look]; return !at; });
+function docInfo(rec, appLabel) {
+  const named = appLabel && appLabel.replace(/[ ›.]+$/, "") !== rec.label ? `<span class="dl">In the docs: <b>${esc(rec.label)}</b> · ${esc(rec.path)}</span>` : `<span class="dl">${esc(rec.path)}</span>`;
+  return `<span class="mdoc">${named}<p>${esc(rec.description)}</p>${badges(rec)}<a href="${esc(rec.doc_url)}" target="_blank" rel="noopener">Official docs ↗</a></span>`;
+}
+function missingGroup(s) {
+  const miss = missingOf(s.id); if (!miss.length) return "";
+  const L = lookOf(st.look);
+  return `<div class="mh g">In the docs, not found in this look</div><p class="mhd g">The official pages describe these under Settings › ${esc(s.title)}, but Claude Desktop v${esc(L.app_version)} (${esc(L.label)}, ${esc(L.platform)}, ${esc(L.plan)} plan) does not show them. They may depend on plan, OS or organization.</p>` +
+    miss.map(rec => `<div class="mrow linked missing ${st.sel === rec.id ? "sel" : ""} ${matches(rec) ? "" : "dim"}" role="button" tabindex="0" data-id="${rec.id}" aria-label="${esc(rec.label)}: open details">
+      <span class="mnum">${numOf(rec)}</span><span class="mt"><b>${esc(rec.label)}</b>${docInfo(rec)}</span><span class="mc"></span></div>`).join("");
+}
 function ctl(r) {
   const v = r.value, c = r.control;
   switch (c) {
     case "toggle": return `<span class="sw" title="Switch (position not shown)"></span>`;
     case "select": return `<span class="ms">${esc(v)}</span>`;
     case "text": return `<span class="mi">${esc(v)}</span>`;
-    case "button": return `<span class="mbtn">${esc(v)}</span>`;
+    case "button": return `<span class="mbtn${r.dark ? " dark" : ""}">${esc(v)}${r.badge ? `<span class="mbadge">${esc(r.badge)}</span>` : ""}</span>`;
     case "danger": return `<span class="mbtn danger">${esc(v)}</span>`;
     case "segmented": case "filter": return `${c === "filter" ? `<span class="mi">⌕ ${esc(r.label)}</span>` : ""}<span class="mseg">${v.map(x => `<span>${esc(x)}</span>`).join("")}</span>`;
     case "value": return `<span class="mval">${esc(v)}</span>`;
     case "chevron": return `<span class="muted">›</span>`;
     case "more": return `<span class="muted">⋯</span>`;
-    case "meter": return `<span class="meter" title="Usage bar (values not shown)"></span>`;
+    case "meter": return `<span class="mmeter"><span><span class="meter" title="Usage bar (values not shown)"></span> <span class="mv">${esc(v || "")}</span></span>${r.sub ? `<small>${esc(r.sub)}</small>` : ""}</span>`;
     case "days": return `<span class="days">${"SMTWTFS".split("").map(d => `<span>${d}</span>`).join("")}</span>`;
     case "avatar": return `<span class="avatar"></span>`;
     default: return "";
   }
 }
+/* table cells: [tag] → pill, {text} → link, **text** → bold */
+function cell(x) {
+  return esc(x).replace(/\[([^\]]+)\]/g, '<span class="ttag">$1</span>').replace(/\{([^}]+)\}/g, '<span class="mlink">$1</span>').replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>");
+}
+function table(r) {
+  const n = r.value.length, cols = r.value.map((c, i) => i === 0 ? "2fr" : (c ? "1fr" : "24px")).join(" ");
+  const rows = [r.value, ...(r.rows || [])].map((row, i) => `<span class="tr">${row.map(c => `<span>${i ? cell(c) : esc(c)}</span>`).join("")}</span>`).join("");
+  const cap = (r.rows && r.rows.length ? "Example rows: the kinds of entry the app lists, not real data." : "") + (r.desc2 ? ` ${esc(r.desc2)}` : "");
+  return `<span class="tbl" style="--cols:${cols}">${rows}</span>${cap ? `<span class="tcap">${cap}</span>` : ""}`;
+}
+function preview(kind) {
+  return `<span class="prev ${kind}">1  <span class="k">function</span> greet(name: string) {
+<span class="del">2    <span class="k">return</span> <span class="s">"Hello, "</span> + name;</span><span class="add">2    <span class="k">return</span> <span class="s">\`Hello, \${name}!\`</span>;</span>3  }</span>`;
+}
 function rowHtml(r, s) {
   if (r.only && r.only !== st.from) return "";
+  if (r.info) return `<div class="minfo"><span class="muted">ⓘ</span><span>${esc(r.info)}</span></div>`;
   const rec = r.rid && byId[r.rid];
-  const tag = (r.tag ? `<span class="mtag">${esc(r.tag)}</span>` : "") + (r.only ? `<span class="mtag">Opened from ${r.only === "code" ? "Code" : "Chat"} only</span>` : "");
+  const tag = (r.tag ? `<span class="mtag">${esc(r.tag)}</span>` : "") + (r.only ? `<span class="mtag g">Opened from ${r.only === "code" ? "Code" : "Chat"} only</span>` : "");
   if (r.h) {
     let x = `<div class="mh"><span>${esc(r.h)}</span>${tag}<span class="grow"></span>`;
     if (r.control && !rec) x += ctl(r);
-    x += `</div>${r.desc ? `<p class="mhd">${esc(r.desc)}</p>` : ""}`;
+    x += `</div>${r.desc ? `<p class="mhd">${esc(r.desc)}</p>` : ""}${r.gnote ? `<p class="gn">${esc(r.gnote)}</p>` : ""}`;
     if (rec) x += rowHtml({...r, h: null, label: rec.label, desc: null, tag: null}, s);
     return x;
   }
-  const block = ["textarea", "table"].includes(r.control);
-  const label = r.control === "link" ? `<span class="mlink">${esc(r.label)}</span>` : r.control === "empty" ? `<div class="mempty"><b>${esc(r.label)}</b><small>${esc(r.desc)}</small></div>` : `<b>${esc(r.label)}</b>${tag}${r.desc ? `<small>${esc(r.desc)}</small>` : ""}`;
-  const extra = block ? `<span class="mblock">${r.control === "textarea" ? `<span class="ta">${esc(r.value)}</span>` : `<span class="tbl">${r.value.map(c => `<span>${esc(c)}</span>`).join("")}</span>`}</span>` : "";
-  const cls = `mrow${r.indent ? " ind" : ""}`;
+  const block = ["textarea", "table", "themes"].includes(r.control);
+  const links = (r.links || []).map(l => `<span class="ml">${esc(l)}</span>`).join("");
+  const icon = r.icon ? `<span class="micon">${esc(r.icon)}</span>` : "";
+  const label = r.control === "link" ? `<span class="mlink">${esc(r.label)}</span>`
+    : r.control === "empty" ? `<div class="mempty">⟲<br><b>${esc(r.label)}</b><small>${esc(r.desc)}</small></div>`
+    : `${icon}<b class="${r.muted ? "muted" : ""}">${esc(r.label)}</b>${tag}${r.desc ? `<small>${cell(r.desc)}${r.desc2 || !links ? "" : links}</small>` : (links && !r.desc2 ? `<small>${links}</small>` : "")}${r.desc2 ? `<span class="d2">${esc(r.desc2)}${links}</span>` : ""}${r.gnote ? `<span class="gn">${esc(r.gnote)}</span>` : ""}`;
+  const extra = !block ? "" : `<span class="mblock">${r.control === "textarea" ? `<span class="ta">${esc(r.value)}</span>`
+    : r.control === "themes" ? `<span class="themes">${r.value.map((n, i) => `<span><span class="ms">${esc(n)}</span>${preview(i ? "dark" : "light")}</span>`).join("")}</span>`
+    : table(r)}</span>`;
+  const cls = `mrow${r.indent ? " ind" : ""}${r.disabled ? " off" : ""}${r.gap ? " gapt" : ""}`;
   if (rec) {
-    const home = rec.screen === s.id, i = recsOf(rec.screen).indexOf(rec) + 1;
-    const num = home ? `<span class="mnum">${i}</span>` : `<span class="mnum away" title="Documented under ${esc(scrById[rec.screen].title)}">↗</span>`;
-    return `<button class="${cls} linked ${st.sel === rec.id ? "sel" : ""} ${matches(rec) ? "" : "dim"}" data-id="${rec.id}" aria-label="${esc(rec.label)}: open details">
-      ${num}<span class="mt">${label}${r.note ? `<i>${esc(r.note)}</i>` : ""}</span><span class="mc">${block ? "" : ctl(r)}</span>${extra}</button>`;
+    const home = rec.screen === s.id;
+    const num = home ? `<span class="mnum">${numOf(rec)}</span>` : `<span class="mnum away" title="Documented under ${esc(scrById[rec.screen].title)}, number ${numOf(rec)} there">↗</span>`;
+    return `<div class="${cls} linked ${st.sel === rec.id ? "sel" : ""} ${matches(rec) ? "" : "dim"}" role="button" tabindex="0" data-id="${rec.id}" aria-label="${esc(rec.label)}: open details">
+      ${num}<span class="mt">${label}</span><span class="mc">${block ? "" : ctl(r)}</span>${extra}<span class="mblock">${r.note ? `<span class="gn">${esc(r.note)}</span>` : ""}${home ? docInfo(rec, r.label) : `<span class="mdoc"><span class="dl">Documented under ${esc(scrById[rec.screen].title)} as <b>${esc(rec.label)}</b> (no. ${numOf(rec)} there)</span></span>`}</span></div>`;
   }
   const go = r.goto ? ` data-goto="${esc(r.goto)}" style="cursor:pointer"` : "";
-  return `<div class="${cls}"${go}><span></span><span class="mt">${label}</span><span class="mc">${block ? "" : ctl(r)}<span class="mx" title="In the app, but no official article describes it">not in docs</span></span>${extra}</div>`;
+  const isSetting = !["none", "link", "empty", "table", "chevron", "avatar", "value", "more", "themes"].includes(r.control) || r.control === "themes";
+  return `<div class="${cls}"${go}><span></span><span class="mt">${label}</span><span class="mc">${block ? "" : ctl(r)}${isSetting ? `<span class="mx" title="In the app, but no official article describes it">not in docs</span>` : ""}</span>${extra}</div>`;
 }
 function schematic(s) {
   const L = lookOf(st.look), lay = D.layouts[st.look];
@@ -334,26 +456,29 @@ function schematic(s) {
     <div style="font-size:13px">The app's profile menu offers <b>Back to the old look</b>. To add this look, capture its Settings sections and save
     the rows as <code>data/app-layout_${esc(st.look)}-look.json</code> (same format as the new look). The build then draws it here.</div></div>`;
   const rows = lay.screens[s.id];
-  if (!rows) return `<div class="placeholder"><div><b>Not in the ${esc(L.label.replace(/ \(.*\)/, "").toLowerCase())}</b></div><div style="font-size:13px">${esc(s.absent || "This look has no such section.")}</div></div>`;
-  const legend = `<p class="legend">Schematic, not a screenshot: drawn from Claude Desktop v${esc(L.app_version)} (${esc(L.label)}, ${esc(L.platform)}, ${esc(L.plan)} plan). Numbered rows are documented settings; click one for details and the official link. ↗ marks a setting the docs place in another section. Rows marked <span class="mx">not in docs</span> exist in the app but have no official article. Switch positions and personal values are not shown.</p>`;
+  if (!rows) return `<div class="placeholder"><div><b>Not in the ${esc(L.label.replace(/ \(.*\)/, "").toLowerCase())}</b></div><div style="font-size:13px">${esc(s.absent || "This look has no such section.")}</div></div>` +
+    (recsOf(s.id).length ? `<div class="mock" style="margin-top:12px"><div class="mmain">${recsOf(s.id).map(rec => rec.verified.in_looks[st.look]
+      ? `<div class="mrow linked ${st.sel === rec.id ? "sel" : ""}" role="button" tabindex="0" data-id="${rec.id}"><span class="mnum">${numOf(rec)}</span><span class="mt"><b>${esc(rec.label)}</b><span class="mdoc"><span class="dl">In this look it is under ${esc(rec.verified.in_looks[st.look].map(x => scrById[x].title).join(", "))}.</span><p>${esc(rec.description)}</p>${badges(rec)}<a href="${esc(rec.doc_url)}" target="_blank" rel="noopener">Official docs ↗</a></span></span><span class="mc"></span></div>`
+      : "").join("")}${missingGroup(s)}</div></div>` : "");
+  const legend = `<p class="legend">Schematic, not a screenshot: drawn from Claude Desktop v${esc(L.app_version)} (${esc(L.label)}, ${esc(L.platform)}, ${esc(L.plan)} plan). Numbered rows are documented settings, with the official description and link right in the row; click a row for full details. ↗ marks a setting the docs place in another section. Rows marked <span class="mx">not in docs</span> exist in the app but have no official article. Switch positions and personal values are not shown.</p>`;
   if (s.id === "outside") {
     const menu = rows.find(r => r.menu);
     const items = menu.menu.map(it => {
       if (it.sep) return "<hr>";
       if (it.only && it.only !== st.from) return "";
       const rec = it.rid && byId[it.rid];
-      const inner = `<span class="mt"><b class="${it.muted ? "muted" : ""}">${esc(it.label)}</b>${it.tag ? `<span class="mtag">${esc(it.tag)}</span>` : ""}${it.only ? `<span class="mtag">Code only</span>` : ""}</span><span class="mc"><span class="muted">${esc(it.value || "")}</span></span>`;
-      return rec ? `<button class="mrow linked ${st.sel === rec.id ? "sel" : ""}" data-id="${rec.id}"><span class="mnum">${recsOf(rec.screen).indexOf(rec) + 1}</span>${inner}</button>`
+      const inner = `<span class="mt"><b class="${it.muted ? "muted" : ""}">${esc(it.label)}</b>${it.tag ? `<span class="mtag">${esc(it.tag)}</span>` : ""}${it.only ? `<span class="mtag g">Code only</span>` : ""}</span><span class="mc"><span class="muted">${esc(it.value || "")}</span></span>`;
+      return rec ? `<div class="mrow linked ${st.sel === rec.id ? "sel" : ""}" role="button" tabindex="0" data-id="${rec.id}"><span class="mnum">${numOf(rec)}</span>${inner.replace(/<\/span><span class="mc">/, docInfo(rec, it.label) + '</span><span class="mc">')}</div>`
                  : `<div class="mrow"><span></span>${inner}</div>`;
     }).join("");
-    return `<div class="ctl" style="margin-bottom:6px">Profile menu (bottom left of the window)</div><div class="mmenu">${items}</div>
-      <div class="mock"><div class="mmain">${rows.filter(r => !r.menu).map(r => rowHtml(r, s)).join("")}</div></div>${legend}`;
+    return `<div class="ctl g" style="margin-bottom:6px">Profile menu (bottom left of the window)</div><div class="mmenu">${items}</div>
+      <div class="mock"><div class="mmain">${rows.filter(r => !r.menu).map(r => rowHtml(r, s)).join("")}${missingGroup(s)}</div></div>${legend}`;
   }
   const side = lay.sidebar.map(g => g.map(id => `<button data-goto="${id}" ${id === s.id ? 'aria-current="page"' : ""}>${esc(scrById[id] ? scrById[id].title : id)}</button>`).join("")).join("<hr>");
   return `<div class="mock" role="group" aria-label="Schematic of Settings › ${esc(s.title)}">
     <div class="mtop"><span>Settings</span><span class="muted">✕</span></div>
     <div class="mbody"><div class="mside" aria-hidden="true"><span class="msearch">⌕ Search</span>${side}<span class="mfoot">${esc(lay.sidebar_footer || "")}</span></div>
-    <div class="mmain">${rows.map(r => rowHtml(r, s)).join("")}</div></div></div>${legend}`;
+    <div class="mmain">${rows.map(r => rowHtml(r, s)).join("")}${missingGroup(s)}</div></div></div>${legend}`;
 }
 
 function openPanel(id, focus = true) {
@@ -397,6 +522,7 @@ function closePanel() {
 
 /* ---- events ---- */
 document.addEventListener("click", e => {
+  if (e.target.closest("a[href]")) return;
   const t = e.target.closest("[data-id]"); if (t) { openPanel(t.dataset.id); return; }
   const g = e.target.closest("[data-goto]"); if (g) { location.hash = g.dataset.goto; return; }
   const m = e.target.closest("[data-m]"); if (m) { st.mode = m.dataset.m; refresh(); return; }
@@ -405,9 +531,13 @@ document.addEventListener("click", e => {
 });
 $("#q").oninput = e => { st.q = e.target.value.trim(); renderNav(); renderMain(); };
 $("#os").onchange = e => { st.os = e.target.value; refresh(); };
+$("#dos").onchange = e => { st.dos = e.target.value; refresh(); };
+$("#dplan").onchange = e => { st.dplan = e.target.value; refresh(); };
 $("#plan").onchange = e => { st.plan = e.target.value; refresh(); };
 $("#themeBtn").onclick = () => { const d = document.documentElement; const n = d.dataset.theme === "dark" ? "light" : "dark"; d.dataset.theme = n; localStorage.setItem("cdsg-theme", n); };
-document.addEventListener("keydown", e => { if (e.key === "Escape" && $("#panel").classList.contains("open")) closePanel(); });
+document.addEventListener("keydown", e => {
+  const rb = e.target.closest && e.target.closest('[role=button][data-id]');
+  if (rb && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openPanel(rb.dataset.id); return; } if (e.key === "Escape" && $("#panel").classList.contains("open")) closePanel(); });
 window.addEventListener("hashchange", route);
 
 function route() {

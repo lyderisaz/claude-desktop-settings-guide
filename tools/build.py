@@ -20,10 +20,10 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 import records as R  # noqa: E402
 
-GUIDE_VERSION = "1.2"
+GUIDE_VERSION = "1.3"
 TARGET_APP_VERSION = "19.9903.1"   # About Claude: Version 19.9903.1 (f254c3), Windows, 2026-12-12
 APP_VERSION_CONFIRMED = True
-UA = "settings-guide-link-check/1.2"
+UA = "settings-guide-link-check/1.3"
 LOOKS = [("new", "New look (Beta)"), ("old", "Old look")]   # order shown in the page
 
 
