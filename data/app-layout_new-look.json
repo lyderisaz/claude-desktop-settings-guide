@@ -1,0 +1,1516 @@
+{
+  "look": "new",
+  "look_label": "New look (Beta)",
+  "app_version": "19.9903.1",
+  "platform": "Windows",
+  "plan": "Pro",
+  "captured": "2026-12-12",
+  "source": "Transcribed row by row from 143 frames of the running app, top to bottom of every section (see REPORT_v1.1.md, REPORT_v1.2.md). Labels and descriptions are the app's own text. Personal values are replaced with neutral ones; table rows are examples of the row kinds, not the account's data; switch positions are not recorded. Text the guide adds (not the app's) is kept in `gnote` and `note` and drawn in the guide-note style.",
+  "sidebar": [
+    [
+      "account",
+      "billing",
+      "usage"
+    ],
+    [
+      "appearance",
+      "your-claude",
+      "capabilities",
+      "notifications",
+      "privacy",
+      "wellbeing"
+    ],
+    [
+      "plugins",
+      "code"
+    ],
+    [
+      "desktop-app"
+    ]
+  ],
+  "sidebar_footer": "API keys ↗",
+  "screens": {
+    "account": [
+      {
+        "h": "Profile"
+      },
+      {
+        "label": "Profile photo",
+        "desc": "PNG, JPEG, or WebP, up to 10MB.",
+        "control": "avatar"
+      },
+      {
+        "label": "Full name",
+        "control": "text",
+        "value": "Your name"
+      },
+      {
+        "label": "What should Claude call you?",
+        "control": "text",
+        "value": "Name"
+      },
+      {
+        "label": "Personalized greetings",
+        "desc": "Greet you by name in this browser or app.",
+        "control": "toggle"
+      },
+      {
+        "label": "What best describes your work?",
+        "control": "select",
+        "value": "Your role"
+      },
+      {
+        "label": "Organization ID",
+        "control": "value",
+        "value": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx  ⧉",
+        "rid": "account.org-id",
+        "note": "Shown on a Pro account too."
+      },
+      {
+        "h": "Two-step verification",
+        "desc": "We'll text a code to your phone to confirm it's you when you sign in."
+      },
+      {
+        "label": "Text message codes",
+        "desc": "Off",
+        "control": "button",
+        "value": "Set up"
+      },
+      {
+        "h": "Where you're logged in",
+        "control": "button",
+        "value": "Log out of all devices",
+        "rid": "account.logout-all"
+      },
+      {
+        "label": "Devices and sessions",
+        "control": "table",
+        "value": [
+          "Device",
+          "Location",
+          "Signed in",
+          "Last active"
+        ],
+        "rid": "account.where-logged-in",
+        "rows": [
+          [
+            "Claude Desktop (Windows) [Current]",
+            "City, Region, CC",
+            "Date, time",
+            "Date, time"
+          ],
+          [
+            "Chrome (Windows)",
+            "City, Region, CC",
+            "Date, time",
+            "Date, time"
+          ],
+          [
+            "Claude (Android)",
+            "City, Region, CC",
+            "Date, time",
+            "Date, time"
+          ],
+          [
+            "Claude Code",
+            "Unknown",
+            "Unknown",
+            "Date, time"
+          ],
+          [
+            "Claude desktop app",
+            "Unknown",
+            "Unknown",
+            "Date, time"
+          ]
+        ],
+        "note": "Each row has a ⋯ menu with Log out. Claude Code sign-ins are listed at the end."
+      },
+      {
+        "label": "Claude in Chrome sign-ins",
+        "desc": "N sign-ins in this organization. Claude in Chrome signs in again each time your browser starts, so some may be old copies that nothing uses.",
+        "control": "button",
+        "value": "End all"
+      },
+      {
+        "h": "Trusted devices",
+        "desc": "Devices that can control your computer remotely."
+      },
+      {
+        "label": "Trusted devices",
+        "control": "table",
+        "value": [
+          "Device",
+          "Added"
+        ],
+        "rows": [
+          [
+            "Chrome on Windows · City",
+            "Date"
+          ],
+          [
+            "Edge on Windows · City",
+            "Date"
+          ]
+        ]
+      },
+      {
+        "label": "Passkey",
+        "desc": "For trusted devices: Add a passkey to confirm it's you instead of signing in again.",
+        "control": "button",
+        "value": "Add a passkey"
+      },
+      {
+        "label": "Require trusted devices",
+        "desc": "Verify each new device before it can connect to Claude on your computer remotely or start a cloud session. With this on, each device that connects to your computer can ask you to sign in again about once a day.",
+        "links": [
+          "Learn more ↗"
+        ],
+        "control": "toggle"
+      },
+      {
+        "h": "Local devices",
+        "desc": "Computers that can run tasks with access to local files, computer use, browser use, and local MCPs."
+      },
+      {
+        "label": "Local devices",
+        "control": "table",
+        "value": [
+          "Name",
+          "Platform",
+          "Added",
+          "Last seen"
+        ],
+        "rows": [
+          [
+            "YOUR-PC [This computer]",
+            "Windows",
+            "Date",
+            "2h ago"
+          ]
+        ]
+      },
+      {
+        "h": "Delete account"
+      },
+      {
+        "label": "To delete your account, cancel your Claude Pro subscription first.",
+        "links": [
+          "Billing"
+        ],
+        "control": "button",
+        "value": "Delete account",
+        "disabled": true,
+        "rid": "account.delete",
+        "note": "Greyed out while a paid subscription is active."
+      },
+      {
+        "h": "Chrome on your computer"
+      },
+      {
+        "label": "Let Claude connect to Chrome without asking",
+        "desc": "Claude can connect to Chrome on your computer without asking, even when you're away. The Claude in Chrome extension may still ask you. If you turn this off, Claude may ask first. Some chats and tasks can still use Chrome without asking, such as scheduled tasks that require your computer.",
+        "control": "toggle"
+      }
+    ],
+    "billing": [
+      {
+        "label": "Your plan",
+        "control": "button",
+        "value": "Adjust plan",
+        "rid": "billing.upgrade",
+        "gnote": "The app shows the plan name, billing period and renewal date here."
+      },
+      {
+        "h": "Payment",
+        "desc": "You can add a backup card in case your default payment method is declined.",
+        "control": "button",
+        "value": "Add payment method"
+      },
+      {
+        "label": "Card ending in ••••",
+        "desc": "Expires MM/YYYY · Default",
+        "control": "button",
+        "value": "Update",
+        "rid": "billing.payment-method"
+      },
+      {
+        "h": "Usage credits",
+        "desc": "Buy usage credits so you can keep using Claude when you hit a plan limit. Your monthly spend limit still applies."
+      },
+      {
+        "label": "$0",
+        "desc": "Current balance",
+        "control": "button",
+        "value": "Buy usage credits",
+        "badge": "Up to 30% off"
+      },
+      {
+        "label": "Auto-reload",
+        "desc": "Automatically buy more usage credits when you're running low",
+        "control": "button",
+        "value": "Turn on"
+      },
+      {
+        "h": "Tax ID",
+        "desc": "Your tax ID appears on your invoices."
+      },
+      {
+        "label": "No tax ID on file",
+        "desc": "Add one to show it on your invoices.",
+        "control": "button",
+        "value": "Add"
+      },
+      {
+        "h": "Invoices"
+      },
+      {
+        "label": "Invoices",
+        "control": "table",
+        "value": [
+          "Date",
+          "Total",
+          "Status",
+          "Actions"
+        ],
+        "rows": [
+          [
+            "Date",
+            "ⓘ $0.00",
+            "Paid",
+            "{Download PDF}"
+          ],
+          [
+            "Date",
+            "ⓘ $0.00",
+            "Paid",
+            "{Download PDF}"
+          ],
+          [
+            "Date",
+            "ⓘ €0.00",
+            "Paid",
+            "{Download PDF}"
+          ]
+        ]
+      },
+      {
+        "h": "Cancellation"
+      },
+      {
+        "label": "Cancel plan",
+        "control": "danger",
+        "value": "Cancel",
+        "rid": "billing.cancel"
+      }
+    ],
+    "usage": [
+      {
+        "h": "Your usage",
+        "tag": "Your plan",
+        "gnote": "The app shows a one-line summary here, such as how much of the weekly limit is used."
+      },
+      {
+        "label": "Current session",
+        "desc": "Resets at HH:MM",
+        "control": "meter",
+        "value": "N%",
+        "sub": "Now: time used of 5 hr",
+        "rid": "usage.current-session"
+      },
+      {
+        "label": "This week ›",
+        "desc": "Resets MMM D, HH:MM",
+        "control": "meter",
+        "value": "N%",
+        "sub": "Now: day N of 7",
+        "rid": "usage.weekly"
+      },
+      {
+        "h": "Usage we're covering for you",
+        "desc": "It comes from promotional credits, so it doesn't count toward your 5-hour or weekly limit."
+      },
+      {
+        "label": "Projects credit ›",
+        "desc": "Expires MMM D at HH:MM",
+        "control": "meter",
+        "value": "N% used",
+        "note": "Shown while a promotional credit applies."
+      },
+      {
+        "h": "Limit resets"
+      },
+      {
+        "label": "No resets right now",
+        "desc": "When you get one, it shows up here with its expiry date.",
+        "control": "empty",
+        "rid": "usage.limit-resets"
+      },
+      {
+        "h": "Usage credits",
+        "control": "value",
+        "value": "$0"
+      },
+      {
+        "label": "Available for any task.",
+        "desc": "Turn on usage credits to keep using Claude if you hit a plan limit.",
+        "links": [
+          "Learn more"
+        ],
+        "control": "toggle",
+        "rid": "usage.credits"
+      },
+      {
+        "label": "Buy usage credits",
+        "control": "button",
+        "value": "Buy usage credits · Up to 30% off",
+        "rid": "usage.bundles"
+      },
+      {
+        "h": "Monthly spend limit",
+        "control": "button",
+        "value": "Manage"
+      },
+      {
+        "label": "$0 this month · No spend limit · Auto-reload off",
+        "desc": "Credits are spent automatically past your plan limits.",
+        "control": "none"
+      },
+      {
+        "label": "⟳ Last updated: just now",
+        "control": "none",
+        "muted": true
+      },
+      {
+        "label": "Learn more about usage limits",
+        "control": "link"
+      },
+      {
+        "label": "See transaction history on the Billing page",
+        "control": "link",
+        "goto": "billing"
+      }
+    ],
+    "appearance": [
+      {
+        "h": "General"
+      },
+      {
+        "label": "Theme",
+        "control": "segmented",
+        "value": [
+          "System",
+          "Light",
+          "Dark"
+        ],
+        "rid": "appearance.theme"
+      },
+      {
+        "label": "Interface font",
+        "control": "select",
+        "value": "Default · System",
+        "rid": "appearance.interface-font"
+      },
+      {
+        "label": "Response font",
+        "control": "select",
+        "value": "Match interface",
+        "rid": "appearance.response-font"
+      },
+      {
+        "label": "Transcript width",
+        "control": "select",
+        "value": "Narrow"
+      },
+      {
+        "label": "Zoom",
+        "control": "select",
+        "value": "100%"
+      },
+      {
+        "h": "Accessibility"
+      },
+      {
+        "label": "Motion",
+        "desc": "Reduce motion in the app, or follow your system setting.",
+        "control": "select",
+        "value": "System"
+      },
+      {
+        "label": "Contrast",
+        "desc": "Increase color contrast for text and UI, or follow your system setting.",
+        "control": "select",
+        "value": "System"
+      },
+      {
+        "label": "Popups",
+        "desc": "Keep popups on screen until you close them. Otherwise, they're automatically dismissed after a few seconds.",
+        "control": "select",
+        "value": "Auto-dismiss"
+      },
+      {
+        "label": "Dynamic conversations (virtualization)",
+        "desc": "Dynamically load and unload messages in long conversations. This improves performance, but screen readers cannot reach the unloaded messages. To stop unloading messages, turn off Dynamic conversations.",
+        "desc2": "Tip: to access the full outline of any conversation, press Ctrl K and type “Conversation outline”.",
+        "control": "toggle"
+      },
+      {
+        "label": "Scroll to the bottom on send",
+        "desc": "Scroll down to your new message when you send it. Turn this off to stay where you are reading.",
+        "control": "toggle"
+      },
+      {
+        "label": "Single-key shortcuts",
+        "desc": "Start typing anywhere to write a message, and press / to search a list. Turn this off if dictation or stray keys move you away from what you're doing.",
+        "control": "toggle"
+      },
+      {
+        "h": "Code"
+      },
+      {
+        "label": "Code theme",
+        "control": "themes",
+        "value": [
+          "Claude Light",
+          "Claude Dark"
+        ]
+      },
+      {
+        "label": "Code font",
+        "desc": "Use your own monospace font for code and the terminal.",
+        "control": "text",
+        "value": "e.g. JetBrains Mono"
+      },
+      {
+        "label": "Code font size",
+        "desc": "Applies to open files, diffs, code blocks, command output, and the terminal.",
+        "control": "select",
+        "value": "Default · 13 px"
+      }
+    ],
+    "your-claude": [
+      {
+        "h": "Instructions",
+        "desc": "Claude will keep these in mind for this and any of your associated accounts across chats within Anthropic's guidelines."
+      },
+      {
+        "label": "Instructions",
+        "control": "textarea",
+        "value": "Your instructions",
+        "rid": "your-claude.instructions",
+        "gnote": "Free text; the box scrolls when it is long."
+      },
+      {
+        "h": "Memory"
+      },
+      {
+        "label": "Search and reference chats",
+        "desc": "Allow Claude to search for relevant details in past chats.",
+        "links": [
+          "Learn more"
+        ],
+        "control": "toggle",
+        "rid": "your-claude.search-chats"
+      },
+      {
+        "label": "Generate memory from chats and sessions",
+        "desc": "Allow Claude to generate and use memory in chats, Cowork, and Claude Code cloud sessions. Memory may be shared across them. Turning this off turns memory off in all of them.",
+        "links": [
+          "Learn more"
+        ],
+        "control": "toggle",
+        "rid": "your-claude.generate-memory"
+      },
+      {
+        "label": "Include sensitive topics in memory",
+        "desc": "Allow Claude to save details about sensitive topics like health conditions or religious beliefs to memory. Claude Code's cloud memory doesn't save these topics, even when this is on.",
+        "links": [
+          "Learn more"
+        ],
+        "control": "toggle",
+        "rid": "your-claude.sensitive-topics"
+      },
+      {
+        "label": "Manage apps that use Claude's memory",
+        "desc": "Control how apps, like Claude Code, use memory.",
+        "control": "button",
+        "value": "Manage"
+      },
+      {
+        "label": "Claude's memory",
+        "desc": "View, add to, edit, or delete what's in memory.",
+        "control": "button",
+        "value": "Open",
+        "rid": "your-claude.your-memory"
+      },
+      {
+        "label": "Import memory from other AI providers",
+        "desc": "Bring relevant context and data from another AI provider to Claude. We'll provide a prompt you can use to fetch the memory from your other account.",
+        "links": [
+          "Learn more"
+        ],
+        "control": "button",
+        "value": "Import",
+        "rid": "your-claude.import-memory"
+      },
+      {
+        "label": "Export memory",
+        "desc": "Download your memory as a .zip of Markdown files.",
+        "control": "button",
+        "value": "Export"
+      }
+    ],
+    "capabilities": [
+      {
+        "h": "Capabilities"
+      },
+      {
+        "label": "Artifacts",
+        "desc": "Let Claude open code, documents, and designs in their own window next to your chat.",
+        "desc2": "Required for “Create and edit files”",
+        "control": "toggle",
+        "disabled": true
+      },
+      {
+        "label": "Charts and diagrams in chat",
+        "desc": "Let Claude draw interactive charts and diagrams right in your chat.",
+        "control": "toggle"
+      },
+      {
+        "label": "Create and edit files",
+        "desc": "Let Claude make and edit files you can download: docs, spreadsheets, presentations, PDFs, and data reports. Skills need this on.",
+        "desc2": "When this is off, Claude can still run code and create files in your sessions, including in the cloud.",
+        "control": "toggle",
+        "rid": "capabilities.create-edit-files"
+      },
+      {
+        "label": "Use the internet while making files",
+        "desc": "Some files need tools Claude doesn't have built in. With this on, Claude can download them. Going online has security risks, so keep an eye on these chats.",
+        "control": "toggle",
+        "indent": true,
+        "rid": "capabilities.network-egress"
+      },
+      {
+        "label": "Allowed websites",
+        "desc": "Standard download sites only",
+        "control": "button",
+        "value": "Manage",
+        "indent": true
+      },
+      {
+        "label": "Allow plugin-listed web requests",
+        "desc": "Allow Claude to use third-party databases for research. Information you provide, including any health data, may be shared with the websites below.",
+        "control": "toggle",
+        "indent": true
+      },
+      {
+        "label": "Sites used by plugins",
+        "control": "table",
+        "indent": true,
+        "value": [
+          "Plugin",
+          "Sites"
+        ],
+        "rows": [
+          [
+            "› A plugin · its research sites",
+            "N sites"
+          ]
+        ],
+        "desc2": "These sites come from plugins."
+      },
+      {
+        "label": "Design systems",
+        "desc": "Design systems give Claude your colors, type and components to use when making designs, decks and prototypes.",
+        "control": "button",
+        "value": "Manage",
+        "rid": "capabilities.design-systems"
+      },
+      {
+        "h": "Voice"
+      },
+      {
+        "label": "Spoken language",
+        "control": "select",
+        "value": "English",
+        "rid": "capabilities.spoken-language"
+      },
+      {
+        "label": "Style",
+        "control": "select",
+        "value": "A voice",
+        "rid": "capabilities.voice"
+      },
+      {
+        "label": "Speed",
+        "control": "select",
+        "value": "Normal"
+      },
+      {
+        "h": "Claude in other apps"
+      },
+      {
+        "label": "Claude in Chrome",
+        "desc": "Use Claude in your browser with the Claude in Chrome extension.",
+        "control": "toggle"
+      },
+      {
+        "h": "Site permissions",
+        "desc": "These permissions apply to Claude in Chrome and the built-in browser in the Claude desktop app."
+      },
+      {
+        "label": "Default for all sites",
+        "desc": "Choose whether Claude works on all sites by default.",
+        "control": "select",
+        "value": "Select default policy"
+      },
+      {
+        "info": "Claude can't access some sites, even if you allow them. Your settings can't change this."
+      },
+      {
+        "h": "Computer use",
+        "desc": "Not available in Claude Code cloud sessions."
+      },
+      {
+        "label": "Enable computer use",
+        "desc": "Let Claude take control of your screen, mouse, and keyboard to work in the apps you allow.",
+        "links": [
+          "Learn more"
+        ],
+        "control": "toggle",
+        "rid": "capabilities.computer-use"
+      },
+      {
+        "label": "Unhide apps when Claude finishes",
+        "desc": "When Claude has full control of your screen, apps hidden during a task are restored when Claude stops.",
+        "control": "toggle",
+        "indent": true,
+        "rid": "capabilities.unhide-apps"
+      },
+      {
+        "label": "Denied apps",
+        "desc": "Any request Claude makes to access these apps is automatically rejected. Claude may still affect them indirectly through actions in allowed apps.",
+        "desc2": "No apps denied. Add an app to automatically reject Claude's requests for it.",
+        "control": "select",
+        "value": "Add app",
+        "indent": true,
+        "rid": "capabilities.denied-apps"
+      },
+      {
+        "h": "Where Claude works"
+      },
+      {
+        "label": "Preferred browser",
+        "desc": "The browser Claude uses when it works online.",
+        "control": "select",
+        "value": "Chrome (Claude in Chrome)",
+        "rid": "cowork.preferred-browser"
+      },
+      {
+        "h": "Advanced"
+      },
+      {
+        "label": "Connectors in new chats",
+        "desc": "Choose when Claude gets your connected apps ready.",
+        "control": "select",
+        "value": "Only when a chat needs them"
+      },
+      {
+        "label": "Suggest connectors",
+        "desc": "Let Claude suggest apps to connect when they'd help with your chat.",
+        "control": "toggle"
+      },
+      {
+        "label": "Switch models when a message is flagged",
+        "desc": "If safeguards flag a message, Claude switches to another model so you can keep going. When off, the session pauses. Also covers Claude Code cloud sessions.",
+        "control": "toggle"
+      },
+      {
+        "label": "Switch models in Claude Code on this computer",
+        "desc": "When a message is flagged, switch without asking. When off, Claude asks first, or stops if it can't ask.",
+        "control": "toggle"
+      },
+      {
+        "label": "Claude Science",
+        "tag": "Beta",
+        "desc": "An AI workbench for scientific research and complex data analysis.",
+        "control": "button",
+        "value": "Manage",
+        "gap": true
+      },
+      {
+        "label": "Let Claude Science run code on this computer",
+        "desc": "Claude's workspace requires a newer installation",
+        "control": "button",
+        "value": "⤓ Reinstall",
+        "dark": true,
+        "note": "The button and line depend on what is installed on the computer."
+      },
+      {
+        "h": "Remote compute",
+        "desc": "Run large Claude Science jobs on remote GPUs or your own cluster instead of Claude's cloud computer."
+      },
+      {
+        "label": "Your cluster or server",
+        "desc": "Set it up once. After that, you can connect it in a new Claude Science chat.",
+        "control": "button",
+        "value": "Add compute"
+      },
+      {
+        "h": "Projects"
+      },
+      {
+        "label": "Default model for coordinator",
+        "control": "select",
+        "value": "A model"
+      },
+      {
+        "label": "Default model for threads",
+        "control": "select",
+        "value": "A model · effort"
+      },
+      {
+        "label": "Reset active threads to default ⓘ",
+        "control": "link"
+      }
+    ],
+    "notifications": [
+      {
+        "h": "Push notifications"
+      },
+      {
+        "label": "Finished responses",
+        "desc": "When responses and Research reports finish.",
+        "control": "toggle"
+      },
+      {
+        "label": "Questions and permission requests",
+        "desc": "Get notified when Claude needs your answer or approval in a chat or meeting.",
+        "control": "toggle"
+      },
+      {
+        "label": "Scheduled tasks",
+        "desc": "When scheduled tasks finish, can't run, or need your input.",
+        "control": "toggle"
+      },
+      {
+        "label": "Code session updates",
+        "desc": "When Claude has an important update in a Code session.",
+        "control": "toggle"
+      },
+      {
+        "label": "Code permission requests",
+        "desc": "When Claude needs your approval to run a command in a Code session.",
+        "control": "toggle"
+      },
+      {
+        "label": "Projects",
+        "desc": "When there's activity in your projects.",
+        "control": "toggle"
+      },
+      {
+        "label": "Dispatch messages",
+        "desc": "When Claude messages you in Dispatch. Sent to your phone.",
+        "control": "toggle"
+      },
+      {
+        "h": "Email notifications"
+      },
+      {
+        "label": "Scheduled task emails",
+        "desc": "When scheduled tasks that have Email checked finish, can't run, are paused, or are turned off.",
+        "control": "toggle"
+      },
+      {
+        "label": "Mentions and replies",
+        "desc": "When someone @mentions you on an artifact, or replies in a comment thread you're part of.",
+        "control": "toggle"
+      },
+      {
+        "label": "Comments on your artifacts",
+        "desc": "When someone comments on an artifact you own, even if you're not mentioned. Matches your “Mentions and replies” setting until you change it.",
+        "control": "toggle"
+      },
+      {
+        "label": "Artifacts shared with you",
+        "desc": "When someone shares an artifact with you.",
+        "control": "toggle"
+      },
+      {
+        "h": "On this computer"
+      },
+      {
+        "label": "Permission requests",
+        "desc": "Claude needs your approval to use a tool.",
+        "control": "select",
+        "value": "Banners"
+      },
+      {
+        "label": "Questions",
+        "desc": "Claude is asking you to choose between options.",
+        "control": "select",
+        "value": "Banners"
+      },
+      {
+        "label": "Task complete",
+        "desc": "When Claude finishes or is waiting for your input.",
+        "control": "select",
+        "value": "Banners"
+      },
+      {
+        "label": "Notification sound",
+        "desc": "Plays when a notification appears.",
+        "control": "select",
+        "value": "System sound"
+      },
+      {
+        "label": "Draw attention on notifications",
+        "desc": "Flash the taskbar button when Claude needs your attention and the app isn't focused.",
+        "control": "toggle"
+      }
+    ],
+    "privacy": [
+      {
+        "h": "Privacy",
+        "desc": "Anthropic believes in transparent data practices. Learn how your information is protected when using Anthropic products, and visit our Privacy Center and Privacy Policy for more details."
+      },
+      {
+        "label": "How we protect your data",
+        "control": "chevron"
+      },
+      {
+        "label": "How we use your data",
+        "control": "chevron"
+      },
+      {
+        "h": "Preferences"
+      },
+      {
+        "label": "Location metadata",
+        "desc": "Allow Claude to use coarse location metadata (city/region) to improve product experiences.",
+        "links": [
+          "Learn more"
+        ],
+        "control": "toggle"
+      },
+      {
+        "label": "Your privacy choices",
+        "control": "button",
+        "value": "Manage"
+      },
+      {
+        "label": "Help improve our AI models",
+        "desc": "Allow the use of your chats and coding sessions to train and improve Anthropic AI models.",
+        "links": [
+          "Learn more"
+        ],
+        "desc2": "Not available for this account.",
+        "control": "toggle",
+        "disabled": true,
+        "rid": "privacy.help-improve",
+        "note": "Greyed out on the checked account."
+      },
+      {
+        "h": "Your data"
+      },
+      {
+        "label": "Export data",
+        "control": "button",
+        "value": "Export data",
+        "rid": "privacy.export-data"
+      },
+      {
+        "label": "Shared chats",
+        "control": "button",
+        "value": "Manage",
+        "rid": "privacy.shared-chats"
+      },
+      {
+        "label": "Shared artifacts",
+        "control": "button",
+        "value": "Manage"
+      },
+      {
+        "label": "Uploaded files",
+        "control": "button",
+        "value": "Manage"
+      },
+      {
+        "label": "Your feedback",
+        "control": "button",
+        "value": "Manage"
+      },
+      {
+        "label": "Memory preferences",
+        "control": "button",
+        "value": "Manage ↗"
+      },
+      {
+        "label": "Shared Code sessions",
+        "desc": "Control how your claude.ai/code sessions are shared.",
+        "control": "button",
+        "value": "Manage"
+      },
+      {
+        "label": "Delete sessions stored by Anthropic",
+        "desc": "Permanently delete Anthropic's server-side copies of your Claude Code sessions. Sessions stored locally on your computer aren't affected. Cloud sessions are managed separately. Go to Claude Code.",
+        "control": "danger",
+        "value": "Delete…"
+      }
+    ],
+    "wellbeing": [
+      {
+        "h": "Time and focus"
+      },
+      {
+        "label": "Break reminders",
+        "desc": "Get a nudge to take a break from Claude. You can snooze or adjust anytime.",
+        "control": "select",
+        "value": "– · –",
+        "rid": "wellbeing.break-reminders"
+      },
+      {
+        "label": "Quiet hours",
+        "desc": "Set time limits for Claude. You can dismiss or adjust anytime.",
+        "control": "days",
+        "rid": "wellbeing.quiet-hours"
+      },
+      {
+        "h": "Reflect"
+      },
+      {
+        "label": "Your report",
+        "desc": "Look back on what you used Claude for and how you worked with it.",
+        "control": "button",
+        "value": "View",
+        "rid": "wellbeing.reflect"
+      }
+    ],
+    "plugins": [
+      {
+        "label": "Filter your plugins",
+        "control": "filter",
+        "value": [
+          "All",
+          "Connectors",
+          "Skills"
+        ],
+        "rid": "outside.connectors",
+        "note": "Connectors now live here, under the Connectors filter. The ☰ icon next to it sorts and filters."
+      },
+      {
+        "h": "In this project",
+        "only": "code",
+        "gnote": "Only when Settings is opened from a Code session: the session's repository and its plugins."
+      },
+      {
+        "label": "No plugins installed for this project yet.",
+        "control": "none",
+        "only": "code"
+      },
+      {
+        "h": "Active",
+        "gnote": "Your connectors, local MCP servers and other plugins, each with a ⋯ menu. The rows below show each kind of entry once, not the account's list."
+      },
+      {
+        "label": "Connectors",
+        "control": "none",
+        "muted": true
+      },
+      {
+        "label": "A connector ✓",
+        "desc": "Connector · By its publisher",
+        "control": "more",
+        "icon": "C"
+      },
+      {
+        "label": "A custom connector",
+        "desc": "Custom connector · its address",
+        "control": "more",
+        "icon": "C"
+      },
+      {
+        "label": "A local MCP server",
+        "desc": "[Local dev] · Local MCP server",
+        "control": "more",
+        "icon": "⧉"
+      },
+      {
+        "label": "Claude in Chrome",
+        "desc": "[Included] · Local MCP server",
+        "control": "none",
+        "icon": "⧉"
+      },
+      {
+        "label": "A built-in integration ✓",
+        "desc": "Built-in integration · By Anthropic",
+        "control": "more",
+        "icon": "◆"
+      }
+    ],
+    "code": [
+      {
+        "h": "Your setup"
+      },
+      {
+        "label": "Personal instructions",
+        "tag": "Local only",
+        "desc": "Applies to all your projects.",
+        "control": "button",
+        "value": "Edit"
+      },
+      {
+        "label": "Auto memory",
+        "tag": "Local only",
+        "desc": "Claude saves and uses notes. Applies to all your projects and the terminal.",
+        "control": "toggle"
+      },
+      {
+        "label": "Output style",
+        "desc": "How Claude structures its responses in new Code sessions.",
+        "control": "select",
+        "value": "A style"
+      },
+      {
+        "label": "settings.json",
+        "tag": "Local only",
+        "desc": "Your Claude Code settings on this computer, such as permissions, environment variables, and output style. The terminal uses them too.",
+        "control": "button",
+        "value": "Edit"
+      },
+      {
+        "h": "Claude Code"
+      },
+      {
+        "label": "Branch prefix",
+        "desc": "Added to the start of every branch name Claude creates.",
+        "control": "text",
+        "value": "claude",
+        "rid": "code.branch-prefix"
+      },
+      {
+        "label": "Label sessions by status",
+        "desc": "Claude marks each new session as blocked, ready for review, or done. Uses some of your plan usage.",
+        "control": "toggle"
+      },
+      {
+        "label": "Default transcript view",
+        "desc": "How much detail new sessions show.",
+        "control": "segmented",
+        "value": [
+          "Normal",
+          "Focus",
+          "Thinking",
+          "Verbose"
+        ]
+      },
+      {
+        "label": "Code theme and font",
+        "desc": "Change how code looks in files, diffs, and the terminal.",
+        "control": "button",
+        "value": "Open Appearance",
+        "goto": "appearance"
+      },
+      {
+        "label": "Import from another editor",
+        "desc": "Use your theme, font, settings, and shortcuts from VS Code and similar editors.",
+        "control": "button",
+        "value": "Open"
+      },
+      {
+        "label": "Claude Code sign-ins",
+        "desc": "Each is listed at the end of “Where you're logged in” on the Account page. Choose Log out from its menu to revoke its access tokens.",
+        "control": "button",
+        "value": "Open Account",
+        "goto": "account",
+        "rid": "code.cli-tokens",
+        "note": "No trash can any more: sign-ins are revoked from Account."
+      },
+      {
+        "label": "Dynamic workflows",
+        "tag": "Local only",
+        "desc": "Let Claude run several agents at once on complex tasks. Uses your limit faster.",
+        "control": "toggle"
+      },
+      {
+        "label": "Prompt suggestions",
+        "tag": "Local only",
+        "desc": "Suggest a next prompt after Claude replies. Adds a little to your usage. Applies to new sessions. Suggestions stay hidden while Claude's summary and next steps are showing.",
+        "control": "toggle",
+        "rid": "code.prompt-suggestions"
+      },
+      {
+        "label": "Summary and next steps",
+        "tag": "Local only",
+        "desc": "Show Claude's short summary and suggested next steps after Claude finishes. Applies to new sessions.",
+        "control": "toggle"
+      },
+      {
+        "label": "When you ask for an unrelated task",
+        "tag": "Local only",
+        "desc": "What happens when you ask for something the session isn't working on.",
+        "control": "select",
+        "value": "Ask me"
+      },
+      {
+        "h": "Pull requests"
+      },
+      {
+        "label": "Open pull requests automatically",
+        "desc": "Open a pull request as soon as Claude pushes changes. Cloud sessions only.",
+        "control": "toggle"
+      },
+      {
+        "label": "Open as draft",
+        "desc": "Pull requests Claude opens automatically start as drafts instead of ready for review.",
+        "control": "toggle",
+        "indent": true
+      },
+      {
+        "label": "Auto-fix pull requests",
+        "desc": "Claude fixes failing checks and answers review comments on new pull requests. It may post as you. Auto-fix doesn't turn on automatically in SSH or WSL sessions. In projects, auto-fix can be on even when this is off.",
+        "control": "toggle"
+      },
+      {
+        "label": "Auto-archive after PR merge or close",
+        "desc": "Archive a session and clean up its worktree when its pull request merges or closes. Files Git doesn't track can be deleted.",
+        "control": "toggle",
+        "rid": "code.auto-archive"
+      },
+      {
+        "h": "Tools Claude can use",
+        "tag": "Local only"
+      },
+      {
+        "label": "Browser tools",
+        "desc": "Let Claude run your dev servers, browse the web, and check its changes in a built-in browser.",
+        "control": "toggle",
+        "rid": "code.browser-tools"
+      },
+      {
+        "label": "Auto-open files Claude writes",
+        "desc": "HTML, images, PDFs, and videos Claude writes open in the built-in browser.",
+        "control": "toggle",
+        "indent": true
+      },
+      {
+        "label": "Keep cookies",
+        "desc": "Browser tabs keep cookies and logins across restarts in one saved browser shared by every session and Cowork. Per session gives each Code session its own copy instead, so sessions never see each other's logins.",
+        "control": "select",
+        "value": "Until quit",
+        "indent": true
+      },
+      {
+        "label": "Allowed sites",
+        "desc": "Sites where Claude can use its built-in browser tools without a permission prompt.",
+        "control": "button",
+        "value": "Manage",
+        "indent": true
+      },
+      {
+        "h": "Local development",
+        "tag": "Local only"
+      },
+      {
+        "label": "Allow bypass permissions mode",
+        "desc": "Lets sessions and scheduled tasks use Bypass permissions, where Claude skips all permission checks. That's risky: it can lead to data loss, system corruption, or data exfiltration, for example through prompt injection.",
+        "links": [
+          "See best practices for safe usage"
+        ],
+        "control": "toggle",
+        "rid": "code.bypass-permissions"
+      },
+      {
+        "label": "Archive inactive sessions",
+        "desc": "Archive sessions after a stretch with no activity. Running sessions are never archived, and uncommitted changes stay for a while.",
+        "control": "select",
+        "value": "Never"
+      },
+      {
+        "label": "Worktree location",
+        "desc": "Where Git worktrees are stored on this computer. SSH connections have their own setting.",
+        "control": "select",
+        "value": "Inside project",
+        "rid": "code.worktree-location"
+      },
+      {
+        "h": "Remote Control"
+      },
+      {
+        "label": "Connect new sessions to Remote Control",
+        "desc": "Pick up new sessions from other devices.",
+        "control": "toggle",
+        "rid": "code.remote-control"
+      },
+      {
+        "label": "Let your phone and claude.ai start sessions here",
+        "desc": "While Claude is open, sessions you start from your phone or claude.ai run on this computer. They can read and edit files and run commands in the folders below, following your approval settings. This computer's name and each folder's name, path, Git branch, and repository URL are sent to Anthropic so your devices can list them. Any device signed in to your account can also let Claude see, click, and type in apps and websites on this computer, including in Chrome, and take over this screen, for up to 24 hours.",
+        "control": "toggle"
+      },
+      {
+        "label": "Sessions with no folder",
+        "desc": "Your phone and claude.ai get a “No folder” choice for this computer. A session started that way begins in a new, empty folder. It can run commands, use files elsewhere on this computer, and move to another folder, following your approval settings.",
+        "control": "toggle",
+        "indent": true
+      },
+      {
+        "label": "Folders (N)",
+        "desc": "Claude lists the folders you use Claude Code in most, and updates the list as that changes. Pin a folder to always list it; remove one to never list it.",
+        "links": [
+          "Show folders"
+        ],
+        "control": "button",
+        "value": "Add folder"
+      },
+      {
+        "h": "Sleep"
+      },
+      {
+        "label": "Keep computer awake while Claude works",
+        "tag": "Local only",
+        "desc": "Stop your computer from sleeping while a Code session runs. Closing the lid still puts it to sleep.",
+        "control": "toggle"
+      },
+      {
+        "label": "Keep awake on battery power",
+        "control": "toggle",
+        "indent": true
+      },
+      {
+        "label": "Keep this computer awake for Remote Control",
+        "desc": "Stops this computer from sleeping on its own. It can't be reached while asleep.",
+        "control": "toggle"
+      },
+      {
+        "h": "Cloud environments",
+        "desc": "Your personal cloud environments for Claude Code sessions. Only you can see and use them.",
+        "control": "button",
+        "value": "+ New"
+      },
+      {
+        "label": "Cloud environments",
+        "control": "table",
+        "value": [
+          "Name",
+          "Access",
+          ""
+        ],
+        "rows": [
+          [
+            "**Default**",
+            "Limited access",
+            "⋯"
+          ],
+          [
+            "**Your environment**",
+            "Limited access (custom)",
+            "⋯"
+          ]
+        ]
+      }
+    ],
+    "desktop-app": [
+      {
+        "h": "Desktop app"
+      },
+      {
+        "label": "Desktop app version",
+        "control": "value",
+        "value": "19.9903.1"
+      },
+      {
+        "label": "Release channel",
+        "desc": "Reinstall the desktop app to change the release channel.",
+        "control": "select",
+        "value": "Stable",
+        "disabled": true,
+        "rid": "desktop.release-channel",
+        "note": "Greyed out on the checked install."
+      },
+      {
+        "label": "Run on startup",
+        "desc": "Automatically start Claude when you log in to your computer.",
+        "control": "toggle"
+      },
+      {
+        "label": "Quick Entry keyboard shortcut",
+        "desc": "Quickly open Claude from anywhere.",
+        "control": "text",
+        "value": "Ctrl+Alt+Space  ⊗",
+        "rid": "desktop.quick-entry",
+        "note": "On Windows a key combination, not the macOS double-tap toggle."
+      },
+      {
+        "label": "Dictation shortcut",
+        "desc": "Start or stop dictation in the chat you're typing in.",
+        "control": "select",
+        "value": "Ctrl+D"
+      },
+      {
+        "label": "Keyboard shortcuts",
+        "desc": "See the app's shortcuts and change many of them.",
+        "control": "button",
+        "value": "Manage"
+      },
+      {
+        "label": "System tray",
+        "desc": "Keep Claude running in the system tray.",
+        "control": "toggle"
+      },
+      {
+        "label": "Keep computer awake",
+        "desc": "Prevent your computer from idle-sleeping while Claude is open so scheduled tasks can run. Your display can still turn off. Closing the laptop lid will still put it to sleep.",
+        "control": "toggle",
+        "rid": "desktop.keep-awake"
+      },
+      {
+        "label": "Pause downloads on metered connections",
+        "desc": "On metered connections, updates wait up to 12 hours.",
+        "control": "toggle"
+      },
+      {
+        "label": "Ask where to save downloads",
+        "desc": "When off, files from Claude save to your Downloads folder. You're still asked sometimes, for example if the name is taken or the file is an app or script. Some downloads always save without asking.",
+        "control": "toggle"
+      },
+      {
+        "label": "Storage",
+        "desc": "See how much space Claude uses on this computer.",
+        "control": "button",
+        "value": "Manage"
+      },
+      {
+        "label": "Storage folder",
+        "desc": "Where your artifacts and scheduled tasks are stored.",
+        "control": "button",
+        "value": "Change"
+      },
+      {
+        "label": "Trusted folders",
+        "desc": "When you trust a folder on this device, you allow Claude to use it and the folders inside it.",
+        "control": "button",
+        "value": "Manage"
+      },
+      {
+        "h": "Browser use",
+        "desc": "Not available in Claude Code cloud sessions."
+      },
+      {
+        "label": "Connected browsers",
+        "desc": "Chrome instances signed in to your account that Claude can automate.",
+        "control": "button",
+        "value": "⟳ Recheck"
+      },
+      {
+        "label": "Connected browsers",
+        "control": "table",
+        "value": [
+          "Browser",
+          "Platform",
+          "Device ID"
+        ],
+        "rows": [
+          [
+            "Browser 1 [In use]",
+            "Windows",
+            "••••••"
+          ]
+        ]
+      },
+      {
+        "label": "Open links in built-in browser",
+        "desc": "Links open in the built-in browser instead of your default browser.",
+        "control": "toggle"
+      },
+      {
+        "label": "Allowed sites",
+        "desc": "Sites where Claude can use its built-in browser tools without a permission prompt.",
+        "control": "button",
+        "value": "Manage"
+      }
+    ],
+    "outside": [
+      {
+        "menu": [
+          {
+            "label": "you@example.com",
+            "muted": true
+          },
+          {
+            "label": "Settings",
+            "value": "Ctrl+,"
+          },
+          {
+            "label": "Usage",
+            "value": "N%"
+          },
+          {
+            "label": "Language",
+            "value": "›",
+            "rid": "outside.language"
+          },
+          {
+            "label": "Help",
+            "value": "›"
+          },
+          {
+            "label": "Send feedback",
+            "muted": true,
+            "only": "code"
+          },
+          {
+            "sep": true
+          },
+          {
+            "label": "New look",
+            "tag": "Beta",
+            "muted": true
+          },
+          {
+            "label": "Back to the old look"
+          },
+          {
+            "sep": true
+          },
+          {
+            "label": "Upgrade plan"
+          },
+          {
+            "label": "Get apps and extensions"
+          },
+          {
+            "label": "Share guest passes"
+          },
+          {
+            "label": "Get API keys",
+            "value": "↗"
+          },
+          {
+            "sep": true
+          },
+          {
+            "label": "Log out"
+          },
+          {
+            "sep": true
+          },
+          {
+            "label": "Your name · Your plan",
+            "muted": true
+          }
+        ]
+      },
+      {
+        "h": "Connectors"
+      },
+      {
+        "label": "Connectors",
+        "control": "button",
+        "value": "Open Plugins",
+        "goto": "plugins",
+        "rid": "outside.connectors",
+        "gnote": "There is no Customize › Connectors here: connectors are in Settings › Plugins, under the Connectors filter."
+      }
+    ]
+  }
+}

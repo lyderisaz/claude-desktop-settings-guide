@@ -1,0 +1,3182 @@
+{
+  "guide_version": "1.1",
+  "generated": "2026-12-12",
+  "app_version": "19.9903.1",
+  "app_version_confirmed": true,
+  "screens": [
+    {
+      "id": "your-claude",
+      "title": "Your Claude",
+      "older": "Account / Memory / Capabilities",
+      "shot_note": "Top of the section. Below it: Import memory (button) and Export memory.",
+      "image": "img/your-claude.png",
+      "image_present": true
+    },
+    {
+      "id": "appearance",
+      "title": "Appearance",
+      "older": "General",
+      "shot_note": "Top of the section. Below it: Scroll to the bottom on send, Single-key shortcuts, and Code (theme, font, font size).",
+      "image": "img/appearance.png",
+      "image_present": true
+    },
+    {
+      "id": "capabilities",
+      "title": "Capabilities",
+      "older": "Capabilities / System",
+      "shot_note": "Top of the section. Below it: Voice, Claude in other apps, Site permissions, Computer use, Where Claude works, Advanced, Claude Science, Remote compute, Projects.",
+      "image": "img/capabilities.png",
+      "image_present": true
+    },
+    {
+      "id": "desktop-app",
+      "title": "Desktop app",
+      "older": "This computer › System / Extensions / Developer",
+      "shot_note": "Top of the section. Below it: Storage, Storage folder, Trusted folders, Browser use. No Extensions entry in this layout.",
+      "image": "img/desktop-app.png",
+      "image_present": true
+    },
+    {
+      "id": "code",
+      "title": "Code",
+      "older": "Claude Code",
+      "shot_note": "Top of the section. Below it: Claude Code sign-ins, Dynamic workflows, Prompt suggestions, Pull requests, Tools Claude can use, Local development, Archive inactive sessions, Worktree location, Remote Control, Sleep, Cloud environments.",
+      "image": "img/code.png",
+      "image_present": true
+    },
+    {
+      "id": "cowork",
+      "title": "Cowork",
+      "older": "Cowork",
+      "absent": "There is no Cowork section in Settings in v19.9903.1 (Windows, Pro plan, new look). Preferred browser is under Capabilities › Where Claude works.",
+      "image": "img/cowork.png",
+      "image_present": false
+    },
+    {
+      "id": "privacy",
+      "title": "Privacy",
+      "older": "Privacy",
+      "shot_note": "Top of the section. Below it: Your feedback, Memory preferences, Shared Code sessions, Delete sessions stored by Anthropic.",
+      "image": "img/privacy.png",
+      "image_present": true
+    },
+    {
+      "id": "account",
+      "title": "Account",
+      "older": "Account",
+      "shot_note": "Top of the section. Below it: the rest of the sign-in list, Trusted devices, Passkey, Require trusted devices, Local devices, Delete account, Chrome on your computer.",
+      "image": "img/account.png",
+      "image_present": true
+    },
+    {
+      "id": "usage",
+      "title": "Usage",
+      "older": "Usage",
+      "shot_note": "Top of the section. Below it: Buy usage credits, Monthly spend limit.",
+      "image": "img/usage.png",
+      "image_present": true
+    },
+    {
+      "id": "billing",
+      "title": "Billing",
+      "older": "Billing",
+      "shot_note": "Top of the section. Below it: Invoices and Cancellation.",
+      "image": "img/billing.png",
+      "image_present": true
+    },
+    {
+      "id": "wellbeing",
+      "title": "Wellbeing",
+      "older": "Time and focus / Reflect",
+      "shot_note": "Whole section.",
+      "image": "img/wellbeing.png",
+      "image_present": true
+    },
+    {
+      "id": "analytics",
+      "title": "Analytics",
+      "older": "Analytics",
+      "absent": "There is no Analytics section in Settings in v19.9903.1 on this Pro account. The docs say only Team and Enterprise members with Analytics access see it.",
+      "image": "img/analytics.png",
+      "image_present": false
+    },
+    {
+      "id": "outside",
+      "title": "Outside Settings",
+      "older": "Profile menu / Customize",
+      "shot_note": "Two captures side by side. Left: the profile menu (opened from Chat). Right: Settings › Plugins, where the Connectors filter now lives.",
+      "image": "img/outside.png",
+      "image_present": true
+    }
+  ],
+  "records": [
+    {
+      "id": "your-claude.instructions",
+      "screen": "your-claude",
+      "label": "Instructions for Claude",
+      "path": "Settings › Your Claude",
+      "alt_paths": [
+        {
+          "path": "Settings › Account",
+          "note": "older Settings layout"
+        }
+      ],
+      "mode": "all",
+      "control": "text",
+      "default": "unknown",
+      "availability": {
+        "plans": [
+          "Free",
+          "Pro",
+          "Max",
+          "Ultra",
+          "Team",
+          "Enterprise"
+        ],
+        "os": [
+          "macOS",
+          "Windows",
+          "Linux"
+        ],
+        "admin_lockable": false,
+        "note": null
+      },
+      "description": "Free-text preferences that Claude applies to every conversation. The former Cowork Global instructions now live here. Called just “Instructions” in the newest layout.",
+      "doc_url": "https://support.claude.com/en/articles/16761823-claude-cowork-and-chat-are-one-claude",
+      "evidence": "Set preferences that apply to every conversation in Settings > Your Claude",
+      "doc_title": "Claude Cowork and chat are one Claude",
+      "verified": {
+        "app_version": "19.9903.1",
+        "app_version_confirmed": true,
+        "date": "2026-12-12",
+        "link_status": 200,
+        "evidence_found": true,
+        "app_seen": true
+      },
+      "claim": "confirmed in docs and in app",
+      "hotspot": {
+        "screen": "your-claude",
+        "x": 23.05,
+        "y": 7.74,
+        "w": 74.41,
+        "h": 30.96
+      }
+    },
+    {
+      "id": "your-claude.generate-memory",
+      "screen": "your-claude",
+      "label": "Generate memory from chats",
+      "path": "Settings › Your Claude",
+      "alt_paths": [
+        {
+          "path": "Settings › Memory",
+          "note": "older Settings layout"
+        }
+      ],
+      "mode": "all",
+      "control": "toggle",
+      "default": "Team/Enterprise: on in orgs created on or after 2026-10-31, off in older orgs. Individual plans: not stated in docs.",
+      "availability": {
+        "plans": [
+          "Free",
+          "Pro",
+          "Max",
+          "Ultra",
+          "Team",
+          "Enterprise"
+        ],
+        "os": [
+          "macOS",
+          "Windows",
+          "Linux"
+        ],
+        "admin_lockable": true,
+        "note": null
+      },
+      "description": "Lets Claude build a memory from your chats and use it in later conversations. Turning it off also turns off the monthly recap.",
+      "doc_url": "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context",
+      "evidence": "turning on Generate memory from chats",
+      "doc_title": "Use Claude’s chat search and memory to build on previous context",
+      "verified": {
+        "app_version": "19.9903.1",
+        "app_version_confirmed": true,
+        "date": "2026-12-12",
+        "link_status": 200,
+        "evidence_found": true,
+        "app_seen": true
+      },
+      "claim": "confirmed in docs and in app",
+      "hotspot": {
+        "screen": "your-claude",
+        "x": 23.05,
+        "y": 58.3,
+        "w": 74.41,
+        "h": 7.87
+      }
+    },
+    {
+      "id": "your-claude.search-chats",
+      "screen": "your-claude",
+      "label": "Search and reference chats",
+      "path": "Settings › Your Claude",
+      "alt_paths": [
+        {
+          "path": "Settings › Memory",
+          "note": "older Settings layout"
+        }
+      ],
+      "mode": "all",
+      "control": "toggle",
+      "default": "On in most Team/Enterprise orgs created on or after 2026-12-08. Otherwise: not stated in docs.",
+      "availability": {
+        "plans": [
+          "Free",
+          "Pro",
+          "Max",
+          "Ultra",
+          "Team",
+          "Enterprise"
+        ],
+        "os": [
+          "macOS",
+          "Windows",
+          "Linux"
+        ],
+        "admin_lockable": true,
+        "note": null
+      },
+      "description": "Lets Claude search your past conversations when you refer to them. Claude Duet uses the same setting.",
+      "doc_url": "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context",
+      "evidence": "switch the toggle next to Search and reference chats off",
+      "doc_title": "Use Claude’s chat search and memory to build on previous context",
+      "verified": {
+        "app_version": "19.9903.1",
+        "app_version_confirmed": true,
+        "date": "2026-12-12",
+        "link_status": 200,
+        "evidence_found": true,
+        "app_seen": true
+      },
+      "claim": "confirmed in docs and in app",
+      "hotspot": {
+        "screen": "your-claude",
+        "x": 23.05,
+        "y": 49.69,
+        "w": 74.41,
+        "h": 5.49
+      }
+    },
+    {
+      "id": "your-claude.sensitive-topics",
+      "screen": "your-claude",
+      "label": "Include sensitive topics in memory",
+      "path": "Settings › Your Claude",
+      "alt_paths": [
+        {
+          "path": "Settings › Memory",
+          "note": "older Settings layout"
+        }
+      ],
+      "mode": "all",
+      "control": "toggle",
+      "default": "Off",
+      "availability": {
+        "plans": [
+          "Free",
+          "Pro",
+          "Max",
+          "Ultra",
+          "Team",
+          "Enterprise"
+        ],
+        "os": [
+          "macOS",
+          "Windows",
+          "Linux"
+        ],
+        "admin_lockable": false,
+        "note": null
+      },
+      "description": "Lets memory keep topics that Claude skips by default, such as health information. Some data, such as government ID numbers, is never saved.",
+      "doc_url": "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context",
+      "evidence": "Turn on Include sensitive topics in memory in Settings > Your Claude",
+      "doc_title": "Use Claude’s chat search and memory to build on previous context",
+      "verified": {
+        "app_version": "19.9903.1",
+        "app_version_confirmed": true,
+        "date": "2026-12-12",
+        "link_status": 200,
+        "evidence_found": true,
+        "app_seen": true
+      },
+      "claim": "confirmed in docs and in app",
+      "hotspot": {
+        "screen": "your-claude",
+        "x": 23.05,
+        "y": 69.41,
+        "w": 74.41,
+        "h": 7.99
+      }
+    },
+    {
+      "id": "your-claude.your-memory",
+      "screen": "your-claude",
+      "label": "Your memory › Manage",
+      "path": "Settings › Your Claude",
+      "alt_paths": [
+        {
+          "path": "Settings › Memory",
+          "note": "older Settings layout"
+        }
+      ],
+      "mode": "all",
+      "control": "button",
+      "default": "unknown",
+      "availability": {
+        "plans": [
+          "Free",
+          "Pro",
+          "Max",
+          "Ultra",
+          "Team",
+          "Enterprise"
+        ],
+        "os": [
+          "macOS",
+          "Windows",
+          "Linux"
+        ],
+        "admin_lockable": false,
+        "note": null
+      },
+      "description": "Opens everything Claude remembers, grouped by topic. You can read, edit or delete each topic.",
+      "doc_url": "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context",
+      "evidence": "Everything Claude remembers is listed under Topics",
+      "doc_title": "Use Claude’s chat search and memory to build on previous context",
+      "verified": {
+        "app_version": "19.9903.1",
+        "app_version_confirmed": true,
+        "date": "2026-12-12",
+        "link_status": 200,
+        "evidence_found": true,
+        "app_seen": true
+      },
+      "claim": "confirmed in docs and in app",
+      "hotspot": {
+        "screen": "your-claude",
+        "x": 23.05,
+        "y": 89.14,
+        "w": 74.41,
+        "h": 5.37
+      }
+    },
+    {
+      "id": "your-claude.import-memory",
+      "screen": "your-claude",
+      "label": "Start import",
+      "path": "Settings › Your Claude",
+      "alt_paths": [
+        {
+          "path": "Settings › Memory",
+          "note": "older Settings layout"
+        }
+      ],
+      "mode": "all",
+      "control": "button",
+      "default": "unknown",
+      "availability": {
+        "plans": [
+          "Free",
+          "Pro",
+          "Max",
+          "Ultra",
+          "Team",
+          "Enterprise"
+        ],
+        "os": [
+          "macOS",
+          "Windows",
+          "Linux"
+        ],
+        "admin_lockable": false,
+        "note": null
+      },
+      "description": "Imports memory from another AI assistant into Claude's memory.",
+      "doc_url": "https://support.claude.com/en/articles/12123587-import-and-export-your-memory-from-claude",
+      "evidence": "Go to Settings > Your Claude (or Settings > Memory in the older Settings layout) and select",
+      "doc_title": "Import and export your memory from Claude",
+      "verified": {
+        "app_version": "19.9903.1",
+        "app_version_confirmed": true,
+        "date": "2026-12-12",
+        "link_status": 200,
+        "evidence_found": true,
+        "app_seen": true
+      },
+      "claim": "confirmed in docs and in app",
+      "hotspot": {
+        "screen": "your-claude",
+        "x": 23.05,
+        "y": 97.75,
+        "w": 74.41,
+        "h": 2.12
+      }
+    },
+    {
+      "id": "appearance.theme",
+      "screen": "appearance",
+      "label": "Theme",
+      "path": "Settings › Appearance",
+      "alt_paths": [
+        {
+          "path": "Settings › General",
+          "note": "older Settings layout"
+        }
+      ],
+      "mode": "all",
+      "control": "dropdown",
+      "default": "unknown",
+      "availability": {
+        "plans": [
+          "Free",
+          "Pro",
+          "Max",
+          "Ultra",
+          "Team",
+          "Enterprise"
+        ],
+        "os": [
+          "macOS",
+          "Windows",
+          "Linux"
+        ],
+        "admin_lockable": false,
+        "note": null
+      },
+      "description": "Colour scheme of the app: System, Light or Dark.",
+      "doc_url": "https://support.claude.com/en/articles/8887527-customizing-your-appearance-settings",
+      "evidence": "Next to Theme, select System, Light, or Dark.",
+      "doc_title": "Customizing your appearance settings",
+      "verified": {
+        "app_version": "19.9903.1",
+        "app_version_confirmed": true,
+        "date": "2026-12-12",
+        "link_status": 200,
+        "evidence_found": true,
+        "app_seen": true
+      },
+      "claim": "confirmed in docs and in app",
+      "hotspot": {
+        "screen": "appearance",
+        "x": 23.05,
+        "y": 11.99,
+        "w": 74.41,
+        "h": 3.75
+      }
+    },
+    {
+      "id": "appearance.interface-font",
+      "screen": "appearance",
+      "label": "Interface font",
+      "path": "Settings › Appearance",
+      "alt_paths": [
+        {
+          "path": "Settings › General",
+          "note": "older Settings layout"
+        }
+      ],
+      "mode": "all",
+      "control": "dropdown",
+      "default": "unknown",
+      "availability": {
+        "plans": [
+          "Free",
+          "Pro",
+          "Max",
+          "Ultra",
+          "Team",
+          "Enterprise"
+        ],
+        "os": [
+          "macOS",
+          "Windows",
+          "Linux"
+        ],
+        "admin_lockable": false,
+        "note": null
+      },
+      "description": "Font of the app interface: Default, Anthropic Sans, System, OpenDyslexic or Atkinson Hyperlegible Next.",
+      "doc_url": "https://support.claude.com/en/articles/8887527-customizing-your-appearance-settings",
+      "evidence": "Select from Default, Anthropic Sans, System, OpenDyslexic, and Atkinson Hyperlegible Next.",
+      "doc_title": "Customizing your appearance settings",
+      "verified": {
+        "app_version": "19.9903.1",
+        "app_version_confirmed": true,
+        "date": "2026-12-12",
+        "link_status": 200,
+        "evidence_found": true,
+        "app_seen": true
+      },
+      "claim": "confirmed in docs and in app",
+      "hotspot": {
+        "screen": "appearance",
+        "x": 23.05,
+        "y": 18.73,
+        "w": 74.41,
+        "h": 3.75
+      }
+    },
+    {
+      "id": "appearance.response-font",
+      "screen": "appearance",
+      "label": "Response font",
+      "path": "Settings › Appearance",
+      "alt_paths": [
+        {
+          "path": "Settings › General",
+          "note": "older Settings layout"
+        }
+      ],
+      "mode": "all",
+      "control": "dropdown",
+      "default": "unknown",
+      "availability": {
+        "plans": [
+          "Free",
+          "Pro",
+          "Max",
+          "Ultra",
+          "Team",
+          "Enterprise"
+        ],
+        "os": [
+          "macOS",
+          "Windows",
+          "Linux"
+        ],
+        "admin_lockable": false,
+        "note": null
+      },
+      "description": "Font of Claude's replies: match the interface font, or use Anthropic Serif.",
+      "doc_url": "https://support.claude.com/en/articles/8887527-customizing-your-appearance-settings",
+      "evidence": "set Response font to Match interface or Anthropic Serif",
+      "doc_title": "Customizing your appearance settings",
+      "verified": {
+        "app_version": "19.9903.1",
+        "app_version_confirmed": true,
+        "date": "2026-12-12",
+        "link_status": 200,
+        "evidence_found": true,
+        "app_seen": true
+      },
+      "claim": "confirmed in docs and in app",
+      "hotspot": {
+        "screen": "appearance",
+        "x": 23.05,
+        "y": 25.34,
+        "w": 74.41,
+        "h": 3.75
+      }
+    },
+    {
+      "id": "capabilities.create-edit-files",
+      "screen": "capabilities",
+      "label": "Create and edit files",
+      "path": "Settings › Capabilities",
+      "alt_paths": [
+        {
+          "path": "Settings › Capabilities › Code execution and file creation",
+          "note": "older Settings layout"
+        }
+      ],
+      "mode": "chat",
+      "control": "toggle",
+      "default": "unknown",
+      "availability": {
+        "plans": [
+          "Free",
+          "Pro",
+          "Max",
+          "Ultra"
+        ],
+        "os": [
+          "macOS",
+          "Windows",
+          "Linux"
+        ],
+        "admin_lockable": false,
+        "note": "Team/Enterprise: Owners set it in Organization settings › Capabilities."
+      },
+      "description": "Gives Claude a sandbox to run code and create or edit files. Skills and editing artifacts in chat need it.",
+      "doc_url": "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude",
+      "evidence": "toggling Code execution and file creation (called Create and edit files in the updated Settings layout) on",
+      "doc_title": "Create and edit files with Claude",
+      "verified": {
+        "app_version": "19.9903.1",
+        "app_version_confirmed": true,
+        "date": "2026-12-12",
+        "link_status": 200,
+        "evidence_found": true,
+        "app_seen": true
+      },
+      "claim": "confirmed in docs and in app",
+      "hotspot": {
+        "screen": "capabilities",
+        "x": 23.05,
+        "y": 32.71,
+        "w": 74.41,
+        "h": 11.24
+      }
+    },
+    {
+      "id": "capabilities.network-egress",
+      "screen": "capabilities",
+      "label": "Allow network egress",
+      "path": "Settings › Capabilities › Create and edit files",
+      "alt_paths": [],
+      "mode": "chat",
+      "control": "toggle",
+      "default": "unknown",
+      "availability": {
+        "plans": [
+          "Free",
+          "Pro",
+          "Max",
+          "Ultra",
+          "Team",
+          "Enterprise"
+        ],
+        "os": [
+          "macOS",
+          "Windows",
+          "Linux"
+        ],
+        "admin_lockable": true,
+        "note": "Docs give the org-level defaults (Team: on, package managers only; Enterprise: off). Whether individual plans see it: unverified."
+      },
+      "description": "Lets code in the sandbox reach the internet. When off, Claude can use only pre-installed packages.",
+      "doc_url": "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude",
+      "evidence": "To give Claude access to external data sources, toggle Allow network egress on",
+      "doc_title": "Create and edit files with Claude",
+      "verified": {
+        "app_version": "19.9903.1",
+        "app_version_confirmed": true,
+        "date": "2026-12-12",
+        "link_status": 200,
+        "evidence_found": true,
+        "app_seen": true
+      },
+      "claim": "confirmed in docs and in app",
+      "hotspot": {
+        "screen": "capabilities",
+        "x": 25.2,
+        "y": 46.69,
+        "w": 72.27,
+        "h": 7.74
+      }
+    },
+    {
+      "id": "capabilities.voice",
+      "screen": "capabilities",
+      "label": "Voice",
+      "path": "Settings › Capabilities › Voice",
+      "alt_paths": [
+        {
+          "path": "Settings › General › Voice",
+          "note": "if Voice isn't under Capabilities"
+        }
+      ],
+      "mode": "chat",
+      "control": "dropdown",
+      "default": "unknown",
+      "availability": {
+        "plans": [
+          "Free",
+          "Pro",
+          "Max",
+          "Ultra",
+          "Team",
+          "Enterprise"
+        ],
+        "os": [
+          "macOS",
+          "Windows",
+          "Linux"
+        ],
+        "admin_lockable": false,
+        "note": null
+      },
+      "description": "Chooses the voice used in voice mode. Clicking an option plays a preview.",
+      "doc_url": "https://support.claude.com/en/articles/11101966-use-voice-mode",
+      "evidence": "Go to Settings > Capabilities and scroll down to Voice settings",
+      "doc_title": "Use voice mode",
+      "verified": {
+        "app_version": "19.9903.1",
+        "app_version_confirmed": true,
+        "date": "2026-12-12",
+        "link_status": 200,
+        "evidence_found": true,
+        "app_seen": true
+      },
+      "claim": "confirmed in docs and in app",
+      "hotspot": null
+    },
+    {
+      "id": "capabilities.spoken-language",
+      "screen": "capabilities",
+      "label": "Spoken language",
+      "path": "Settings › Capabilities › Voice",
+      "alt_paths": [
+        {
+          "path": "Settings › General › Voice › Language",
+          "note": "if Voice isn't under Capabilities"
+        }
+      ],
+      "mode": "chat",
+      "control": "dropdown",
+      "default": "unknown",
+      "availability": {
+        "plans": [
+          "Free",
+          "Pro",
+          "Max",
+          "Ultra",
+          "Team",
+          "Enterprise"
+        ],
+        "os": [
+          "macOS",
+          "Windows",
+          "Linux"
+        ],
+        "admin_lockable": false,
+        "note": null
+      },
+      "description": "The language Claude speaks and listens to in voice mode. It is separate from the app's display language.",
+      "doc_url": "https://support.claude.com/en/articles/11101966-use-voice-mode",
+      "evidence": "find Voice > Spoken language and choose a language",
+      "doc_title": "Use voice mode",
+      "verified": {
+        "app_version": "19.9903.1",
+        "app_version_confirmed": true,
+        "date": "2026-12-12",
+        "link_status": 200,
+        "evidence_found": true,
+        "app_seen": true
+      },
+      "claim": "confirmed in docs and in app",
+      "hotspot": null
+    },
+    {
+      "id": "capabilities.computer-use",
+      "screen": "capabilities",
+      "label": "Enable computer use",
+      "path": "Settings › Capabilities › Computer use",
+      "alt_paths": [
+        {
+          "path": "Settings › This computer › System",
+          "note": "if there's no Computer use section under Capabilities"
+        }
+      ],
+      "mode": "all",
+      "control": "toggle",
+      "default": "On for some Pro, Max and Ultra accounts; otherwise off.",
+      "availability": {
+        "plans": [
+          "Free",
+          "Pro",
+          "Max",
+          "Ultra",
+          "Team",
+          "Enterprise"
+        ],
+        "os": [
+          "macOS",
+          "Windows"
+        ],
+        "admin_lockable": true,
+        "note": "Team/Enterprise: an Owner must turn it on, and the app must be v18.33141.0 or later. Not available on Linux."
+      },
+      "description": "Lets Claude see, click and type in apps you approve, from chats, the Code tab and Cowork. On macOS it also needs the Accessibility and Screen Recording permissions.",
+      "doc_url": "https://code.claude.com/docs/en/desktop#enable-computer-use",
+      "evidence": "Under Computer use, turn on Enable computer use",
+      "doc_title": "Desktop application",
+      "verified": {
+        "app_version": "19.9903.1",
+        "app_version_confirmed": true,
+        "date": "2026-12-12",
+        "link_status": 200,
+        "evidence_found": true,
+        "app_seen": true
+      },
+      "claim": "confirmed in docs and in app",
+      "hotspot": null
+    },
+    {
+      "id": "capabilities.computer-use-mode",
+      "screen": "capabilities",
+      "label": "How Claude uses the apps you allow",
+      "path": "Settings › Capabilities › Computer use",
+      "alt_paths": [
+        {
+          "path": "Settings › This computer › System",
+          "note": "if there's no Computer use section under Capabilities"
+        }
+      ],
+      "mode": "all",
+      "control": "dropdown",
+      "default": "Background on macOS 15 or later.",
+      "availability": {
+        "plans": [
+          "Free",
+          "Pro",
+          "Max",
+          "Ultra",
+          "Team",
+          "Enterprise"
+        ],
+        "os": [
+          "macOS"
+        ],
+        "admin_lockable": false,
+        "note": null
+      },
+      "description": "Choose whether Claude works in the background or takes over the screen (Full control).",
+      "doc_url": "https://support.claude.com/en/articles/14128542-let-claude-use-your-computer-in-cowork",
+      "evidence": "set How Claude uses the apps you allow to",
+      "doc_title": "Let Claude use your computer in Cowork",
+      "verified": {
+        "app_version": "19.9903.1",
+        "app_version_confirmed": true,
+        "date": "2026-12-12",
+        "link_status": 200,
+        "evidence_found": true,
+        "app_seen": false
+      },
+      "claim": "confirmed in docs; unverified in app",
+      "hotspot": null
+    },
+    {
+      "id": "capabilities.denied-apps",
+      "screen": "capabilities",
+      "label": "Denied apps",
+      "path": "Settings › Capabilities › Computer use",
+      "alt_paths": [],
+      "mode": "all",
+      "control": "list",
+      "default": "unknown",
+      "availability": {
+        "plans": [
+          "Free",
+          "Pro",
+          "Max",
+          "Ultra",
+          "Team",
+          "Enterprise"
+        ],
+        "os": [
+          "macOS",
+          "Windows"
+        ],
+        "admin_lockable": false,
+        "note": null
+      },
+      "description": "Apps that Claude may never control directly. They are refused without a prompt.",
+      "doc_url": "https://code.claude.com/docs/en/desktop#app-permissions",
+      "evidence": "add apps here to reject them without prompting",
+      "doc_title": "Desktop application",
+      "verified": {
+        "app_version": "19.9903.1",
+        "app_version_confirmed": true,
+        "date": "2026-12-12",
+        "link_status": 200,
+        "evidence_found": true,
+        "app_seen": true
+      },
+      "claim": "confirmed in docs and in app",
+      "hotspot": null
+    },
+    {
+      "id": "capabilities.unhide-apps",
+      "screen": "capabilities",
+      "label": "Unhide apps when Claude finishes",
+      "path": "Settings › Capabilities › Computer use",
+      "alt_paths": [],
+      "mode": "all",
+      "control": "toggle",
+      "default": "On",
+      "availability": {
+        "plans": [
+          "Free",
+          "Pro",
+          "Max",
+          "Ultra",
+          "Team",
+          "Enterprise"
+        ],
+        "os": [
+          "macOS",
+          "Windows"
+        ],
+        "admin_lockable": false,
+        "note": null
+      },
+      "description": "Restores the windows that Claude hid while it was working in the foreground.",
+      "doc_url": "https://code.claude.com/docs/en/desktop#app-permissions",
+      "evidence": "When Claude finishes, hidden windows are restored unless you turn this setting off.",
+      "doc_title": "Desktop application",
+      "verified": {
+        "app_version": "19.9903.1",
+        "app_version_confirmed": true,
+        "date": "2026-12-12",
+        "link_status": 200,
+        "evidence_found": true,
+        "app_seen": true
+      },
+      "claim": "confirmed in docs and in app",
+      "hotspot": null
+    },
+    {
+      "id": "capabilities.meetings-autojoin",
+      "screen": "capabilities",
+      "label": "Auto-join",
+      "path": "Settings › Capabilities › Meetings",
+      "alt_paths": [],
+      "mode": "all",
+      "control": "dropdown",
+      "default": "unknown",
+      "availability": {
+        "plans": [
+          "Team",
+          "Enterprise"
+        ],
+        "os": [
+          "macOS",
+          "Windows",
+          "Linux"
+        ],
+        "admin_lockable": false,
+        "note": "Claude Meetings is in beta, Team and Enterprise only; not available with ZDR, HIPAA or CMEK."
+      },
+      "description": "Whether Claude joins your meetings on its own: all meetings, or all except one-on-ones. Owners can't set this for you.",
+      "doc_url": "https://support.claude.com/en/articles/18325154-use-claude-meetings",
+      "evidence": "go to Settings > Capabilities > Meetings > Auto-join",
+      "doc_title": "Use Claude Meetings",
+      "verified": {
+        "app_version": "19.9903.1",
+        "app_version_confirmed": true,
+        "date": "2026-12-12",
+        "link_status": 200,
+        "evidence_found": true,
+        "app_seen": false
+      },
+      "claim": "confirmed in docs; unverified in app",
+      "hotspot": null
+    },
+    {
+      "id": "capabilities.meetings-external",
+      "screen": "capabilities",
+      "label": "Meetings with external guests",
+      "path": "Settings › Capabilities › Meetings",
+      "alt_paths": [],
+      "mode": "all",
+      "control": "toggle",
+      "default": "unknown",
+      "availability": {
+        "plans": [
+          "Team",
+          "Enterprise"
+        ],
+        "os": [
+          "macOS",
+          "Windows",
+          "Linux"
+        ],
+        "admin_lockable": true,
+        "note": null
+      },
+      "description": "Your own setting for calls with outside guests. On those calls Claude listens and takes notes but doesn't reply in the chat.",
+      "doc_url": "https://support.claude.com/en/articles/18325154-use-claude-meetings",
+      "evidence": "Each person also has their own Meetings with external guests setting",
+      "doc_title": "Use Claude Meetings",
+      "verified": {
+        "app_version": "19.9903.1",
+        "app_version_confirmed": true,
+        "date": "2026-12-12",
+        "link_status": 200,
+        "evidence_found": true,
+        "app_seen": false
+      },
+      "claim": "confirmed in docs; unverified in app",
+      "hotspot": null
+    },
+    {
+      "id": "capabilities.design-systems",
+      "screen": "capabilities",
+      "label": "Design systems › Manage",
+      "path": "Settings › Capabilities",
+      "alt_paths": [
+        {
+          "path": "Settings › Design systems",
+          "note": "if it isn't under Capabilities"
+        }
+      ],
+      "mode": "chat",
+      "control": "button",
+      "default": "unknown",
+      "availability": {
+        "plans": [
+          "Free",
+          "Pro",
+          "Max",
+          "Ultra",
+          "Team",
+          "Enterprise"
+        ],
+        "os": [
+          "macOS",
+          "Windows",
+          "Linux"
+        ],
+        "admin_lockable": false,
+        "note": null
+      },
+      "description": "Manages the design systems that Claude Design uses.",
+      "doc_url": "https://support.claude.com/en/articles/14604397-set-up-your-design-system-in-claude-design",
+      "evidence": "Manage your design systems in Settings > Capabilities by selecting",
+      "doc_title": "Set up your design system in Claude Design",
+      "verified": {
+        "app_version": "19.9903.1",
+        "app_version_confirmed": true,
+        "date": "2026-12-12",
+        "link_status": 200,
+        "evidence_found": true,
+        "app_seen": true
+      },
+      "claim": "confirmed in docs and in app",
+      "hotspot": {
+        "screen": "capabilities",
+        "x": 23.05,
+        "y": 90.89,
+        "w": 74.41,
+        "h": 7.99
+      }
+    },
+    {
+      "id": "desktop.release-channel",
+      "screen": "desktop-app",
+      "label": "Release channel",
+      "path": "Settings › Desktop app",
+      "alt_paths": [
+        {
+          "path": "Settings › This computer › System",
+          "note": "where the menu lists This computer"
+        }
+      ],
+      "mode": "all",
+      "control": "dropdown",
+      "default": "Stable",
+      "availability": {
+        "plans": [
+          "Free",
+          "Pro",
+          "Max",
+          "Ultra",
+          "Team",
+          "Enterprise"
+        ],
+        "os": [
+          "macOS",
+          "Windows"
+        ],
+        "admin_lockable": false,
+        "note": "Needs v4.29.0+. Hidden on managed computers, Microsoft Store installs, Linux and cloud-provider deployments."
+      },
+      "description": "Stable: fewer updates, after more testing. Latest: about one update a day. Going back to Stable doesn't downgrade the version you have.",
+      "doc_url": "https://support.claude.com/en/articles/10065433-install-claude-desktop",
+      "evidence": "Under Release channel, select",
+      "doc_title": "Install Claude Desktop",
+      "verified": {
+        "app_version": "19.9903.1",
+        "app_version_confirmed": true,
+        "date": "2026-12-12",
+        "link_status": 200,
+        "evidence_found": true,
+        "app_seen": true
+      },
+      "claim": "confirmed in docs and in app",
+      "hotspot": {
+        "screen": "desktop-app",
+        "x": 23.05,
+        "y": 17.73,
+        "w": 74.41,
+        "h": 5.49
+      }
+    },
+    {
+      "id": "desktop.extensions",
+      "screen": "desktop-app",
+      "label": "Extensions › Manage",
+      "path": "Settings › Desktop app",
+      "alt_paths": [
+        {
+          "path": "Settings › Extensions",
+          "note": "older Settings layout"
+        }
+      ],
+      "mode": "all",
+      "control": "button",
+      "default": "unknown",
+      "availability": {
+        "plans": [
+          "Free",
+          "Pro",
+          "Max",
+          "Ultra",
+          "Team",
+          "Enterprise"
+        ],
+        "os": [
+          "macOS",
+          "Windows",
+          "Linux"
+        ],
+        "admin_lockable": true,
+        "note": "Admins can restrict extensions with an allowlist."
+      },
+      "description": "Browse, install and configure desktop extensions: one-click local MCP servers.",
+      "doc_url": "https://support.claude.com/en/articles/10949351-getting-started-with-local-mcp-servers-on-claude-desktop",
+      "evidence": "Navigate to Settings > Desktop app and select",
+      "doc_title": "Getting Started with Local MCP Servers on Claude Desktop",
+      "verified": {
+        "app_version": "19.9903.1",
+        "app_version_confirmed": true,
+        "date": "2026-12-12",
+        "link_status": 200,
+        "evidence_found": true,
+        "app_seen": false
+      },
+      "claim": "confirmed in docs; unverified in app",
+      "hotspot": null
+    },
+    {
+      "id": "desktop.extensions-advanced",
+      "screen": "desktop-app",
+      "label": "Advanced settings (Extension Developer)",
+      "path": "Settings › Desktop app › Extensions",
+      "alt_paths": [
+        {
+          "path": "Settings › Extensions",
+          "note": "older Settings layout"
+        }
+      ],
+      "mode": "all",
+      "control": "button",
+      "default": "unknown",
+      "availability": {
+        "plans": [
+          "Team",
+          "Enterprise"
+        ],
+        "os": [
+          "macOS",
+          "Windows",
+          "Linux"
+        ],
+        "admin_lockable": false,
+        "note": "Owners and Primary Owners only."
+      },
+      "description": "Lets Owners upload custom desktop extensions for their organization.",
+      "doc_url": "https://support.claude.com/en/articles/10949351-getting-started-with-local-mcp-servers-on-claude-desktop",
+      "evidence": "to access the Extension Developer section",
+      "doc_title": "Getting Started with Local MCP Servers on Claude Desktop",
+      "verified": {
+        "app_version": "19.9903.1",
+        "app_version_confirmed": true,
+        "date": "2026-12-12",
+        "link_status": 200,
+        "evidence_found": true,
+        "app_seen": false
+      },
+      "claim": "confirmed in docs; unverified in app",
+      "hotspot": null
+    },
+    {
+      "id": "desktop.local-mcp",
+      "screen": "desktop-app",
+      "label": "Local MCP servers",
+      "path": "Settings › Desktop app › Extensions",
+      "alt_paths": [
+        {
+          "path": "Settings › Developer (under This computer)",
+          "note": "older Settings layout"
+        }
+      ],
+      "mode": "all",
+      "control": "list",
+      "default": "unknown",
+      "availability": {
+        "plans": [
+          "Free",
+          "Pro",
+          "Max",
+          "Ultra",
+          "Team",
+          "Enterprise"
+        ],
+        "os": [
+          "macOS",
+          "Windows",
+          "Linux"
+        ],
+        "admin_lockable": false,
+        "note": null
+      },
+      "description": "Connection status and logs for the local MCP servers you configured.",
+      "doc_url": "https://support.claude.com/en/articles/10949351-getting-started-with-local-mcp-servers-on-claude-desktop",
+      "evidence": "go to the Local MCP servers section of the Extensions page",
+      "doc_title": "Getting Started with Local MCP Servers on Claude Desktop",
+      "verified": {
+        "app_version": "19.9903.1",
+        "app_version_confirmed": true,
+        "date": "2026-12-12",
+        "link_status": 200,
+        "evidence_found": true,
+        "app_seen": false
+      },
+      "claim": "confirmed in docs; unverified in app",
+      "hotspot": null
+    },
+    {
+      "id": "desktop.quick-entry",
+      "screen": "desktop-app",
+      "label": "Quick entry shortcut",
+      "path": "Settings › Desktop app",
+      "alt_paths": [
+        {
+          "path": "Settings › System (under This computer)",
+          "note": "older Settings layout"
+        }
+      ],
+      "mode": "all",
+      "control": "toggle",
+      "default": "unknown",
+      "availability": {
+        "plans": [
+          "Free",
+          "Pro",
+          "Max",
+          "Ultra",
+          "Team",
+          "Enterprise"
+        ],
+        "os": [
+          "macOS"
+        ],
+        "admin_lockable": false,
+        "note": "macOS 12 or later. On Linux, Quick Entry works on X11; on Wayland it uses the GlobalShortcuts portal."
+      },
+      "description": "Double-tap Option to open Claude from any app, start a chat, capture a screenshot or share a window.",
+      "doc_url": "https://support.claude.com/en/articles/12626668-use-quick-entry-with-claude-desktop-on-mac",
+      "evidence": "You can turn off the quick access shortcut, voice shortcut, or both.",
+      "doc_title": "Use quick entry with Claude Desktop on Mac",
+      "verified": {
+        "app_version": "19.9903.1",
+        "app_version_confirmed": true,
+        "date": "2026-12-12",
+        "link_status": 200,
+        "evidence_found": true,
+        "app_seen": true
+      },
+      "claim": "confirmed in docs and in app",
+      "hotspot": {
+        "screen": "desktop-app",
+        "x": 23.05,
+        "y": 34.96,
+        "w": 74.41,
+        "h": 5.24
+      }
+    },
+    {
+      "id": "desktop.voice-shortcut",
+      "screen": "desktop-app",
+      "label": "Voice dictation shortcut",
+      "path": "Settings › Desktop app",
+      "alt_paths": [
+        {
+          "path": "Settings › System (under This computer)",
+          "note": "older Settings layout"
+        }
+      ],
+      "mode": "all",
+      "control": "toggle",
+      "default": "Off",
+      "availability": {
+        "plans": [
+          "Free",
+          "Pro",
+          "Max",
+          "Ultra",
+          "Team",
+          "Enterprise"
+        ],
+        "os": [
+          "macOS"
+        ],
+        "admin_lockable": false,
+        "note": "macOS 14 or later."
+      },
+      "description": "Press Caps Lock to dictate a message, with live transcription. Off by default because it takes over Caps Lock.",
+      "doc_url": "https://support.claude.com/en/articles/12626668-use-quick-entry-with-claude-desktop-on-mac",
+      "evidence": "The voice dictation shortcut is disabled by default because it takes over your Caps Lock key.",
+      "doc_title": "Use quick entry with Claude Desktop on Mac",
+      "verified": {
+        "app_version": "19.9903.1",
+        "app_version_confirmed": true,
+        "date": "2026-12-12",
+        "link_status": 200,
+        "evidence_found": true,
+        "app_seen": false
+      },
+      "claim": "confirmed in docs; unverified in app",
+      "hotspot": null
+    },
+    {
+      "id": "desktop.keep-awake",
+      "screen": "desktop-app",
+      "label": "Keep computer awake",
+      "path": "Settings › Desktop app",
+      "alt_paths": [
+        {
+          "path": "Settings › This computer › System",
+          "note": "where the menu lists This computer"
+        }
+      ],
+      "mode": "all",
+      "control": "toggle",
+      "default": "unknown",
+      "availability": {
+        "plans": [
+          "Free",
+          "Pro",
+          "Max",
+          "Ultra",
+          "Team",
+          "Enterprise"
+        ],
+        "os": [
+          "macOS",
+          "Windows",
+          "Linux"
+        ],
+        "admin_lockable": false,
+        "note": null
+      },
+      "description": "Stops idle sleep so that scheduled tasks can run. Closing the laptop lid still puts it to sleep.",
+      "doc_url": "https://code.claude.com/docs/en/desktop-scheduled-tasks",
+      "evidence": "turn on Keep computer awake in Settings > Desktop app",
+      "doc_title": "Schedule recurring tasks in Claude Code Desktop",
+      "verified": {
+        "app_version": "19.9903.1",
+        "app_version_confirmed": true,
+        "date": "2026-12-12",
+        "link_status": 200,
+        "evidence_found": true,
+        "app_seen": true
+      },
+      "claim": "confirmed in docs and in app",
+      "hotspot": {
+        "screen": "desktop-app",
+        "x": 23.05,
+        "y": 69.41,
+        "w": 74.41,
+        "h": 7.74
+      }
+    },
+    {
+      "id": "desktop.dispatch",
+      "screen": "desktop-app",
+      "label": "Dispatch is going away (card)",
+      "path": "Settings › Desktop app",
+      "alt_paths": [],
+      "mode": "cowork",
+      "control": "card",
+      "default": "unknown",
+      "availability": {
+        "plans": [
+          "Free",
+          "Pro",
+          "Max",
+          "Ultra",
+          "Team",
+          "Enterprise"
+        ],
+        "os": [
+          "macOS",
+          "Windows",
+          "Linux"
+        ],
+        "admin_lockable": false,
+        "note": "Temporary; shown only to affected users."
+      },
+      "description": "A temporary card with your options for the retired Dispatch feature. It stays for at least 30 days after the notice.",
+      "doc_url": "https://support.claude.com/en/articles/13947068-what-happened-to-dispatch-in-claude-cowork",
+      "evidence": "find the Dispatch is going away card",
+      "doc_title": "What happened to Dispatch in Claude Cowork",
+      "verified": {
+        "app_version": "19.9903.1",
+        "app_version_confirmed": true,
+        "date": "2026-12-12",
+        "link_status": 200,
+        "evidence_found": true,
+        "app_seen": false
+      },
+      "claim": "confirmed in docs; unverified in app",
+      "hotspot": null
+    },
+    {
+      "id": "code.prompt-suggestions",
+      "screen": "code",
+      "label": "Prompt suggestions",
+      "path": "Settings › Code",
+      "alt_paths": [
+        {
+          "path": "Settings › Claude Code",
+          "note": "name varies by layout"
+        }
+      ],
+      "mode": "code",
+      "control": "toggle",
+      "default": "unknown",
+      "availability": {
+        "plans": [
+          "Free",
+          "Pro",
+          "Max",
+          "Ultra",
+          "Team",
+          "Enterprise"
+        ],
+        "os": [
+          "macOS",
+          "Windows",
+          "Linux"
+        ],
+        "admin_lockable": false,
+        "note": null
+      },
+      "description": "Suggests a next prompt in Code sessions. The change applies when a session next starts or resumes.",
+      "doc_url": "https://code.claude.com/docs/en/desktop",
+      "evidence": "to stop suggestions",
+      "doc_title": "Desktop application",
+      "verified": {
+        "app_version": "19.9903.1",
+        "app_version_confirmed": true,
+        "date": "2026-12-12",
+        "link_status": 200,
+        "evidence_found": true,
+        "app_seen": true
+      },
+      "claim": "confirmed in docs and in app",
+      "hotspot": null
+    },
+    {
+      "id": "code.bypass-permissions",
+      "screen": "code",
+      "label": "Allow bypass permissions mode",
+      "path": "Settings › Code",
+      "alt_paths": [
+        {
+          "path": "Settings › Claude Code",
+          "note": "name varies by layout"
+        }
+      ],
+      "mode": "code",
+      "control": "toggle",
+      "default": "Off",
+      "availability": {
+        "plans": [
+          "Pro",
+          "Max",
+          "Ultra"
+        ],
+        "os": [
+          "macOS",
+          "Windows",
+          "Linux"
+        ],
+        "admin_lockable": false,
+        "note": "Team/Enterprise: no toggle; organization policy decides."
+      },
+      "description": "Unlocks the Bypass permissions mode, which runs without permission prompts. Use it only in sandboxed containers or VMs.",
+      "doc_url": "https://code.claude.com/docs/en/desktop#choose-a-permission-mode",
+      "evidence": "enable \"Allow bypass permissions mode\"",
+      "doc_title": "Desktop application",
+      "verified": {
+        "app_version": "19.9903.1",
+        "app_version_confirmed": true,
+        "date": "2026-12-12",
+        "link_status": 200,
+        "evidence_found": true,
+        "app_seen": true
+      },
+      "claim": "confirmed in docs and in app",
+      "hotspot": null
+    },
+    {
+      "id": "code.browser-tools",
+      "screen": "code",
+      "label": "Browser tools",
+      "path": "Settings › Code",
+      "alt_paths": [],
+      "mode": "code",
+      "control": "toggle",
+      "default": "unknown",
+      "availability": {
+        "plans": [
+          "Free",
+          "Pro",
+          "Max",
+          "Ultra",
+          "Team",
+          "Enterprise"
+        ],
+        "os": [
+          "macOS",
+          "Windows",
+          "Linux"
+        ],
+        "admin_lockable": true,
+        "note": null
+      },
+      "description": "Lets Claude use the built-in Browser pane in Code sessions.",
+      "doc_url": "https://code.claude.com/docs/en/desktop",
+      "evidence": "To turn Browser tools on or off, go to Settings > Code.",
+      "doc_title": "Desktop application",
+      "verified": {
+        "app_version": "19.9903.1",
+        "app_version_confirmed": true,
+        "date": "2026-12-12",
+        "link_status": 200,
+        "evidence_found": true,
+        "app_seen": true
+      },
+      "claim": "confirmed in docs and in app",
+      "hotspot": null
+    },
+    {
+      "id": "code.worktree-location",
+      "screen": "code",
+      "label": "Worktree location",
+      "path": "Settings › Code",
+      "alt_paths": [
+        {
+          "path": "Settings › Claude Code",
+          "note": "name varies by layout"
+        }
+      ],
+      "mode": "code",
+      "control": "text",
+      "default": "unknown",
+      "availability": {
+        "plans": [
+          "Free",
+          "Pro",
+          "Max",
+          "Ultra",
+          "Team",
+          "Enterprise"
+        ],
+        "os": [
+          "macOS",
+          "Windows",
+          "Linux"
+        ],
+        "admin_lockable": false,
+        "note": null
+      },
+      "description": "Folder where local sessions create their git worktrees.",
+      "doc_url": "https://code.claude.com/docs/en/desktop",
+      "evidence": "set Worktree location in Settings > Code or Settings > Claude Code",
+      "doc_title": "Desktop application",
+      "verified": {
+        "app_version": "19.9903.1",
+        "app_version_confirmed": true,
+        "date": "2026-12-12",
+        "link_status": 200,
+        "evidence_found": true,
+        "app_seen": true
+      },
+      "claim": "confirmed in docs and in app",
+      "hotspot": null
+    },
+    {
+      "id": "code.branch-prefix",
+      "screen": "code",
+      "label": "Branch prefix",
+      "path": "Settings › Code",
+      "alt_paths": [
+        {
+          "path": "Settings › Claude Code",
+          "note": "name varies by layout"
+        }
+      ],
+      "mode": "code",
+      "control": "text",
+      "default": "unknown",
+      "availability": {
+        "plans": [
+          "Free",
+          "Pro",
+          "Max",
+          "Ultra",
+          "Team",
+          "Enterprise"
+        ],
+        "os": [
+          "macOS",
+          "Windows",
+          "Linux"
+        ],
+        "admin_lockable": false,
+        "note": null
+      },
+      "description": "Prefix added to the name of every worktree branch that Desktop creates.",
+      "doc_url": "https://code.claude.com/docs/en/desktop",
+      "evidence": "You can also set a Branch prefix in Settings > Code or Settings > Claude Code.",
+      "doc_title": "Desktop application",
+      "verified": {
+        "app_version": "19.9903.1",
+        "app_version_confirmed": true,
+        "date": "2026-12-12",
+        "link_status": 200,
+        "evidence_found": true,
+        "app_seen": true
+      },
+      "claim": "confirmed in docs and in app",
+      "hotspot": {
+        "screen": "code",
+        "x": 23.05,
+        "y": 58.43,
+        "w": 74.41,
+        "h": 5.49
+      }
+    },
+    {
+      "id": "code.auto-archive",
+      "screen": "code",
+      "label": "Auto-archive after PR merge or close",
+      "path": "Settings › Code",
+      "alt_paths": [
+        {
+          "path": "Settings › Claude Code",
+          "note": "name varies by layout"
+        }
+      ],
+      "mode": "code",
+      "control": "toggle",
+      "default": "unknown",
+      "availability": {
+        "plans": [
+          "Free",
+          "Pro",
+          "Max",
+          "Ultra",
+          "Team",
+          "Enterprise"
+        ],
+        "os": [
+          "macOS",
+          "Windows",
+          "Linux"
+        ],
+        "admin_lockable": false,
+        "note": null
+      },
+      "description": "Archives a session once its pull request merges or closes. Cloud sessions and running sessions are not archived.",
+      "doc_url": "https://code.claude.com/docs/en/desktop#archive-a-session",
+      "evidence": "turn on Auto-archive after PR merge or close in Settings > Code or Settings > Claude Code",
+      "doc_title": "Desktop application",
+      "verified": {
+        "app_version": "19.9903.1",
+        "app_version_confirmed": true,
+        "date": "2026-12-12",
+        "link_status": 200,
+        "evidence_found": true,
+        "app_seen": true
+      },
+      "claim": "confirmed in docs and in app",
+      "hotspot": null
+    },
+    {
+      "id": "code.remote-control",
+      "screen": "code",
+      "label": "Connect new sessions to Remote Control",
+      "path": "Settings › Code",
+      "alt_paths": [
+        {
+          "path": "Settings › Claude Code",
+          "note": "name varies by layout"
+        }
+      ],
+      "mode": "code",
+      "control": "toggle",
+      "default": "Follows remoteControlAtStartup, then the organization default, then Desktop's own default.",
+      "availability": {
+        "plans": [
+          "Free",
+          "Pro",
+          "Max",
+          "Ultra",
+          "Team",
+          "Enterprise"
+        ],
+        "os": [
+          "macOS",
+          "Windows",
+          "Linux"
+        ],
+        "admin_lockable": true,
+        "note": null
+      },
+      "description": "Connects new Desktop sessions to Remote Control as they start. If you never changed it, managed or user settings decide.",
+      "doc_url": "https://code.claude.com/docs/en/desktop",
+      "evidence": "new sessions connect automatically while Connect new sessions to Remote Control is on",
+      "doc_title": "Desktop application",
+      "verified": {
+        "app_version": "19.9903.1",
+        "app_version_confirmed": true,
+        "date": "2026-12-12",
+        "link_status": 200,
+        "evidence_found": true,
+        "app_seen": true
+      },
+      "claim": "confirmed in docs and in app",
+      "hotspot": null
+    },
+    {
+      "id": "code.org-starting-values",
+      "screen": "code",
+      "label": "Starting values from your organization",
+      "path": "Settings › Code",
+      "alt_paths": [
+        {
+          "path": "Settings › Claude Code",
+          "note": "name varies by layout"
+        }
+      ],
+      "mode": "code",
+      "control": "read-only",
+      "default": "unknown",
+      "availability": {
+        "plans": [
+          "Team",
+          "Enterprise"
+        ],
+        "os": [
+          "macOS",
+          "Windows",
+          "Linux"
+        ],
+        "admin_lockable": false,
+        "note": null
+      },
+      "description": "Shows which managed-settings source applies on this computer.",
+      "doc_url": "https://code.claude.com/docs/en/desktop#managed-settings",
+      "evidence": "look under Starting values from your organization",
+      "doc_title": "Desktop application",
+      "verified": {
+        "app_version": "19.9903.1",
+        "app_version_confirmed": true,
+        "date": "2026-12-12",
+        "link_status": 200,
+        "evidence_found": true,
+        "app_seen": false
+      },
+      "claim": "confirmed in docs; unverified in app",
+      "hotspot": null
+    },
+    {
+      "id": "code.cli-tokens",
+      "screen": "code",
+      "label": "Claude Code sign-ins (trash can)",
+      "path": "Settings › Claude Code",
+      "alt_paths": [],
+      "mode": "code",
+      "control": "button",
+      "default": "unknown",
+      "availability": {
+        "plans": [
+          "Free",
+          "Pro",
+          "Max",
+          "Ultra",
+          "Team",
+          "Enterprise"
+        ],
+        "os": [
+          "macOS",
+          "Windows",
+          "Linux"
+        ],
+        "admin_lockable": false,
+        "note": null
+      },
+      "description": "Revokes Claude Code sign-ins and tokens that are not listed under Account › Where you're logged in.",
+      "doc_url": "https://support.claude.com/en/articles/10310342-how-do-i-log-out-of-all-active-sessions",
+      "evidence": "go to Settings > Claude Code and click the trash can icon",
+      "doc_title": "How do I log out of all active sessions?",
+      "verified": {
+        "app_version": "19.9903.1",
+        "app_version_confirmed": true,
+        "date": "2026-12-12",
+        "link_status": 200,
+        "evidence_found": true,
+        "app_seen": true
+      },
+      "claim": "confirmed in docs and in app",
+      "hotspot": null
+    },
+    {
+      "id": "cowork.preferred-browser",
+      "screen": "cowork",
+      "label": "Preferred browser",
+      "path": "Settings › Cowork",
+      "alt_paths": [],
+      "mode": "cowork",
+      "control": "dropdown",
+      "default": "Built-in browser; Claude in Chrome if you already use it.",
+      "availability": {
+        "plans": [
+          "Free",
+          "Pro",
+          "Max",
+          "Ultra",
+          "Team",
+          "Enterprise"
+        ],
+        "os": [
+          "macOS",
+          "Windows",
+          "Linux"
+        ],
+        "admin_lockable": true,
+        "note": null
+      },
+      "description": "Which browser Cowork uses for web tasks: the browser built into the app, or Chrome (Claude in Chrome).",
+      "doc_url": "https://support.claude.com/en/articles/16607400-use-the-built-in-browser-in-claude-cowork",
+      "evidence": "Open the Claude Desktop app and go to Settings > Cowork.",
+      "doc_title": "Use the built-in browser in Claude Cowork",
+      "verified": {
+        "app_version": "19.9903.1",
+        "app_version_confirmed": true,
+        "date": "2026-12-12",
+        "link_status": 200,
+        "evidence_found": true,
+        "app_seen": true
+      },
+      "claim": "confirmed in docs and in app",
+      "hotspot": null
+    },
+    {
+      "id": "cowork.global-instructions",
+      "screen": "cowork",
+      "label": "Global instructions › Edit",
+      "path": "Settings › Cowork",
+      "alt_paths": [],
+      "mode": "cowork",
+      "control": "text",
+      "default": "unknown",
+      "availability": {
+        "plans": [
+          "Free",
+          "Pro",
+          "Max",
+          "Ultra",
+          "Team",
+          "Enterprise"
+        ],
+        "os": [
+          "macOS",
+          "Windows",
+          "Linux"
+        ],
+        "admin_lockable": false,
+        "note": "Seen on cloud-provider deployments and older layouts."
+      },
+      "description": "Instructions included in every Cowork session. In the new Claude experience they are merged into Your Claude › Instructions for Claude.",
+      "doc_url": "https://support.claude.com/en/articles/18426225-move-from-claude-enterprise-to-claude-desktop-on-a-cloud-provider",
+      "evidence": "Go to Settings > Cowork and click",
+      "doc_title": "Move from Claude Enterprise to Claude Desktop on a cloud provider",
+      "verified": {
+        "app_version": "19.9903.1",
+        "app_version_confirmed": true,
+        "date": "2026-12-12",
+        "link_status": 200,
+        "evidence_found": true,
+        "app_seen": false
+      },
+      "claim": "confirmed in docs; unverified in app",
+      "hotspot": null
+    },
+    {
+      "id": "privacy.help-improve",
+      "screen": "privacy",
+      "label": "Help improve our AI models",
+      "path": "Settings › Privacy",
+      "alt_paths": [],
+      "mode": "all",
+      "control": "toggle",
+      "default": "unknown",
+      "availability": {
+        "plans": [
+          "Free",
+          "Pro",
+          "Max",
+          "Ultra"
+        ],
+        "os": [
+          "macOS",
+          "Windows",
+          "Linux"
+        ],
+        "admin_lockable": false,
+        "note": "The main article is in the Privacy Center (privacy.claude.com), which the build environment couldn't reach."
+      },
+      "description": "Whether your conversations, including Cowork, may be used to improve Claude.",
+      "doc_url": "https://support.claude.com/en/articles/15520349-use-claude-cowork-on-web-desktop-and-mobile",
+      "evidence": "follows the Help improve our AI models setting in Settings > Privacy",
+      "doc_title": "Use Claude Cowork on web, desktop, and mobile",
+      "verified": {
+        "app_version": "19.9903.1",
+        "app_version_confirmed": true,
+        "date": "2026-12-12",
+        "link_status": 200,
+        "evidence_found": true,
+        "app_seen": true
+      },
+      "claim": "confirmed in docs and in app",
+      "hotspot": {
+        "screen": "privacy",
+        "x": 23.05,
+        "y": 54.56,
+        "w": 74.41,
+        "h": 8.61
+      }
+    },
+    {
+      "id": "privacy.shared-chats",
+      "screen": "privacy",
+      "label": "Shared chats › Manage",
+      "path": "Settings › Privacy",
+      "alt_paths": [],
+      "mode": "all",
+      "control": "button",
+      "default": "unknown",
+      "availability": {
+        "plans": [
+          "Free",
+          "Pro",
+          "Max",
+          "Ultra",
+          "Team",
+          "Enterprise"
+        ],
+        "os": [
+          "macOS",
+          "Windows",
+          "Linux"
+        ],
+        "admin_lockable": false,
+        "note": null
+      },
+      "description": "Lists every chat you shared, with its date and access, and turns off sharing for each.",
+      "doc_url": "https://support.claude.com/en/articles/16762437-public-links-for-shared-chats",
+      "evidence": "or from Settings > Privacy under Shared chats",
+      "doc_title": "Public links for shared chats",
+      "verified": {
+        "app_version": "19.9903.1",
+        "app_version_confirmed": true,
+        "date": "2026-12-12",
+        "link_status": 200,
+        "evidence_found": true,
+        "app_seen": true
+      },
+      "claim": "confirmed in docs and in app",
+      "hotspot": {
+        "screen": "privacy",
+        "x": 23.05,
+        "y": 82.4,
+        "w": 74.41,
+        "h": 3.75
+      }
+    },
+    {
+      "id": "privacy.export-data",
+      "screen": "privacy",
+      "label": "Export data",
+      "path": "Settings › Privacy",
+      "alt_paths": [],
+      "mode": "all",
+      "control": "button",
+      "default": "unknown",
+      "availability": {
+        "plans": [
+          "Free",
+          "Pro",
+          "Max",
+          "Ultra",
+          "Team",
+          "Enterprise"
+        ],
+        "os": [
+          "macOS",
+          "Windows",
+          "Linux"
+        ],
+        "admin_lockable": true,
+        "note": "Team/Enterprise: only once an Owner allows member exports. Primary Owners export from Organization settings."
+      },
+      "description": "Exports your account information and chat history.",
+      "doc_url": "https://support.claude.com/en/articles/9450526-export-your-claude-data",
+      "evidence": "export user information and chat history from Settings > Privacy on the web app or Claude Desktop",
+      "doc_title": "Export your Claude data",
+      "verified": {
+        "app_version": "19.9903.1",
+        "app_version_confirmed": true,
+        "date": "2026-12-12",
+        "link_status": 200,
+        "evidence_found": true,
+        "app_seen": true
+      },
+      "claim": "confirmed in docs and in app",
+      "hotspot": {
+        "screen": "privacy",
+        "x": 23.05,
+        "y": 75.66,
+        "w": 74.41,
+        "h": 4.0
+      }
+    },
+    {
+      "id": "account.where-logged-in",
+      "screen": "account",
+      "label": "Where you're logged in",
+      "path": "Settings › Account",
+      "alt_paths": [
+        {
+          "path": "Settings › Account › Active sessions",
+          "note": "older Settings layout"
+        }
+      ],
+      "mode": "all",
+      "control": "list",
+      "default": "unknown",
+      "availability": {
+        "plans": [
+          "Free",
+          "Pro",
+          "Max",
+          "Ultra",
+          "Team",
+          "Enterprise"
+        ],
+        "os": [
+          "macOS",
+          "Windows",
+          "Linux"
+        ],
+        "admin_lockable": false,
+        "note": null
+      },
+      "description": "Devices, browsers and Claude Code sessions where you're signed in. Log out of each from its ⋯ menu.",
+      "doc_url": "https://support.claude.com/en/articles/13124001-manage-your-active-sessions",
+      "evidence": "called Where you're logged in in the updated Settings layout",
+      "doc_title": "Manage your active sessions",
+      "verified": {
+        "app_version": "19.9903.1",
+        "app_version_confirmed": true,
+        "date": "2026-12-12",
+        "link_status": 200,
+        "evidence_found": true,
+        "app_seen": true
+      },
+      "claim": "confirmed in docs and in app",
+      "hotspot": {
+        "screen": "account",
+        "x": 23.05,
+        "y": 77.65,
+        "w": 58.98,
+        "h": 22.22
+      }
+    },
+    {
+      "id": "account.logout-all",
+      "screen": "account",
+      "label": "Log out of all devices",
+      "path": "Settings › Account",
+      "alt_paths": [],
+      "mode": "all",
+      "control": "button",
+      "default": "unknown",
+      "availability": {
+        "plans": [
+          "Free",
+          "Pro",
+          "Max",
+          "Ultra",
+          "Team",
+          "Enterprise"
+        ],
+        "os": [
+          "macOS",
+          "Windows",
+          "Linux"
+        ],
+        "admin_lockable": false,
+        "note": "The doc describes it for the web; whether Desktop shows it: unverified."
+      },
+      "description": "Signs you out everywhere at once.",
+      "doc_url": "https://support.claude.com/en/articles/10310342-how-do-i-log-out-of-all-active-sessions",
+      "evidence": "through Settings > Account on the web version of Claude",
+      "doc_title": "How do I log out of all active sessions?",
+      "verified": {
+        "app_version": "19.9903.1",
+        "app_version_confirmed": true,
+        "date": "2026-12-12",
+        "link_status": 200,
+        "evidence_found": true,
+        "app_seen": true
+      },
+      "claim": "confirmed in docs and in app",
+      "hotspot": {
+        "screen": "account",
+        "x": 83.01,
+        "y": 77.65,
+        "w": 14.45,
+        "h": 4.0
+      }
+    },
+    {
+      "id": "account.org-id",
+      "screen": "account",
+      "label": "Organization ID",
+      "path": "Settings › Account",
+      "alt_paths": [],
+      "mode": "all",
+      "control": "read-only",
+      "default": "unknown",
+      "availability": {
+        "plans": [
+          "Team",
+          "Enterprise"
+        ],
+        "os": [
+          "macOS",
+          "Windows",
+          "Linux"
+        ],
+        "admin_lockable": false,
+        "note": null
+      },
+      "description": "Your organization's ID, used for things such as Tenant Restrictions.",
+      "doc_url": "https://support.claude.com/en/articles/13198485-enforce-network-level-access-control-with-tenant-restrictions",
+      "evidence": "Navigate to Settings > Account and find Organization ID.",
+      "doc_title": "Enforce network-level access control with Tenant Restrictions",
+      "verified": {
+        "app_version": "19.9903.1",
+        "app_version_confirmed": true,
+        "date": "2026-12-12",
+        "link_status": 200,
+        "evidence_found": true,
+        "app_seen": true
+      },
+      "claim": "confirmed in docs and in app",
+      "hotspot": {
+        "screen": "account",
+        "x": 23.05,
+        "y": 48.94,
+        "w": 74.41,
+        "h": 3.5
+      }
+    },
+    {
+      "id": "account.help-contact",
+      "screen": "account",
+      "label": "Organization help contact",
+      "path": "Settings › Account",
+      "alt_paths": [],
+      "mode": "all",
+      "control": "read-only",
+      "default": "unknown",
+      "availability": {
+        "plans": [
+          "Team",
+          "Enterprise"
+        ],
+        "os": [
+          "macOS",
+          "Windows",
+          "Linux"
+        ],
+        "admin_lockable": false,
+        "note": null
+      },
+      "description": "Your organization's internal help contact, or its Primary Owner if no contact is set.",
+      "doc_url": "https://support.claude.com/en/articles/9267276-roles-and-permissions",
+      "evidence": "you can usually check in Settings > Account",
+      "doc_title": "Roles and permissions",
+      "verified": {
+        "app_version": "19.9903.1",
+        "app_version_confirmed": true,
+        "date": "2026-12-12",
+        "link_status": 200,
+        "evidence_found": true,
+        "app_seen": false
+      },
+      "claim": "confirmed in docs; unverified in app",
+      "hotspot": null
+    },
+    {
+      "id": "account.delete",
+      "screen": "account",
+      "label": "Delete account",
+      "path": "Settings › Account",
+      "alt_paths": [],
+      "mode": "all",
+      "control": "button",
+      "default": "unknown",
+      "availability": {
+        "plans": [
+          "Free",
+          "Pro",
+          "Max",
+          "Ultra",
+          "Team",
+          "Enterprise"
+        ],
+        "os": [
+          "macOS",
+          "Windows",
+          "Linux"
+        ],
+        "admin_lockable": false,
+        "note": null
+      },
+      "description": "Permanently deletes your account. Export your data first.",
+      "doc_url": "https://support.claude.com/en/articles/9028421-delete-your-claude-account",
+      "evidence": "navigate directly to Settings > Account.",
+      "doc_title": "Delete your Claude account",
+      "verified": {
+        "app_version": "19.9903.1",
+        "app_version_confirmed": true,
+        "date": "2026-12-12",
+        "link_status": 200,
+        "evidence_found": true,
+        "app_seen": true
+      },
+      "claim": "confirmed in docs and in app",
+      "hotspot": null
+    },
+    {
+      "id": "usage.current-session",
+      "screen": "usage",
+      "label": "Current session",
+      "path": "Settings › Usage",
+      "alt_paths": [],
+      "mode": "all",
+      "control": "read-only",
+      "default": "unknown",
+      "availability": {
+        "plans": [
+          "Free",
+          "Pro",
+          "Max",
+          "Ultra",
+          "Team",
+          "Enterprise"
+        ],
+        "os": [
+          "macOS",
+          "Windows",
+          "Linux"
+        ],
+        "admin_lockable": false,
+        "note": null
+      },
+      "description": "How much of the five-hour session limit you've used, and when it resets.",
+      "doc_url": "https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work",
+      "evidence": "under Current session in Settings > Usage",
+      "doc_title": "How do usage and length limits work?",
+      "verified": {
+        "app_version": "19.9903.1",
+        "app_version_confirmed": true,
+        "date": "2026-12-12",
+        "link_status": 200,
+        "evidence_found": true,
+        "app_seen": true
+      },
+      "claim": "confirmed in docs and in app",
+      "hotspot": {
+        "screen": "usage",
+        "x": 23.05,
+        "y": 17.73,
+        "w": 74.41,
+        "h": 6.49
+      }
+    },
+    {
+      "id": "usage.weekly",
+      "screen": "usage",
+      "label": "Weekly limits and reset time",
+      "path": "Settings › Usage",
+      "alt_paths": [],
+      "mode": "all",
+      "control": "read-only",
+      "default": "unknown",
+      "availability": {
+        "plans": [
+          "Free",
+          "Pro",
+          "Max",
+          "Ultra",
+          "Team",
+          "Enterprise"
+        ],
+        "os": [
+          "macOS",
+          "Windows",
+          "Linux"
+        ],
+        "admin_lockable": false,
+        "note": null
+      },
+      "description": "Weekly limit across all models (plus a separate Fable limit on some plans) and your fixed weekly reset time.",
+      "doc_url": "https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work",
+      "evidence": "You can see your next reset time in Settings > Usage.",
+      "doc_title": "How do usage and length limits work?",
+      "verified": {
+        "app_version": "19.9903.1",
+        "app_version_confirmed": true,
+        "date": "2026-12-12",
+        "link_status": 200,
+        "evidence_found": true,
+        "app_seen": true
+      },
+      "claim": "confirmed in docs and in app",
+      "hotspot": {
+        "screen": "usage",
+        "x": 23.05,
+        "y": 27.47,
+        "w": 74.41,
+        "h": 6.24
+      }
+    },
+    {
+      "id": "usage.credits",
+      "screen": "usage",
+      "label": "Usage credits",
+      "path": "Settings › Usage",
+      "alt_paths": [],
+      "mode": "all",
+      "control": "toggle",
+      "default": "unknown",
+      "availability": {
+        "plans": [
+          "Pro",
+          "Max",
+          "Ultra"
+        ],
+        "os": [
+          "macOS",
+          "Windows",
+          "Linux"
+        ],
+        "admin_lockable": false,
+        "note": null
+      },
+      "description": "Keeps you working on pay-as-you-go credits after your plan's limits run out. You can turn it off at any time.",
+      "doc_url": "https://support.claude.com/en/articles/12429409-manage-usage-credits-for-paid-claude-plans",
+      "evidence": "you can disable usage credits at any time through Settings > Usage",
+      "doc_title": "Manage usage credits for paid Claude plans",
+      "verified": {
+        "app_version": "19.9903.1",
+        "app_version_confirmed": true,
+        "date": "2026-12-12",
+        "link_status": 200,
+        "evidence_found": true,
+        "app_seen": true
+      },
+      "claim": "confirmed in docs and in app",
+      "hotspot": {
+        "screen": "usage",
+        "x": 23.05,
+        "y": 86.64,
+        "w": 74.41,
+        "h": 9.74
+      }
+    },
+    {
+      "id": "usage.limit-resets",
+      "screen": "usage",
+      "label": "Limit resets",
+      "path": "Settings › Usage",
+      "alt_paths": [],
+      "mode": "all",
+      "control": "button",
+      "default": "unknown",
+      "availability": {
+        "plans": [
+          "Free",
+          "Pro",
+          "Max",
+          "Ultra",
+          "Team",
+          "Enterprise"
+        ],
+        "os": [
+          "macOS",
+          "Windows",
+          "Linux"
+        ],
+        "admin_lockable": false,
+        "note": "Only for eligible accounts."
+      },
+      "description": "Occasional resets that refill the five-hour, weekly or Fable limit. Their expiry date is shown here.",
+      "doc_url": "https://support.claude.com/en/articles/17007452-what-is-a-limit-reset",
+      "evidence": "the expiry date will be shown in Settings > Usage",
+      "doc_title": "What is a limit reset?",
+      "verified": {
+        "app_version": "19.9903.1",
+        "app_version_confirmed": true,
+        "date": "2026-12-12",
+        "link_status": 200,
+        "evidence_found": true,
+        "app_seen": true
+      },
+      "claim": "confirmed in docs and in app",
+      "hotspot": {
+        "screen": "usage",
+        "x": 23.05,
+        "y": 61.17,
+        "w": 74.41,
+        "h": 18.73
+      }
+    },
+    {
+      "id": "usage.bundles",
+      "screen": "usage",
+      "label": "Buy usage bundles",
+      "path": "Settings › Usage",
+      "alt_paths": [],
+      "mode": "all",
+      "control": "button",
+      "default": "unknown",
+      "availability": {
+        "plans": [
+          "Pro",
+          "Max",
+          "Ultra",
+          "Team"
+        ],
+        "os": [
+          "macOS",
+          "Windows",
+          "Linux"
+        ],
+        "admin_lockable": false,
+        "note": null
+      },
+      "description": "Prepaid usage credits at a discount of up to 30%.",
+      "doc_url": "https://support.claude.com/en/articles/14246112-buy-usage-bundles",
+      "evidence": "Usage bundles are available on Pro, Max, Ultra, and Team plans",
+      "doc_title": "Buy usage bundles",
+      "verified": {
+        "app_version": "19.9903.1",
+        "app_version_confirmed": true,
+        "date": "2026-12-12",
+        "link_status": 200,
+        "evidence_found": true,
+        "app_seen": true
+      },
+      "claim": "confirmed in docs and in app",
+      "hotspot": null
+    },
+    {
+      "id": "billing.payment-method",
+      "screen": "billing",
+      "label": "Payment method › Update",
+      "path": "Settings › Billing",
+      "alt_paths": [],
+      "mode": "all",
+      "control": "button",
+      "default": "unknown",
+      "availability": {
+        "plans": [
+          "Pro",
+          "Max",
+          "Ultra"
+        ],
+        "os": [
+          "macOS",
+          "Windows",
+          "Linux"
+        ],
+        "admin_lockable": false,
+        "note": null
+      },
+      "description": "Changes the card that pays for renewals. The billing address follows the payment method.",
+      "doc_url": "https://support.claude.com/en/articles/8325618-paid-plan-billing-faqs",
+      "evidence": "next to your default payment method",
+      "doc_title": "Paid plan billing FAQs",
+      "verified": {
+        "app_version": "19.9903.1",
+        "app_version_confirmed": true,
+        "date": "2026-12-12",
+        "link_status": 200,
+        "evidence_found": true,
+        "app_seen": true
+      },
+      "claim": "confirmed in docs and in app",
+      "hotspot": {
+        "screen": "billing",
+        "x": 23.05,
+        "y": 31.21,
+        "w": 74.41,
+        "h": 6.24
+      }
+    },
+    {
+      "id": "billing.upgrade",
+      "screen": "billing",
+      "label": "Upgrade plan",
+      "path": "Settings › Billing",
+      "alt_paths": [],
+      "mode": "all",
+      "control": "button",
+      "default": "unknown",
+      "availability": {
+        "plans": [
+          "Free",
+          "Pro",
+          "Max",
+          "Ultra"
+        ],
+        "os": [
+          "macOS",
+          "Windows",
+          "Linux"
+        ],
+        "admin_lockable": false,
+        "note": null
+      },
+      "description": "Moves you to a higher plan.",
+      "doc_url": "https://support.claude.com/en/articles/8325609-how-do-i-sign-up-for-the-pro-plan",
+      "evidence": "Navigate to Settings > Billing and click",
+      "doc_title": "How do I sign up for the Pro plan?",
+      "verified": {
+        "app_version": "19.9903.1",
+        "app_version_confirmed": true,
+        "date": "2026-12-12",
+        "link_status": 200,
+        "evidence_found": true,
+        "app_seen": true
+      },
+      "claim": "confirmed in docs and in app",
+      "hotspot": {
+        "screen": "billing",
+        "x": 88.67,
+        "y": 11.49,
+        "w": 8.79,
+        "h": 4.0
+      }
+    },
+    {
+      "id": "billing.cancel",
+      "screen": "billing",
+      "label": "Cancel",
+      "path": "Settings › Billing",
+      "alt_paths": [],
+      "mode": "all",
+      "control": "button",
+      "default": "unknown",
+      "availability": {
+        "plans": [
+          "Pro",
+          "Max",
+          "Ultra"
+        ],
+        "os": [
+          "macOS",
+          "Windows",
+          "Linux"
+        ],
+        "admin_lockable": false,
+        "note": null
+      },
+      "description": "Cancels a subscription bought on the web or in Desktop. App Store and Play subscriptions are cancelled there.",
+      "doc_url": "https://support.claude.com/en/articles/8325617-cancel-your-pro-max-or-ultra-subscription",
+      "evidence": "Navigate to Settings > Billing and click the",
+      "doc_title": "Cancel your Pro, Max, or Ultra subscription",
+      "verified": {
+        "app_version": "19.9903.1",
+        "app_version_confirmed": true,
+        "date": "2026-12-12",
+        "link_status": 200,
+        "evidence_found": true,
+        "app_seen": true
+      },
+      "claim": "confirmed in docs and in app",
+      "hotspot": null
+    },
+    {
+      "id": "billing.invoice-name",
+      "screen": "billing",
+      "label": "Use a different name on invoices",
+      "path": "Settings › Billing",
+      "alt_paths": [],
+      "mode": "all",
+      "control": "checkbox",
+      "default": "unknown",
+      "availability": {
+        "plans": [
+          "Pro",
+          "Max",
+          "Ultra"
+        ],
+        "os": [
+          "macOS",
+          "Windows",
+          "Linux"
+        ],
+        "admin_lockable": false,
+        "note": null
+      },
+      "description": "Shows a different name, such as a company name, on future invoices.",
+      "doc_url": "https://support.claude.com/en/articles/16607638-understanding-your-pro-max-or-ultra-plan-invoices",
+      "evidence": "when you add or update your payment method in Settings > Billing",
+      "doc_title": "Understanding your Pro, Max, or Ultra plan invoices",
+      "verified": {
+        "app_version": "19.9903.1",
+        "app_version_confirmed": true,
+        "date": "2026-12-12",
+        "link_status": 200,
+        "evidence_found": true,
+        "app_seen": false
+      },
+      "claim": "confirmed in docs; unverified in app",
+      "hotspot": null
+    },
+    {
+      "id": "wellbeing.break-reminders",
+      "screen": "wellbeing",
+      "label": "Break reminders",
+      "path": "Settings › Wellbeing",
+      "alt_paths": [
+        {
+          "path": "Settings › Time and focus",
+          "note": "older Settings layout"
+        }
+      ],
+      "mode": "all",
+      "control": "dropdown",
+      "default": "unknown",
+      "availability": {
+        "plans": [
+          "Free",
+          "Pro",
+          "Max",
+          "Ultra"
+        ],
+        "os": [
+          "macOS",
+          "Windows",
+          "Linux"
+        ],
+        "admin_lockable": false,
+        "note": "Beta."
+      },
+      "description": "A nudge after you've spent a set amount of time with Claude in a day. Applies on the web, Desktop and mobile.",
+      "doc_url": "https://support.claude.com/en/articles/15672868-set-break-reminders-and-quiet-hours",
+      "evidence": "Under Break reminders, use the dropdowns",
+      "doc_title": "Set break reminders and quiet hours",
+      "verified": {
+        "app_version": "19.9903.1",
+        "app_version_confirmed": true,
+        "date": "2026-12-12",
+        "link_status": 200,
+        "evidence_found": true,
+        "app_seen": true
+      },
+      "claim": "confirmed in docs and in app",
+      "hotspot": {
+        "screen": "wellbeing",
+        "x": 23.05,
+        "y": 12.48,
+        "w": 74.41,
+        "h": 5.74
+      }
+    },
+    {
+      "id": "wellbeing.quiet-hours",
+      "screen": "wellbeing",
+      "label": "Quiet hours",
+      "path": "Settings › Wellbeing",
+      "alt_paths": [
+        {
+          "path": "Settings › Time and focus",
+          "note": "older Settings layout"
+        }
+      ],
+      "mode": "all",
+      "control": "schedule",
+      "default": "unknown",
+      "availability": {
+        "plans": [
+          "Free",
+          "Pro",
+          "Max",
+          "Ultra"
+        ],
+        "os": [
+          "macOS",
+          "Windows",
+          "Linux"
+        ],
+        "admin_lockable": false,
+        "note": "Beta."
+      },
+      "description": "Adds light friction during the time windows you set aside.",
+      "doc_url": "https://support.claude.com/en/articles/15672868-set-break-reminders-and-quiet-hours",
+      "evidence": "Quiet hours add light friction",
+      "doc_title": "Set break reminders and quiet hours",
+      "verified": {
+        "app_version": "19.9903.1",
+        "app_version_confirmed": true,
+        "date": "2026-12-12",
+        "link_status": 200,
+        "evidence_found": true,
+        "app_seen": true
+      },
+      "claim": "confirmed in docs and in app",
+      "hotspot": {
+        "screen": "wellbeing",
+        "x": 23.05,
+        "y": 22.22,
+        "w": 74.41,
+        "h": 11.74
+      }
+    },
+    {
+      "id": "wellbeing.reflect",
+      "screen": "wellbeing",
+      "label": "Reflect › View",
+      "path": "Settings › Wellbeing",
+      "alt_paths": [
+        {
+          "path": "Settings › Reflect",
+          "note": "older Settings layout"
+        }
+      ],
+      "mode": "all",
+      "control": "button",
+      "default": "unknown",
+      "availability": {
+        "plans": [
+          "Free",
+          "Pro",
+          "Max",
+          "Ultra",
+          "Team",
+          "Enterprise"
+        ],
+        "os": [
+          "macOS",
+          "Windows",
+          "Linux"
+        ],
+        "admin_lockable": false,
+        "note": "Rolling out; not on every account."
+      },
+      "description": "Your monthly recap. It has no toggle of its own: it follows Generate memory from chats.",
+      "doc_url": "https://support.claude.com/en/articles/15672559-see-your-monthly-recap",
+      "evidence": "under Reflect, select",
+      "doc_title": "See your monthly recap",
+      "verified": {
+        "app_version": "19.9903.1",
+        "app_version_confirmed": true,
+        "date": "2026-12-12",
+        "link_status": 200,
+        "evidence_found": true,
+        "app_seen": true
+      },
+      "claim": "confirmed in docs and in app",
+      "hotspot": {
+        "screen": "wellbeing",
+        "x": 23.05,
+        "y": 40.95,
+        "w": 74.41,
+        "h": 9.49
+      }
+    },
+    {
+      "id": "analytics.page",
+      "screen": "analytics",
+      "label": "Analytics",
+      "path": "Settings › Analytics",
+      "alt_paths": [],
+      "mode": "all",
+      "control": "page",
+      "default": "unknown",
+      "availability": {
+        "plans": [
+          "Team",
+          "Enterprise"
+        ],
+        "os": [
+          "macOS",
+          "Windows",
+          "Linux"
+        ],
+        "admin_lockable": false,
+        "note": null
+      },
+      "description": "Usage analytics for members who were given Analytics access (not Owners, who use Organization settings).",
+      "doc_url": "https://support.claude.com/en/articles/12883420-view-usage-analytics-for-team-and-enterprise-plans",
+      "evidence": "Navigate to Settings > Analytics.",
+      "doc_title": "View usage analytics for Team and Enterprise plans",
+      "verified": {
+        "app_version": "19.9903.1",
+        "app_version_confirmed": true,
+        "date": "2026-12-12",
+        "link_status": 200,
+        "evidence_found": true,
+        "app_seen": false
+      },
+      "claim": "confirmed in docs; unverified in app",
+      "hotspot": null
+    },
+    {
+      "id": "outside.language",
+      "screen": "outside",
+      "label": "Language",
+      "path": "Profile menu › Language",
+      "alt_paths": [],
+      "mode": "all",
+      "control": "dropdown",
+      "default": "unknown",
+      "availability": {
+        "plans": [
+          "Free",
+          "Pro",
+          "Max",
+          "Ultra",
+          "Team",
+          "Enterprise"
+        ],
+        "os": [
+          "macOS",
+          "Windows",
+          "Linux"
+        ],
+        "admin_lockable": false,
+        "note": null
+      },
+      "description": "Display language of the interface. You can still chat in any language.",
+      "doc_url": "https://support.claude.com/en/articles/10769299-how-to-use-claude-in-your-preferred-language",
+      "evidence": "Go to the \"Language\" section.",
+      "doc_title": "How to use Claude in your preferred language",
+      "verified": {
+        "app_version": "19.9903.1",
+        "app_version_confirmed": true,
+        "date": "2026-12-12",
+        "link_status": 200,
+        "evidence_found": true,
+        "app_seen": true
+      },
+      "claim": "confirmed in docs and in app",
+      "hotspot": {
+        "screen": "outside",
+        "x": 1.19,
+        "y": 13.98,
+        "w": 19.35,
+        "h": 3.25
+      }
+    },
+    {
+      "id": "outside.connectors",
+      "screen": "outside",
+      "label": "Connectors",
+      "path": "Customize › Connectors",
+      "alt_paths": [],
+      "mode": "all",
+      "control": "page",
+      "default": "unknown",
+      "availability": {
+        "plans": [
+          "Free",
+          "Pro",
+          "Max",
+          "Ultra",
+          "Team",
+          "Enterprise"
+        ],
+        "os": [
+          "macOS",
+          "Windows",
+          "Linux"
+        ],
+        "admin_lockable": true,
+        "note": null
+      },
+      "description": "Connect, configure or disconnect connectors. Add custom connectors (remote MCP) with + Add.",
+      "doc_url": "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities",
+      "evidence": "Navigate to Customize > Connectors.",
+      "doc_title": "Use connectors to extend Claude's capabilities",
+      "verified": {
+        "app_version": "19.9903.1",
+        "app_version_confirmed": true,
+        "date": "2026-12-12",
+        "link_status": 200,
+        "evidence_found": true,
+        "app_seen": true
+      },
+      "claim": "confirmed in docs and in app",
+      "hotspot": {
+        "screen": "outside",
+        "x": 84.97,
+        "y": 7.74,
+        "w": 6.7,
+        "h": 3.25
+      }
+    },
+    {
+      "id": "outside.import-export",
+      "screen": "outside",
+      "label": "Import & export › Import…",
+      "path": "Settings › Import & export",
+      "alt_paths": [],
+      "mode": "all",
+      "control": "button",
+      "default": "unknown",
+      "availability": {
+        "plans": [
+          "Enterprise"
+        ],
+        "os": [
+          "macOS",
+          "Windows",
+          "Linux"
+        ],
+        "admin_lockable": false,
+        "note": "Only on Claude Desktop deployed on a cloud provider (3P)."
+      },
+      "description": "Wizard that imports memory and instructions when moving to Claude Desktop on a cloud provider.",
+      "doc_url": "https://support.claude.com/en/articles/18426225-move-from-claude-enterprise-to-claude-desktop-on-a-cloud-provider",
+      "evidence": "go to Settings > Import & export and click",
+      "doc_title": "Move from Claude Enterprise to Claude Desktop on a cloud provider",
+      "verified": {
+        "app_version": "19.9903.1",
+        "app_version_confirmed": true,
+        "date": "2026-12-12",
+        "link_status": 200,
+        "evidence_found": true,
+        "app_seen": false
+      },
+      "claim": "confirmed in docs; unverified in app",
+      "hotspot": null
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://code.claude.com/docs/en/desktop",
+      "title": "Desktop application",
+      "status": 200
+    },
+    {
+      "url": "https://code.claude.com/docs/en/desktop-scheduled-tasks",
+      "title": "Schedule recurring tasks in Claude Code Desktop",
+      "status": 200
+    },
+    {
+      "url": "https://support.claude.com/en/articles/10065433-install-claude-desktop",
+      "title": "Install Claude Desktop",
+      "status": 200
+    },
+    {
+      "url": "https://support.claude.com/en/articles/10310342-how-do-i-log-out-of-all-active-sessions",
+      "title": "How do I log out of all active sessions?",
+      "status": 200
+    },
+    {
+      "url": "https://support.claude.com/en/articles/10769299-how-to-use-claude-in-your-preferred-language",
+      "title": "How to use Claude in your preferred language",
+      "status": 200
+    },
+    {
+      "url": "https://support.claude.com/en/articles/10949351-getting-started-with-local-mcp-servers-on-claude-desktop",
+      "title": "Getting Started with Local MCP Servers on Claude Desktop",
+      "status": 200
+    },
+    {
+      "url": "https://support.claude.com/en/articles/11101966-use-voice-mode",
+      "title": "Use voice mode",
+      "status": 200
+    },
+    {
+      "url": "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities",
+      "title": "Use connectors to extend Claude's capabilities",
+      "status": 200
+    },
+    {
+      "url": "https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work",
+      "title": "How do usage and length limits work?",
+      "status": 200
+    },
+    {
+      "url": "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context",
+      "title": "Use Claude’s chat search and memory to build on previous context",
+      "status": 200
+    },
+    {
+      "url": "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude",
+      "title": "Create and edit files with Claude",
+      "status": 200
+    },
+    {
+      "url": "https://support.claude.com/en/articles/12123587-import-and-export-your-memory-from-claude",
+      "title": "Import and export your memory from Claude",
+      "status": 200
+    },
+    {
+      "url": "https://support.claude.com/en/articles/12429409-manage-usage-credits-for-paid-claude-plans",
+      "title": "Manage usage credits for paid Claude plans",
+      "status": 200
+    },
+    {
+      "url": "https://support.claude.com/en/articles/12626668-use-quick-entry-with-claude-desktop-on-mac",
+      "title": "Use quick entry with Claude Desktop on Mac",
+      "status": 200
+    },
+    {
+      "url": "https://support.claude.com/en/articles/12883420-view-usage-analytics-for-team-and-enterprise-plans",
+      "title": "View usage analytics for Team and Enterprise plans",
+      "status": 200
+    },
+    {
+      "url": "https://support.claude.com/en/articles/13124001-manage-your-active-sessions",
+      "title": "Manage your active sessions",
+      "status": 200
+    },
+    {
+      "url": "https://support.claude.com/en/articles/13198485-enforce-network-level-access-control-with-tenant-restrictions",
+      "title": "Enforce network-level access control with Tenant Restrictions",
+      "status": 200
+    },
+    {
+      "url": "https://support.claude.com/en/articles/13947068-what-happened-to-dispatch-in-claude-cowork",
+      "title": "What happened to Dispatch in Claude Cowork",
+      "status": 200
+    },
+    {
+      "url": "https://support.claude.com/en/articles/14128542-let-claude-use-your-computer-in-cowork",
+      "title": "Let Claude use your computer in Cowork",
+      "status": 200
+    },
+    {
+      "url": "https://support.claude.com/en/articles/14246112-buy-usage-bundles",
+      "title": "Buy usage bundles",
+      "status": 200
+    },
+    {
+      "url": "https://support.claude.com/en/articles/14604397-set-up-your-design-system-in-claude-design",
+      "title": "Set up your design system in Claude Design",
+      "status": 200
+    },
+    {
+      "url": "https://support.claude.com/en/articles/15520349-use-claude-cowork-on-web-desktop-and-mobile",
+      "title": "Use Claude Cowork on web, desktop, and mobile",
+      "status": 200
+    },
+    {
+      "url": "https://support.claude.com/en/articles/15672559-see-your-monthly-recap",
+      "title": "See your monthly recap",
+      "status": 200
+    },
+    {
+      "url": "https://support.claude.com/en/articles/15672868-set-break-reminders-and-quiet-hours",
+      "title": "Set break reminders and quiet hours",
+      "status": 200
+    },
+    {
+      "url": "https://support.claude.com/en/articles/16607400-use-the-built-in-browser-in-claude-cowork",
+      "title": "Use the built-in browser in Claude Cowork",
+      "status": 200
+    },
+    {
+      "url": "https://support.claude.com/en/articles/16607638-understanding-your-pro-max-or-ultra-plan-invoices",
+      "title": "Understanding your Pro, Max, or Ultra plan invoices",
+      "status": 200
+    },
+    {
+      "url": "https://support.claude.com/en/articles/16761823-claude-cowork-and-chat-are-one-claude",
+      "title": "Claude Cowork and chat are one Claude",
+      "status": 200
+    },
+    {
+      "url": "https://support.claude.com/en/articles/16762437-public-links-for-shared-chats",
+      "title": "Public links for shared chats",
+      "status": 200
+    },
+    {
+      "url": "https://support.claude.com/en/articles/17007452-what-is-a-limit-reset",
+      "title": "What is a limit reset?",
+      "status": 200
+    },
+    {
+      "url": "https://support.claude.com/en/articles/18325154-use-claude-meetings",
+      "title": "Use Claude Meetings",
+      "status": 200
+    },
+    {
+      "url": "https://support.claude.com/en/articles/18426225-move-from-claude-enterprise-to-claude-desktop-on-a-cloud-provider",
+      "title": "Move from Claude Enterprise to Claude Desktop on a cloud provider",
+      "status": 200
+    },
+    {
+      "url": "https://support.claude.com/en/articles/8325609-how-do-i-sign-up-for-the-pro-plan",
+      "title": "How do I sign up for the Pro plan?",
+      "status": 200
+    },
+    {
+      "url": "https://support.claude.com/en/articles/8325617-cancel-your-pro-max-or-ultra-subscription",
+      "title": "Cancel your Pro, Max, or Ultra subscription",
+      "status": 200
+    },
+    {
+      "url": "https://support.claude.com/en/articles/8325618-paid-plan-billing-faqs",
+      "title": "Paid plan billing FAQs",
+      "status": 200
+    },
+    {
+      "url": "https://support.claude.com/en/articles/8887527-customizing-your-appearance-settings",
+      "title": "Customizing your appearance settings",
+      "status": 200
+    },
+    {
+      "url": "https://support.claude.com/en/articles/9028421-delete-your-claude-account",
+      "title": "Delete your Claude account",
+      "status": 200
+    },
+    {
+      "url": "https://support.claude.com/en/articles/9267276-roles-and-permissions",
+      "title": "Roles and permissions",
+      "status": 200
+    },
+    {
+      "url": "https://support.claude.com/en/articles/9450526-export-your-claude-data",
+      "title": "Export your Claude data",
+      "status": 200
+    }
+  ]
+}

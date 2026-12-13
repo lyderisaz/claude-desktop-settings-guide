@@ -1,0 +1,38 @@
+# Publishes the current main branch to gh-pages, which GitHub Pages serves.
+# Runs on every push to main, and on demand from the Actions tab.
+name: Update gh-pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gh-pages
+  cancel-in-progress: true
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check that the guide is present
+        run: |
+          test -f index.html || { echo "::error::index.html is missing on main; nothing to publish"; exit 1; }
+          target=$(grep -o 'url=[^"]*' index.html | head -1 | cut -d= -f2)
+          test -f "$target" || { echo "::error::index.html redirects to $target, which is missing"; exit 1; }
+
+      - name: Publish main to gh-pages
+        run: |
+          touch .nojekyll
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan gh-pages-publish
+          git add -A
+          git commit -q -m "Publish ${GITHUB_SHA::7} from main"
+          git push --force origin HEAD:gh-pages
+          echo "Published ${GITHUB_SHA::7} to gh-pages" >> "$GITHUB_STEP_SUMMARY"
