@@ -1,5 +1,7 @@
 # Claude Desktop Settings — Interactive Visual Guide
 
+[![Unofficial Claude Desktop Settings visual guide: the left menu and the Account panel](img/social-preview.png)](https://lyderisaz.github.io/claude-desktop-settings-guide/)
+
 An unofficial, interactive guide to every Settings screen in Claude Desktop (Chat, Code and Cowork). Each setting
 links to the **live official help page**. The build checks every claim against that page.
 
